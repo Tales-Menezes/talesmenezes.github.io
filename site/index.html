@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azure Portfolio | Development Preview</title>
+    <title>Tales Menezes | Azure Cloud Engineer</title>
     <link rel="stylesheet" href="/assets/css/styles.css">
     <script src="/assets/js/main.js" defer></script>
 </head>
@@ -39,13 +39,306 @@
         </div>
     </header>
 
-    <main class="site-main development-preview" id="main-content" tabindex="-1">
-        <div class="container">
-            <h1>Azure Portfolio v2</h1>
-            <p class="text-muted">Local development environment</p>
-            <p class="text-success">System operational</p>
-            <p class="text-muted">Phase 3.1 — Repository foundation</p>
-        </div>
+    <main class="site-main" id="main-content" tabindex="-1">
+        <section class="section hero" aria-labelledby="hero-title">
+            <div class="container hero__layout">
+                <div class="hero__content">
+                    <p class="hero__eyebrow">HELLO, I'M</p>
+                    <h1 id="hero-title">Tales Menezes</h1>
+                    <p class="hero__role">Azure Cloud Engineer</p>
+                    <p class="hero__specialisation">Identity. Infrastructure. Automation.</p>
+                    <p class="text-muted">Cloud support professional with hands-on experience across Microsoft Azure,
+                        Entra ID and Microsoft 365. Building secure, reliable and automated cloud solutions.</p>
+
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="/projects.html">Explore my projects</a>
+                        <a class="button button--secondary external-link" href="https://github.com/Tales-Menezes"
+                            target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                            title="Opens in a new tab">
+                            GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <p class="hero__location text-muted">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        London, United Kingdom
+                    </p>
+                </div>
+
+                <div class="terminal-profile">
+                    <p class="terminal-profile__header">engineer.profile</p>
+                    <dl class="terminal-profile__fields">
+                        <div><dt>cloud</dt><dd>Microsoft Azure</dd></div>
+                        <div><dt>identity</dt><dd>Entra ID</dd></div>
+                        <div><dt>endpoint</dt><dd>Intune</dd></div>
+                        <div><dt>automation</dt><dd>Python, Terraform</dd></div>
+                        <div><dt>location</dt><dd>London</dd></div>
+                        <div><dt>learning</dt><dd>AZ-104</dd></div>
+                        <div><dt>status</dt><dd class="text-success">Always learning</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="credibility-strip" aria-label="Professional highlights">
+            <div class="container">
+                <dl class="credibility-strip__items">
+                    <div class="credibility-strip__item">
+                        <dt>1+ year</dt>
+                        <dd>Cloud support experience</dd>
+                    </div>
+                    <div class="credibility-strip__item">
+                        <dt>MD-102</dt>
+                        <dd>Exam passed</dd>
+                    </div>
+                    <div class="credibility-strip__item">
+                        <dt>Azure &amp; M365</dt>
+                        <dd>Professional experience</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+        <section class="section featured-projects" aria-labelledby="featured-projects-title">
+            <div class="container">
+                <div class="featured-projects__intro">
+                    <p class="section-eyebrow">ENGINEERING IN PRACTICE</p>
+                    <h2 id="featured-projects-title">Featured projects.</h2>
+                    <p class="text-muted">Practical solutions, technical decisions and hands-on engineering.</p>
+                </div>
+
+                <div class="project-grid">
+                    <!-- PROJECT: azure-portfolio -->
+                    <article class="project-card" data-project-id="azure-portfolio" aria-labelledby="azure-portfolio-title">
+                        <div class="project-card__meta">
+                            <span class="project-card__category">Cloud infrastructure</span>
+                            <span class="project-status project-status--in-development">In development</span>
+                        </div>
+                        <img class="project-card__diagram" src="/assets/images/azure-portfolio-architecture.svg"
+                            width="552" height="240" alt="Deployment flow from the GitHub repository through GitHub Actions to Azure Static Web Apps.">
+                        <div>
+                            <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Rebuild</h3>
+                            <p class="project-card__description">Rebuilding a cloud-hosted portfolio with documented engineering
+                                decisions, automated deployment and a focus on accessibility.</p>
+                        </div>
+                        <ul class="tech-tags" role="list" aria-label="Technologies">
+                            <li class="tech-tag">Azure Static Web Apps</li>
+                            <li class="tech-tag">GitHub Actions</li>
+                            <li class="tech-tag">Azure DNS</li>
+                            <li class="tech-tag">HTML / CSS</li>
+                        </ul>
+                        <div class="project-card__actions">
+                            <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Rebuild">Case study</a>
+                            <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io"
+                                target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Azure Portfolio Rebuild (opens in a new tab)"
+                                title="Opens in a new tab">
+                                GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: azure-portfolio -->
+
+                    <!-- PROJECT: service-desk-ai -->
+                    <article class="project-card" data-project-id="service-desk-ai" aria-labelledby="service-desk-ai-title">
+                        <div class="project-card__meta">
+                            <span class="project-card__category">Automation &amp; AI</span>
+                            <span class="project-status project-status--working-prototype">Working prototype</span>
+                        </div>
+                        <img class="project-card__diagram" src="/assets/images/service-desk-ai-architecture.svg"
+                            width="552" height="240" alt="Search request flow from a service desk engineer through a Flask application to the Azure AI Search index.">
+                        <div>
+                            <h3 class="project-card__title" id="service-desk-ai-title">Service Desk AI Knowledge Base</h3>
+                            <p class="project-card__description">Developing a searchable knowledge base for service desk engineers
+                                using Python, Azure AI Search and cost-conscious cloud infrastructure.</p>
+                        </div>
+                        <ul class="tech-tags" role="list" aria-label="Technologies">
+                            <li class="tech-tag">Python</li>
+                            <li class="tech-tag">Flask</li>
+                            <li class="tech-tag">Azure AI Search</li>
+                            <li class="tech-tag">Terraform</li>
+                            <li class="tech-tag">Docker</li>
+                        </ul>
+                        <div class="project-card__actions">
+                            <a href="/projects/service-desk-ai.html" aria-label="Case study for Service Desk AI Knowledge Base">Case study</a>
+                            <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base"
+                                target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Service Desk AI Knowledge Base (opens in a new tab)"
+                                title="Opens in a new tab">
+                                GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: service-desk-ai -->
+                </div>
+
+                <p class="featured-projects__actions"><a href="/projects.html">View all projects</a></p>
+            </div>
+        </section>
+        <section class="section expertise-section" aria-labelledby="expertise-title">
+            <div class="container">
+                <p class="section-eyebrow">TECHNICAL CAPABILITIES</p>
+                <h2 id="expertise-title">Core expertise.</h2>
+                <p class="text-muted">Practical experience and continuous development across cloud technologies.</p>
+
+                <div class="expertise-grid">
+                    <article class="expertise-card">
+                        <svg class="expertise-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M6 19a4 4 0 1 1 1-7.87 5.5 5.5 0 0 1 10.7 1.3A3.5 3.5 0 1 1 18.5 19Z" />
+                        </svg>
+                        <h3>Cloud infrastructure</h3>
+                        <p class="text-muted">Building and exploring reliable Azure infrastructure through hands-on engineering projects and labs.</p>
+                        <ul class="tech-tags" role="list">
+                            <li class="tech-tag">Azure</li>
+                            <li class="tech-tag">Virtual networking</li>
+                            <li class="tech-tag">Compute</li>
+                            <li class="tech-tag">Storage</li>
+                        </ul>
+                        <p class="expertise-card__experience">Projects &amp; hands-on labs</p>
+                    </article>
+
+                    <article class="expertise-card">
+                        <svg class="expertise-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m12 22 1.8-1C17.5 18.9 20 15.8 20 11V5l-8-3-8 3v6c0 4.8 2.5 7.9 6.2 10L12 22Z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        <h3>Identity &amp; security</h3>
+                        <p class="text-muted">Managing identities, access controls and secure authentication across Microsoft cloud environments.</p>
+                        <ul class="tech-tags" role="list">
+                            <li class="tech-tag">Entra ID</li>
+                            <li class="tech-tag">Conditional Access</li>
+                            <li class="tech-tag">RBAC</li>
+                            <li class="tech-tag">MFA</li>
+                        </ul>
+                        <p class="expertise-card__experience">Professional experience</p>
+                    </article>
+
+                    <article class="expertise-card">
+                        <svg class="expertise-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <rect x="2" y="4" width="20" height="13" rx="2" />
+                            <path d="M12 17v4m-4 0h8" />
+                        </svg>
+                        <h3>Modern workplace</h3>
+                        <p class="text-muted">Supporting and managing endpoints, virtual desktops and Microsoft 365 services.</p>
+                        <ul class="tech-tags" role="list">
+                            <li class="tech-tag">Intune</li>
+                            <li class="tech-tag">AVD</li>
+                            <li class="tech-tag">Microsoft 365</li>
+                            <li class="tech-tag">Windows</li>
+                        </ul>
+                        <p class="expertise-card__experience">Professional experience</p>
+                    </article>
+
+                    <article class="expertise-card">
+                        <svg class="expertise-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m6 9 3 3-3 3m6 0h5" />
+                        </svg>
+                        <h3>Automation &amp; AI</h3>
+                        <p class="text-muted">Developing automation and exploring AI-powered solutions to practical technical challenges.</p>
+                        <ul class="tech-tags" role="list">
+                            <li class="tech-tag">Python</li>
+                            <li class="tech-tag">Terraform</li>
+                            <li class="tech-tag">Azure AI Search</li>
+                            <li class="tech-tag">PowerShell</li>
+                        </ul>
+                        <p class="expertise-card__experience">Projects &amp; hands-on labs</p>
+                    </article>
+                </div>
+
+                <p class="section-link"><a href="/about.html">Explore my technical background</a></p>
+            </div>
+        </section>
+
+        <section class="section credentials-section" aria-labelledby="credentials-title">
+            <div class="container">
+                <p class="section-eyebrow">CONTINUOUS LEARNING</p>
+                <h2 id="credentials-title">Selected credentials.</h2>
+                <p class="text-muted">Building technical knowledge through structured learning and industry qualifications.</p>
+
+                <div class="credential-grid">
+                    <article class="credential-card">
+                        <p class="credential-card__code">
+                            <svg class="credential-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="9" r="6" />
+                                <path d="m8.5 14-2 7 5.5-2 5.5 2-2-7m-6-5 1.5 1.5L14.5 7" />
+                            </svg>
+                            MD-102
+                        </p>
+                        <h3>Endpoint Administrator</h3>
+                        <p class="text-muted">Associate-level exam</p>
+                        <p class="credential-card__status text-success">Exam passed</p>
+                    </article>
+
+                    <article class="credential-card">
+                        <p class="credential-card__code">
+                            <svg class="credential-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="9" r="6" />
+                                <path d="m8.5 14-2 7 5.5-2 5.5 2-2-7m-6-5 1.5 1.5L14.5 7" />
+                            </svg>
+                            AZ-900
+                        </p>
+                        <h3>Azure Fundamentals</h3>
+                        <p class="text-muted">Fundamentals</p>
+                        <p class="credential-card__status text-success">Exam passed</p>
+                    </article>
+
+                    <article class="credential-card">
+                        <p class="credential-card__code">
+                            <svg class="credential-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="9" r="6" />
+                                <path d="m8.5 14-2 7 5.5-2 5.5 2-2-7m-6-5 1.5 1.5L14.5 7" />
+                            </svg>
+                            SC-900
+                        </p>
+                        <h3>Security, Compliance &amp; Identity Fundamentals</h3>
+                        <p class="text-muted">Fundamentals</p>
+                        <p class="credential-card__status text-success">Exam passed</p>
+                    </article>
+                </div>
+
+                <p class="section-link"><a href="/about.html">View all credentials</a></p>
+            </div>
+        </section>
+
+        <section class="section contact-cta" aria-labelledby="contact-cta-title">
+            <div class="container">
+                <div class="contact-cta__panel">
+                    <p class="section-eyebrow">LET'S CONNECT</p>
+                    <h2 id="contact-cta-title">Let's build something meaningful.</h2>
+                    <p class="contact-cta__description text-muted">Interested in cloud engineering, automation and solving practical
+                        technical challenges. Always open to connecting with people who share that curiosity.</p>
+                    <div class="contact-cta__actions">
+                        <a class="button button--primary" href="/contact.html">Get in touch</a>
+                        <a class="button button--secondary external-link" href="https://github.com/Tales-Menezes"
+                            target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                            title="Opens in a new tab">
+                            GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -53,7 +346,14 @@
             <p>© 2026 Tales Menezes</p>
             <div class="site-footer__links">
                 <p>Hosted on Azure</p>
-                <a href="https://github.com/Tales-Menezes">GitHub</a>
+                <a class="external-link" href="https://github.com/Tales-Menezes"
+                    target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                    title="Opens in a new tab">
+                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                    </svg>
+                </a>
             </div>
         </div>
     </footer>

@@ -126,6 +126,10 @@ Shared navigation:
 - Compact sticky desktop header.
 - Accessible mobile hamburger menu.
 
+External HTTP and HTTPS links open in a new tab using `target="_blank"` and `rel="noopener noreferrer"`. Keep any other required `rel` values. Add the shared decorative external-link icon, retain the visible link text at the start of its accessible name, and include “opens in a new tab” in that name. Provide a pointer tooltip for the new-tab behaviour and keep the icon visible on keyboard focus.
+
+Internal navigation, same-site destinations, local resources and page fragments use the current tab. Email and telephone links retain their native behaviour.
+
 ## 8. Homepage
 
 Display sections in this order:
