@@ -711,7 +711,10 @@ pre {
 
 .expertise-card,
 .credential-card,
-.contact-cta__panel {
+.contact-cta__panel,
+.role-panel,
+.toolkit-card,
+.experience-guide {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     background-color: var(--color-surface);
@@ -737,7 +740,9 @@ pre {
 }
 
 .expertise-card__icon,
-.credential-card__icon {
+.credential-card__icon,
+.role-panel__icon,
+.toolkit-card__icon {
     flex: none;
     inline-size: var(--space-5);
     color: var(--color-accent);
@@ -812,4 +817,302 @@ pre {
     .expertise-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+}
+
+/* About profile and current role */
+.about-intro .text-muted,
+.role-panel__responsibility p {
+    max-inline-size: 62ch;
+}
+
+.about-intro p:last-child,
+.role-panel p {
+    margin-block-end: 0;
+}
+
+.about-role {
+    padding-block-start: 0;
+}
+
+.role-panel {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.role-panel__header,
+.role-panel__responsibility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.role-panel__header > div,
+.role-panel__responsibility > div {
+    flex: 1 1 min(100%, 12rem);
+}
+
+.role-panel__header h3,
+.role-panel__responsibility h4 {
+    margin-block-end: var(--space-1);
+}
+
+.role-panel__responsibilities {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-border);
+}
+
+@media (min-width: 48em) {
+    .role-panel {
+        padding: var(--space-5);
+    }
+
+    .role-panel__responsibilities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* About technical toolkit */
+.toolkit-section {
+    padding-block-start: 0;
+}
+
+.toolkit-grid,
+.experience-guide__items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.toolkit-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.toolkit-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.toolkit-card__header h3 {
+    flex: 1 1 min(100%, 12rem);
+    margin: 0;
+}
+
+.toolkit-card__group + .toolkit-card__group {
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--color-border);
+}
+
+.experience-classification {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: var(--line-height-heading);
+}
+
+.experience-classification--practical {
+    color: var(--color-accent);
+}
+
+.toolkit-card__group h4 {
+    margin-block-end: var(--space-2);
+}
+
+.experience-guide {
+    margin-block-start: var(--space-4);
+    padding: var(--space-4);
+}
+
+.experience-guide h3 {
+    font-size: var(--font-size-h4);
+}
+
+.experience-guide__items,
+.experience-guide__items dd {
+    margin: 0;
+}
+
+.experience-guide__items dt {
+    margin-block-end: var(--space-1);
+}
+
+@media (min-width: 48em) {
+    .toolkit-grid,
+    .experience-guide__items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Credential catalogue, study and shared lifecycle states */
+.certifications-section {
+    padding-block-start: 0;
+}
+
+.credential-catalogue__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.credential-card[data-variant="detailed"] .credential-card__title {
+    margin: 0;
+    font-size: var(--font-size-h3);
+}
+
+.credential-card__metadata,
+.credential-card__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding-block-start: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+    font-size: 0.875rem;
+}
+
+.credential-card__metadata dt,
+.credential-card__dates dt,
+.credential-card__status {
+    color: var(--color-muted);
+}
+
+.credential-card__metadata dd,
+.credential-card__dates dd {
+    margin: 0;
+}
+
+.credential-card__verification {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    white-space: normal;
+}
+
+.credential-card[data-status="active"] [data-credential-status] {
+    color: var(--color-success);
+}
+
+.credential-card[data-status="in-progress"] [data-credential-status] {
+    color: var(--color-warning);
+}
+
+.credential-card[data-status="expired"] .credential-card__title,
+.credential-card[data-status="expired"] .credential-card__icon,
+.credential-card[data-status="expired"] [data-credential-status] {
+    color: var(--color-expired);
+}
+
+.credential-study {
+    max-inline-size: 44rem;
+    margin-block-start: var(--space-6);
+}
+
+.credential-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+}
+
+.credential-filters .button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.credential-filters .button[aria-pressed="true"]:hover {
+    border-color: var(--color-text);
+}
+
+.credential-filters .button[aria-pressed="true"]:active {
+    background-color: var(--color-text);
+}
+
+.credential-filters[hidden],
+.credential-results[hidden],
+.credential-catalogue__grid > .credential-card[hidden] {
+    display: none;
+}
+
+@media (min-width: 48em) {
+    .credential-catalogue__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* About career journey */
+.career-journey {
+    padding-block-start: 0;
+}
+
+.career-journey__intro,
+.career-timeline {
+    max-inline-size: 70ch;
+}
+
+.career-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-timeline__item {
+    position: relative;
+    padding-inline-start: var(--space-5);
+}
+
+.career-timeline__item:not(:last-child) {
+    padding-block-end: var(--space-5);
+}
+
+.career-timeline__item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-2) calc(-1 * var(--space-2));
+    inset-inline-start: calc(var(--space-3) - 0.5px);
+    inline-size: 1px;
+    background-color: var(--color-border);
+}
+
+.career-timeline__item::after {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-start: var(--space-2);
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-radius: 50%;
+    background-color: var(--color-muted);
+}
+
+.career-timeline__period,
+.career-timeline__item h3 {
+    margin-block-end: var(--space-1);
+}
+
+.career-timeline__period {
+    color: var(--color-muted);
+    line-height: var(--line-height-control);
+}
+
+.career-timeline__item--current .career-timeline__period {
+    color: var(--color-accent);
+}
+
+.career-timeline__item--current::after {
+    background-color: var(--color-accent);
+}
+
+.career-timeline__context {
+    margin-block-end: var(--space-2);
+}
+
+.career-timeline__description {
+    margin-block-end: var(--space-3);
 }

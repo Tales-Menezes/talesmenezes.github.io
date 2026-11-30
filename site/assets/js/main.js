@@ -68,3 +68,113 @@
     desktop.addEventListener('change', syncLayout);
     syncLayout();
 })();
+
+(() => {
+    const categories = ['cloud-infrastructure', 'identity-security', 'modern-workplace', 'development-ai', 'all'];
+
+    function isCalendarDate(value) {
+        if (typeof value !== 'string' || value.length !== 10 || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+            return false;
+        }
+
+        const [year, month, day] = value.split('-').map(Number);
+        const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+        const daysPerMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        return year > 0 && month >= 1 && month <= 12 && day >= 1 && day <= daysPerMonth[month - 1];
+    }
+
+    function localCalendarDate(date = new Date()) {
+        const year = String(date.getFullYear()).padStart(4, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    function resolveCredentialStatus(status, expiry, today) {
+        if ((status === null || status === 'active') && isCalendarDate(expiry) && isCalendarDate(today) && today > expiry) {
+            return 'expired';
+        }
+
+        return status;
+    }
+
+    function applyCredentialExpiry(today = localCalendarDate()) {
+        for (const card of document.querySelectorAll('.credential-card[data-expires]')) {
+            const status = card.getAttribute('data-status');
+            const effective = resolveCredentialStatus(status, card.dataset.expires, today);
+            const label = card.querySelector('[data-credential-status]');
+
+            if (label && effective !== status) {
+                card.dataset.status = effective;
+                label.textContent = 'Expired';
+            }
+        }
+    }
+
+    function earnedCards(grid) {
+        return [...grid.querySelectorAll(':scope > .credential-card')];
+    }
+
+    function lifecycleRank(card) {
+        switch (card.dataset.status) {
+            case 'active': return 0;
+            case 'expired': return 2;
+            default: return 1;
+        }
+    }
+
+    function applyCategoryFilter(grid, buttons, results, selected) {
+        const cards = earnedCards(grid);
+        const category = selected.dataset.credentialFilter;
+        let visible = 0;
+
+        for (const card of cards) {
+            card.hidden = category !== 'all' && card.dataset.category !== category;
+            visible += Number(!card.hidden);
+        }
+
+        for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button === selected));
+        }
+
+        const noun = cards.length === 1 ? 'qualification' : 'qualifications';
+        results.textContent = visible > 0
+            ? `Showing ${visible} of ${cards.length} ${noun}`
+            : 'No qualifications in this category yet.';
+    }
+
+    function initializeCredentialFilters() {
+        const catalogue = document.getElementById('earned-credentials');
+        const grid = catalogue?.querySelector('.credential-catalogue__grid');
+        const controls = catalogue?.querySelector('.credential-filters');
+        const results = catalogue?.querySelector('.credential-results[role="status"]');
+
+        if (!grid || !controls || !results) {
+            return;
+        }
+
+        const buttons = [...controls.querySelectorAll('button, [data-credential-filter]')];
+        if (buttons.length !== categories.length || !buttons.every((button, index) =>
+            button instanceof HTMLButtonElement && button.type === 'button' && !button.disabled &&
+            button.dataset.credentialFilter === categories[index] &&
+            ['false', 'true'].includes(button.getAttribute('aria-pressed')))) {
+            return;
+        }
+
+        grid.append(...earnedCards(grid).sort((a, b) => lifecycleRank(a) - lifecycleRank(b)));
+
+        for (const button of buttons) {
+            button.addEventListener('click', () => {
+                button.focus({preventScroll: true});
+                applyCategoryFilter(grid, buttons, results, button);
+            });
+        }
+
+        controls.hidden = false;
+        results.hidden = false;
+        applyCategoryFilter(grid, buttons, results, buttons[0]);
+    }
+
+    applyCredentialExpiry();
+    initializeCredentialFilters();
+})();
