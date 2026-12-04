@@ -41,12 +41,186 @@
 
     <main class="site-main section" id="main-content" tabindex="-1">
         <div class="container">
-            <h1>Projects</h1>
-            <p>Project summaries are in development. Two case studies are planned.</p>
-            <ul>
-                <li><a href="/projects/azure-portfolio.html">Azure Portfolio Rebuild</a></li>
-                <li><a href="/projects/service-desk-ai.html">Service Desk AI Knowledge Base</a></li>
-            </ul>
+            <div class="projects-intro">
+                <p class="section-eyebrow">ENGINEERING IN PRACTICE</p>
+                <h1>Projects.</h1>
+                <p class="projects-intro__lead">From technical concepts to practical solutions.</p>
+                <p class="text-muted">Exploring cloud infrastructure, automation and application development through
+                    hands-on projects, documented technical decisions and continuous learning.</p>
+            </div>
+
+            <dl class="project-summary" id="project-summary" aria-label="Project summary">
+                <div class="project-summary__metric" data-project-metric="total">
+                    <dt>Projects</dt>
+                    <dd>02</dd>
+                </div>
+                <div class="project-summary__metric" data-project-metric="working-prototype">
+                    <dt>Working prototype</dt>
+                    <dd>01</dd>
+                </div>
+                <div class="project-summary__metric" data-project-metric="in-development">
+                    <dt>In development</dt>
+                    <dd>01</dd>
+                </div>
+            </dl>
+
+            <section class="project-catalogue" aria-labelledby="project-catalogue-title">
+                <p class="section-eyebrow">PROJECT CATALOGUE</p>
+                <h2 id="project-catalogue-title">Engineering projects.</h2>
+
+                <div class="project-filters" role="group" aria-label="Filter projects by category" hidden></div>
+                <p class="project-results text-muted" role="status" aria-live="polite" hidden></p>
+
+                <div class="project-catalogue__cards">
+                    <!-- PROJECT: azure-portfolio -->
+                    <article class="project-card project-card--detailed" data-project-id="azure-portfolio"
+                        data-category="cloud-infrastructure" data-status="in-development" aria-labelledby="azure-portfolio-title">
+                        <img class="project-card__diagram" src="/assets/images/azure-portfolio-architecture.svg"
+                            width="552" height="240" alt="Deployment flow from the GitHub repository through GitHub Actions to Azure Static Web Apps.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__category">Cloud infrastructure</span>
+                                <span class="project-status project-status--in-development">In development</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Rebuild</h3>
+                                <p class="project-card__description">Rebuilding a cloud-hosted portfolio with documented engineering
+                                    decisions, automated deployment and a focus on accessibility.</p>
+                            </div>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">Azure Static Web Apps</li>
+                                <li class="tech-tag">GitHub Actions</li>
+                                <li class="tech-tag">Azure DNS</li>
+                                <li class="tech-tag">HTML / CSS / JS</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="azure-portfolio-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="azure-portfolio-focus-title">
+                                    <li>CI/CD</li>
+                                    <li>Deployment safety</li>
+                                    <li>Performance</li>
+                                    <li>Accessibility</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Rebuild">Case study</a>
+                                <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io"
+                                    target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Azure Portfolio Rebuild (opens in a new tab)"
+                                    title="Opens in a new tab">
+                                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: azure-portfolio -->
+
+                    <!-- PROJECT: service-desk-ai -->
+                    <article class="project-card project-card--detailed" data-project-id="service-desk-ai"
+                        data-category="automation-ai" data-status="working-prototype" aria-labelledby="service-desk-ai-title">
+                        <img class="project-card__diagram" src="/assets/images/service-desk-ai-architecture.svg"
+                            width="552" height="240" alt="Search request flow from a service desk engineer through a Flask application to the Azure AI Search index.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__category">Automation &amp; AI</span>
+                                <span class="project-status project-status--working-prototype">Working prototype</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="service-desk-ai-title">Service Desk AI Knowledge Base</h3>
+                                <p class="project-card__description">Developing a searchable knowledge base for service desk engineers
+                                    using Python, Azure AI Search and cost-conscious cloud infrastructure.</p>
+                            </div>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">Python</li>
+                                <li class="tech-tag">Flask</li>
+                                <li class="tech-tag">Azure AI Search</li>
+                                <li class="tech-tag">Terraform</li>
+                                <li class="tech-tag">Docker</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="service-desk-ai-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="service-desk-ai-focus-title">
+                                    <li>Document ingestion</li>
+                                    <li>Search indexing</li>
+                                    <li>Metadata filtering</li>
+                                    <li>Cost control</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <a href="/projects/service-desk-ai.html" aria-label="Case study for Service Desk AI Knowledge Base">Case study</a>
+                                <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base"
+                                    target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Service Desk AI Knowledge Base (opens in a new tab)"
+                                    title="Opens in a new tab">
+                                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: service-desk-ai -->
+                </div>
+            </section>
+
+            <section class="future-development" aria-labelledby="future-development-title">
+                <p class="section-eyebrow">CONTINUOUS DEVELOPMENT</p>
+                <h2 id="future-development-title">What's next?</h2>
+                <p class="text-muted">Areas I'm continuing to explore through practical projects and technical learning.</p>
+
+                <ul class="development-grid" role="list">
+                    <li class="development-card">
+                        <svg class="development-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="5" r="2.5" />
+                            <circle cx="5" cy="18" r="2.5" />
+                            <circle cx="19" cy="18" r="2.5" />
+                            <path d="m10.8 7.2-4.6 8.6m7-8.6 4.6 8.6M7.5 18h9" />
+                        </svg>
+                        <h3>Azure networking</h3>
+                        <p class="text-muted">Network architecture, connectivity and secure cloud infrastructure.</p>
+                    </li>
+                    <li class="development-card">
+                        <svg class="development-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+                        </svg>
+                        <h3>Infrastructure as code</h3>
+                        <p class="text-muted">Repeatable and maintainable infrastructure deployments using Terraform.</p>
+                    </li>
+                    <li class="development-card">
+                        <svg class="development-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <rect x="3" y="3" width="6" height="5" rx="1" />
+                            <rect x="15" y="16" width="6" height="5" rx="1" />
+                            <path d="M6 8v7a3 3 0 0 0 3 3h6m-3-3 3 3-3 3" />
+                        </svg>
+                        <h3>Cloud automation</h3>
+                        <p class="text-muted">Automating operational tasks and improving cloud management workflows.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="contact-cta" aria-labelledby="projects-contact-title">
+                <div class="contact-cta__panel">
+                    <p class="section-eyebrow">LET'S CONNECT</p>
+                    <h2 id="projects-contact-title">Interested in working together?</h2>
+                    <p class="contact-cta__description text-muted">Get in touch to discuss cloud engineering, automation and new opportunities.</p>
+                    <div class="contact-cta__actions">
+                        <a class="button button--primary" href="/contact.html">Get in touch</a>
+                        <a class="button button--secondary external-link" href="https://github.com/Tales-Menezes"
+                            target="_blank" rel="noopener noreferrer" aria-label="View GitHub (opens in a new tab)"
+                            title="Opens in a new tab">
+                            View GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 

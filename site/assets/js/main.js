@@ -178,3 +178,108 @@
     applyCredentialExpiry();
     initializeCredentialFilters();
 })();
+
+(function initializeProjectCatalogue() {
+    const catalogue = document.querySelector('.project-catalogue');
+
+    if (!catalogue || catalogue.dataset.enhanced === 'true') {
+        return;
+    }
+
+    const cards = catalogue.querySelector('.project-catalogue__cards');
+    const controls = catalogue.querySelector('.project-filters');
+    const results = catalogue.querySelector('.project-results[role="status"]');
+    const summary = document.querySelector('dl#project-summary');
+
+    if (!cards || !controls || !results || !summary) {
+        console.warn('Project catalogue: missing enhancement markup.');
+        return;
+    }
+
+    const articles = [...cards.querySelectorAll(':scope > article.project-card--detailed')];
+    const projectIds = new Set();
+    const categories = new Map();
+    const maturityLabels = new Map([
+        ['completed', 'Completed'],
+        ['working-prototype', 'Working prototype'],
+        ['in-development', 'In development'],
+        ['planned', 'Planned'],
+        ['archived', 'Archived']
+    ]);
+    const counts = new Map();
+
+    for (const article of articles) {
+        const {projectId, category, status} = article.dataset;
+        const label = article.querySelector('.project-card__category')?.textContent.trim();
+
+        if (!projectId?.trim() || projectIds.has(projectId.trim()) || !category?.trim() || !label ||
+            !maturityLabels.has(status) || (categories.has(category) && categories.get(category) !== label)) {
+            console.warn('Project catalogue: invalid metadata on a detailed project article.', article);
+            return;
+        }
+
+        projectIds.add(projectId.trim());
+        categories.set(category, label);
+        counts.set(status, (counts.get(status) ?? 0) + 1);
+    }
+
+    function createMetric(key, label, count) {
+        const metric = document.createElement('div');
+        const term = document.createElement('dt');
+        const value = document.createElement('dd');
+        metric.className = 'project-summary__metric';
+        metric.dataset.projectMetric = key;
+        term.textContent = label;
+        value.textContent = String(count).padStart(2, '0');
+        metric.append(term, value);
+        return metric;
+    }
+
+    const total = articles.length;
+    const metrics = [createMetric('total', 'Projects', total)];
+
+    for (const [status, label] of maturityLabels) {
+        if (counts.has(status)) {
+            metrics.push(createMetric(status, label, counts.get(status)));
+        }
+    }
+
+    const buttons = [];
+
+    function applyFilter(category, selected) {
+        let visible = 0;
+
+        for (const article of articles) {
+            article.hidden = category !== null && article.dataset.category !== category;
+            visible += Number(!article.hidden);
+        }
+
+        for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button === selected));
+        }
+
+        const noun = total === 1 ? 'project' : 'projects';
+        results.textContent = total === 0 ? 'No projects have been published yet.' : `Showing ${visible} of ${total} ${noun}`;
+    }
+
+    if (total > 0) {
+        for (const [category, label] of [[null, 'All projects'], ...categories]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'button button--secondary';
+            button.textContent = label;
+            button.addEventListener('click', () => {
+                button.focus({preventScroll: true});
+                applyFilter(category, button);
+            });
+            buttons.push(button);
+        }
+    }
+
+    summary.replaceChildren(...metrics);
+    controls.replaceChildren(...buttons);
+    applyFilter(null, buttons[0]);
+    controls.hidden = total === 0;
+    results.hidden = false;
+    catalogue.dataset.enhanced = 'true';
+})();
