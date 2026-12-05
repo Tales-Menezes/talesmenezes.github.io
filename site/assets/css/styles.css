@@ -713,7 +713,8 @@ pre {
 }
 
 .expertise-grid,
-.credential-grid {
+.credential-grid,
+.contact-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
@@ -721,6 +722,7 @@ pre {
 
 .expertise-card,
 .credential-card,
+.contact-card,
 .contact-cta__panel,
 .role-panel,
 .toolkit-card,
@@ -734,6 +736,7 @@ pre {
 
 .expertise-card,
 .credential-card,
+.contact-card,
 .development-card,
 .case-study-overview__item {
     display: flex;
@@ -744,6 +747,7 @@ pre {
 
 .expertise-card h3,
 .credential-card h3,
+.contact-card h2,
 .development-card h3,
 .case-study-overview__item h3 {
     margin: 0;
@@ -752,6 +756,7 @@ pre {
 
 .expertise-card p,
 .credential-card p,
+.contact-card p,
 .development-card p,
 .case-study-overview__item p {
     margin-block-end: 0;
@@ -759,6 +764,7 @@ pre {
 
 .expertise-card__icon,
 .credential-card__icon,
+.contact-card__icon,
 .role-panel__icon,
 .toolkit-card__icon,
 .development-card__icon {
@@ -842,9 +848,94 @@ pre {
     }
 }
 
+/* Contact methods */
+.contact-grid {
+    margin-block-start: var(--space-5);
+}
+
+.contact-card,
+.contact-card__action .button {
+    padding-inline: min(var(--space-4), 5vi);
+}
+
+.contact-card__action {
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+}
+
+.contact-card__action .external-link {
+    white-space: normal;
+}
+
+.contact-card:has(a[href]) {
+    transition: border-color var(--transition-duration) ease,
+        transform var(--transition-duration) ease;
+}
+
+.contact-card:focus-within {
+    border-color: var(--color-accent);
+}
+
+@media (min-width: 48em) {
+    .contact-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .contact-card:has(a[href]):hover {
+        border-color: var(--color-accent);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .contact-card:has(a[href]):hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* 404 recovery */
+.error-page {
+    display: grid;
+    align-items: center;
+    text-align: center;
+}
+
+.error-page > .container {
+    max-inline-size: 56ch;
+}
+
+.error-page__code {
+    margin-block-end: var(--space-3);
+    color: var(--color-accent);
+    font-family: var(--font-monospace);
+    font-size: clamp(3.5rem, 2.5rem + 7vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.error-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.error-page__support {
+    margin-block: var(--space-2) 0;
+}
+
+.error-page__support a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-min-size);
+    vertical-align: middle;
+}
+
 /* About profile and current role */
 .about-intro .text-muted,
 .projects-intro .text-muted,
+.contact-intro,
 .role-panel__responsibility p {
     max-inline-size: 62ch;
 }
