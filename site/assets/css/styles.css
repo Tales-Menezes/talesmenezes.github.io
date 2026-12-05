@@ -1281,13 +1281,77 @@ pre {
     margin-block-start: var(--space-6);
 }
 
+.project-catalogue__filter-area {
+    margin-block-end: var(--space-4);
+}
+
+.project-catalogue__filter-row {
+    display: grid;
+}
+
+/* The static description and enhanced controls occupy the same tracks. */
+.project-catalogue__filter-row > * {
+    grid-area: 1 / 1;
+}
+
+.project-catalogue__filter-fallback,
+.project-catalogue__empty,
+.project-catalogue .project-results {
+    margin: 0;
+}
+
+.project-catalogue__filter-fallback {
+    align-self: center;
+}
+
+.project-catalogue .project-filters,
+.project-catalogue .project-results,
+.project-catalogue[data-enhanced="true"] .project-catalogue__filter-fallback {
+    visibility: hidden;
+}
+
+.project-catalogue[data-enhanced="true"] :is(.project-filters, .project-results) {
+    visibility: visible;
+}
+
+.project-catalogue:has(.project-card--detailed) .project-catalogue__empty,
+.project-catalogue:not(:has(.project-card--detailed)) .project-catalogue__filter-row {
+    display: none;
+}
+
+.project-catalogue .project-filters {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-1);
+}
+
 .project-filters .button {
+    max-inline-size: 100%;
     overflow-wrap: anywhere;
     transition: none;
 }
 
-.project-filters[hidden],
-.project-results[hidden],
+.project-filters .button > span {
+    min-inline-size: 0;
+}
+
+@media (width < 30em) {
+    .project-catalogue .project-filters {
+        gap: var(--space-1);
+    }
+
+    .project-filters .button {
+        padding: var(--space-1);
+        font-size: 0.875rem;
+        line-height: var(--line-height-heading);
+    }
+
+    .project-filters__remaining-label {
+        display: block;
+    }
+}
+
 .project-catalogue__cards > .project-card--detailed[hidden] {
     display: none;
 }
@@ -1300,8 +1364,8 @@ pre {
 
 .project-card--detailed .project-card__diagram {
     justify-self: center;
-    inline-size: auto;
-    max-inline-size: 100%;
+    /* Reserve space using the authored aspect ratio before the SVG loads. */
+    inline-size: min(100%, 552px);
 }
 
 .project-card__content {
@@ -1633,6 +1697,10 @@ pre {
     inline-size: 100%;
     min-inline-size: 34rem;
     border-collapse: collapse;
+}
+
+.technical-table--evidence {
+    min-inline-size: 42rem;
 }
 
 .technical-table :is(caption, th, td) {

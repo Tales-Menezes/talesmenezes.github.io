@@ -210,7 +210,7 @@
 
     for (const article of articles) {
         const {projectId, category, status} = article.dataset;
-        const label = article.querySelector('.project-card__category')?.textContent.trim();
+        const label = article.querySelector('.project-card__category')?.textContent.replace(/\s+/g, ' ').trim();
 
         if (!projectId?.trim() || projectIds.has(projectId.trim()) || !category?.trim() || !label ||
             !maturityLabels.has(status) || (categories.has(category) && categories.get(category) !== label)) {
@@ -236,6 +236,21 @@
     }
 
     const total = articles.length;
+    const noun = total === 1 ? 'project' : 'projects';
+    const formatResults = (visible) => `Showing ${visible} of ${total} ${noun}`;
+    const buttons = [...controls.querySelectorAll(':scope > button')];
+    const expectedFilters = [['', 'All projects'], ...categories];
+
+    if (total > 0 && (buttons.length !== expectedFilters.length ||
+        buttons.some((button, index) => {
+            const [category, label] = expectedFilters[index];
+            return button.type !== 'button' || button.dataset.projectFilter !== category ||
+                button.textContent.replace(/\s+/g, ' ').trim() !== label;
+        }) || results.textContent.trim() !== formatResults(total))) {
+        console.warn('Project catalogue: pre-rendered filters or result count do not match the cards.');
+        return;
+    }
+
     const metrics = [createMetric('total', 'Projects', total)];
 
     for (const [status, label] of maturityLabels) {
@@ -243,8 +258,6 @@
             metrics.push(createMetric(status, label, counts.get(status)));
         }
     }
-
-    const buttons = [];
 
     function applyFilter(category, selected) {
         let visible = 0;
@@ -258,29 +271,28 @@
             button.setAttribute('aria-pressed', String(button === selected));
         }
 
-        const noun = total === 1 ? 'project' : 'projects';
-        results.textContent = total === 0 ? 'No projects have been published yet.' : `Showing ${visible} of ${total} ${noun}`;
-    }
-
-    if (total > 0) {
-        for (const [category, label] of [[null, 'All projects'], ...categories]) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'button button--secondary';
-            button.textContent = label;
-            button.addEventListener('click', () => {
-                button.focus({preventScroll: true});
-                applyFilter(category, button);
-            });
-            buttons.push(button);
+        const count = formatResults(visible);
+        if (results.textContent !== count) {
+            results.textContent = count;
         }
     }
 
     summary.replaceChildren(...metrics);
-    controls.replaceChildren(...buttons);
-    applyFilter(null, buttons[0]);
-    controls.hidden = total === 0;
-    results.hidden = false;
+
+    if (total === 0) {
+        return;
+    }
+
+    for (const button of buttons) {
+        const category = button.dataset.projectFilter || null;
+        button.setAttribute('aria-pressed', String(category === null));
+        button.addEventListener('click', () => {
+            button.focus({preventScroll: true});
+            applyFilter(category, button);
+        });
+        button.disabled = false;
+    }
+
     catalogue.dataset.enhanced = 'true';
 })();
 

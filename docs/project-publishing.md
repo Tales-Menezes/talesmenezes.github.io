@@ -31,7 +31,7 @@ These are manual publishing conventions. Category filters only control which pub
 3. Choose a unique, stable lowercase slug such as `azure-portfolio`. Reuse it for `data-project-id`, the comment boundaries and the heading ID. Keep it stable if the title changes.
 4. Choose a stable lowercase category identifier for `data-category` and put its human-readable label in `.project-card__category`. Use the same label for every project in that category.
 5. Set the verified maturity in `data-status` and update the visible `.project-status` label and corresponding CSS modifier. Keep the case study and any compact card consistent with the detailed article.
-6. Add the complete comment-bounded detailed article directly inside `.project-catalogue__cards` in `site/projects.html`. The catalogue discovers categories from these articles in order of first appearance.
+6. Add the complete comment-bounded detailed article directly inside `.project-catalogue__cards` in `site/projects.html`. Synchronise the [pre-rendered filters and result count](#pre-rendered-filters-and-result-count) with the published articles.
 7. For a Featured project, add a compact variant to `.project-grid` in `site/index.html`. Follow the existing compact markup and use the same project ID, category identifier and label, maturity, title and destinations. The summary can be shortened for the homepage while keeping the facts consistent.
 8. Update the authored `<dl id="project-summary">` in `site/projects.html`. Always include Projects and include each maturity with a positive count in the order shown above. Use at least two digits, such as `02`. This summary is the manually maintained fallback. JavaScript recalculates the enhanced summary from the published detailed articles on page load and keeps its counts global during filtering.
 9. Update relevant internal links, navigation and sitemap entries when applicable.
@@ -40,14 +40,22 @@ These are manual publishing conventions. Category filters only control which pub
 ## Maintenance procedures
 
 - **Add a project to an existing category.** Reuse both the `data-category` value and the visible category label from an existing article.
-- **Introduce a category.** Set a new `data-category` value and label on the first published article in that category. Its filter appears on reload without JavaScript changes. Removing the last article in a category removes its filter.
+- **Introduce a category.** Set a new `data-category` value and label on the first published article in that category and add its pre-rendered filter. Remove the filter when unpublishing the last article in its category.
 - **Feature or unfeature a project.** Add or remove the complete compact article and its two comments in `.project-grid`. To change a Featured project to Listed, retain its detailed article and case study. If zero projects are Featured, remove the whole featured section and keep the primary Projects navigation link. Aim for two or three carefully selected homepage projects.
-- **Reorder cards.** Move complete comment-bounded blocks. Authored order sets the visual and keyboard order. Category buttons follow the first appearance of each category after All projects.
+- **Reorder cards.** Move complete comment-bounded blocks. Authored order sets the visual and keyboard order. Reorder category buttons to match the first appearance of each category after All projects.
 - **Change maturity.** Update `data-status`, the visible label and CSS modifier in both variants where present, plus the case study. Update the authored summary. Keep publication status as a separate editorial decision.
 - **Archive a published project.** Follow the maturity procedure with `archived`. Keep the detailed article and case study if the project remains Featured or Listed. It still contributes to Projects and Archived.
 - **Replace a featured project.** Remove the old compact card as a complete block. Insert the replacement with its own slug, approved illustration and links. Choose Listed or Unpublished for the outgoing project and follow the corresponding procedure.
 - **Unpublish a project.** Remove the compact card if present and the detailed article, then update the authored summary. Exclude the case study and any project-only public assets from the deployment. Remove its sitemap entry when applicable, update incoming internal links and validate the direct case-study and asset URLs after deployment.
 - **Restore a project.** Recheck publication approval, facts and maturity. Restore the case study, assets and detailed article. Update the summary and add a compact card if the project is Featured. Restore relevant internal links and sitemap entries when applicable. Verify the direct URL after deployment.
+
+## Pre-rendered filters and result count
+
+Update `.project-filters` and `.project-results` in `site/projects.html` whenever published cards are added, removed, reordered or recategorised. For a nonempty catalogue, keep the disabled **All projects** button first with an empty `data-project-filter` value. Add one disabled button per distinct `data-category`, in order of first appearance, with the matching category ID and visible label. Set the initial count to `Showing N of N projects`, using `project` when N is one. An empty catalogue needs no filter buttons and displays its empty state.
+
+Pre-rendering lets the buttons wrap before JavaScript runs. JavaScript validates the ordered keys, labels and result count against the detailed cards, then enables the existing buttons. If they disagree, the complete catalogue stays visible and filtering remains unavailable.
+
+In Phase 5, automate this consistency check before deployment. Derive the expected sequence and count from the direct catalogue articles and fail validation for missing, extra, duplicate, out-of-order or mismatched controls, an incorrect initial count, or controls that are enabled in source. Apply the same whitespace normalisation as the browser check when comparing labels.
 
 ## Publication safety
 

@@ -68,8 +68,24 @@
                 <p class="section-eyebrow">PROJECT CATALOGUE</p>
                 <h2 id="project-catalogue-title">Engineering projects.</h2>
 
-                <div class="project-filters" role="group" aria-label="Filter projects by category" hidden></div>
-                <p class="project-results text-muted" role="status" aria-live="polite" hidden></p>
+                <div class="project-catalogue__filter-area">
+                    <p class="project-catalogue__empty text-muted">No projects have been published yet.</p>
+                    <div class="project-catalogue__filter-row">
+                        <p class="project-catalogue__filter-fallback text-muted">Project categories</p>
+                        <div class="project-filters" role="group" aria-label="Filter projects by category">
+                            <button class="button button--secondary" type="button" data-project-filter=""
+                                aria-pressed="true" disabled><span>All<span class="project-filters__remaining-label"> projects</span></span></button>
+                            <button class="button button--secondary" type="button" data-project-filter="cloud-infrastructure"
+                                aria-pressed="false" disabled><span>Cloud<span class="project-filters__remaining-label"> infrastructure</span></span></button>
+                            <button class="button button--secondary" type="button" data-project-filter="automation-ai"
+                                aria-pressed="false" disabled><span>Automation<span class="project-filters__remaining-label"> &amp; AI</span></span></button>
+                        </div>
+                    </div>
+                    <div class="project-catalogue__filter-row">
+                        <p class="project-catalogue__filter-fallback text-muted">Showing all published projects.</p>
+                        <p class="project-results text-muted" role="status" aria-live="polite">Showing 2 of 2 projects</p>
+                    </div>
+                </div>
 
                 <div class="project-catalogue__cards">
                     <!-- PROJECT: azure-portfolio -->
