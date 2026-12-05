@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title description">
+    <title id="title">Azure portfolio source control, deployment and site access</title>
+    <desc id="description">Local changes in VS Code go to the GitHub rebuild branch. The production branch goes through GitHub Actions to Azure Static Web Apps. Visitors use Azure DNS for domain resolution and connect directly to Azure Static Web Apps over HTTPS. The rebuild release and preview validation are pending.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="m0 0 8 4-8 4Z" fill="#38BDF8"/>
+        </marker>
+        <marker id="dns-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="m0 0 8 4-8 4Z" fill="#A8B3C7"/>
+        </marker>
+    </defs>
+
+    <rect width="800" height="440" fill="#0B1120"/>
+    <path d="M24 266h752" stroke="#334155"/>
+
+    <g fill="#111827" stroke="#334155">
+        <rect x="24" y="82" width="152" height="62" rx="8"/>
+        <rect x="234" y="51" width="196" height="160" rx="8"/>
+        <rect x="250" y="82" width="164" height="53" rx="6" stroke="#38BDF8"/>
+        <rect x="250" y="146" width="164" height="53" rx="6"/>
+        <rect x="473" y="141" width="132" height="63" rx="8"/>
+        <rect x="644" y="141" width="132" height="63" rx="8"/>
+        <rect x="24" y="315" width="176" height="62" rx="8"/>
+        <rect x="308" y="315" width="176" height="62" rx="8"/>
+    </g>
+
+    <g fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)">
+        <path d="M176 108.5h72"/>
+        <path d="M414 172.5h57"/>
+        <path d="M605 172.5h37"/>
+        <path d="M112 377v38h598V206"/>
+    </g>
+    <path d="M202 346h104" fill="none" stroke="#A8B3C7" stroke-width="2" stroke-dasharray="5 4"
+        marker-start="url(#dns-arrow)" marker-end="url(#dns-arrow)"/>
+
+    <g font-family="system-ui, sans-serif">
+        <g fill="#38BDF8" font-size="14" font-weight="700" letter-spacing="1.2">
+            <text x="24" y="30">SOURCE CONTROL AND RELEASE</text>
+            <text x="24" y="292">DOMAIN RESOLUTION AND SITE ACCESS</text>
+        </g>
+        <g fill="#F1F5F9" font-size="16" font-weight="600" text-anchor="middle">
+            <text x="100" y="108">VS Code</text>
+            <text x="332" y="72">GitHub repository</text>
+            <text x="332" y="104">rebuild/v2</text>
+            <text x="332" y="168">main</text>
+            <text x="539" y="168">GitHub Actions</text>
+            <text x="710" y="164">Azure Static</text>
+            <text x="710" y="184">Web Apps</text>
+            <text x="112" y="342">Website visitors</text>
+            <text x="396" y="342">Azure DNS</text>
+        </g>
+        <g fill="#A8B3C7" font-size="14" text-anchor="middle">
+            <text x="100" y="128">Local development</text>
+            <text x="213" y="99">Git</text>
+            <text x="332" y="124">Development</text>
+            <text x="332" y="188">Production</text>
+            <text x="444" y="162">Push</text>
+            <text x="539" y="188">Deploy workflow</text>
+            <text x="112" y="362">Browser and resolver</text>
+            <text x="254" y="335">DNS lookup</text>
+            <text x="396" y="362">Custom domain</text>
+        </g>
+        <text x="24" y="242" fill="#FBBF24" font-size="15">Rebuild release and preview validation are pending.</text>
+        <text x="560" y="405" fill="#F1F5F9" font-size="15" text-anchor="middle">HTTPS directly to hosting</text>
+    </g>
+</svg>

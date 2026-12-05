@@ -41,9 +41,548 @@
 
     <main class="site-main section" id="main-content" tabindex="-1">
         <div class="container">
-            <h1>Azure Portfolio Rebuild</h1>
-            <p>This personal cloud engineering project is in development. The case study will be added later.</p>
-            <p><a href="/projects.html">Back to projects</a></p>
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><span aria-current="page">Azure Portfolio Rebuild</span></li>
+                </ol>
+            </nav>
+
+            <header class="case-study-hero">
+                <div class="case-study-hero__classification">
+                    <p class="section-eyebrow">CLOUD INFRASTRUCTURE</p>
+                    <span class="project-status project-status--in-development">In development</span>
+                </div>
+                <h1 id="case-study-title">Azure Portfolio Rebuild.</h1>
+                <p class="case-study-hero__lead">Designing and delivering a maintainable, Azure-hosted engineering
+                    portfolio with a controlled release workflow.</p>
+
+                <dl class="case-study-meta">
+                    <div>
+                        <dt>Project type</dt>
+                        <dd>Personal project</dd>
+                    </div>
+                    <div>
+                        <dt>Started</dt>
+                        <dd><time datetime="2026-11">November 2026</time></dd>
+                    </div>
+                </dl>
+
+                <ul class="tech-tags" role="list" aria-label="Technologies">
+                    <li class="tech-tag">Azure Static Web Apps</li>
+                    <li class="tech-tag">GitHub Actions</li>
+                    <li class="tech-tag">Azure DNS</li>
+                    <li class="tech-tag">HTML / CSS / JS</li>
+                </ul>
+
+                <div class="case-study-hero__actions">
+                    <a class="button button--primary external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io"
+                        target="_blank" rel="noopener noreferrer" aria-label="View repository (opens in a new tab)"
+                        title="Opens in a new tab">
+                        View repository<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                        </svg>
+                    </a>
+                    <a class="button button--secondary external-link" href="https://talesmenezes.com/"
+                        target="_blank" rel="noopener noreferrer" aria-label="Live website (opens in a new tab)"
+                        title="Opens in a new tab" aria-describedby="live-website-note">
+                        Live website<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                        </svg>
+                    </a>
+                </div>
+                <p class="case-study-hero__note text-muted" id="live-website-note">The live website currently represents the existing production release.</p>
+            </header>
+
+            <div class="case-study-layout">
+                <nav class="case-study-toc" aria-label="On this page">
+                    <p class="case-study-toc__heading">On this page</p>
+                    <button class="button button--secondary case-study-toc__toggle" type="button"
+                        aria-expanded="false" aria-controls="case-study-contents" hidden>
+                        On this page
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <ul class="case-study-toc__list" id="case-study-contents" role="list">
+                        <li><a class="case-study-toc__link" href="#overview">Overview</a></li>
+                        <li><a class="case-study-toc__link" href="#requirements">Requirements</a></li>
+                        <li><a class="case-study-toc__link" href="#architecture">Architecture</a></li>
+                        <li><a class="case-study-toc__link" href="#technical-decisions">Technical decisions</a></li>
+                        <li><a class="case-study-toc__link" href="#implementation">Implementation</a></li>
+                        <li><a class="case-study-toc__link" href="#security-costs">Security &amp; costs</a></li>
+                        <li><a class="case-study-toc__link" href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a class="case-study-toc__link" href="#testing-results">Testing &amp; results</a></li>
+                        <li><a class="case-study-toc__link" href="#lessons-learned">Lessons learned</a></li>
+                        <li><a class="case-study-toc__link" href="#next-steps">Next steps</a></li>
+                    </ul>
+                </nav>
+
+                <article class="case-study-content" aria-labelledby="case-study-title">
+                    <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+                        <h2 id="overview-heading">Overview</h2>
+                        <p>This project redevelops an existing cloud-hosted portfolio with a focus on maintainability,
+                            technical evidence and safe delivery. The case-study content is provisional.</p>
+                        <div class="case-study-overview">
+                            <div class="case-study-overview__item">
+                                <h3>The problem</h3>
+                                <p>The existing portfolio needs stronger technical evidence and a clearer engineering narrative.</p>
+                            </div>
+                            <div class="case-study-overview__item">
+                                <h3>The solution</h3>
+                                <p>A lightweight static website with reusable components, structured technical documentation
+                                    and a controlled development workflow.</p>
+                            </div>
+                            <div class="case-study-overview__item">
+                                <h3>My role</h3>
+                                <p>Project ownership, architecture decisions, implementation oversight and validation.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
+                        <h2 id="requirements-heading">Requirements</h2>
+                        <p>The portfolio needs maintainable components, accessible navigation, responsive layouts and a
+                            release workflow that preserves the existing production site during development.</p>
+                    </section>
+
+                    <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
+                        <h2 id="architecture-heading">Architecture</h2>
+                        <p>The rebuild is edited and tested locally in VS Code, with changes tracked on GitHub’s
+                            <code>rebuild/v2</code> branch. The existing Azure Static Web Apps workflow runs on pushes to
+                            <code>main</code> and pull requests targeting <code>main</code>. Its app source is the repository
+                            root. The rebuild uses <code>site/</code> for local previews, and its release and preview
+                            behaviour still need verification.</p>
+
+                        <figure class="architecture-figure">
+                            <div class="technical-scroll" role="region" aria-label="Architecture diagram">
+                                <img src="/assets/images/azure-portfolio-case-study-architecture.svg" width="800" height="440"
+                                    alt="Local VS Code changes go to rebuild/v2 in GitHub. The main branch deploys through GitHub Actions to Azure Static Web Apps. Visitors resolve the domain through Azure DNS and connect directly to hosting over HTTPS.">
+                            </div>
+                            <figcaption>Local redevelopment on <code>rebuild/v2</code>, the existing production workflow
+                                from <code>main</code>, and the separate DNS and HTTPS paths for visitors.</figcaption>
+                        </figure>
+
+                        <div class="technical-scroll" role="region" aria-labelledby="architecture-components-caption">
+                            <table class="technical-table">
+                                <caption id="architecture-components-caption">Portfolio architecture components</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Responsibility</th>
+                                        <th scope="col">Engineering considerations</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">VS Code</th>
+                                        <td>Edit and review the rebuild locally.</td>
+                                        <td>Serve <code>site/</code> as the web root for local previews and check changes before publishing.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">GitHub</th>
+                                        <td>Track the source and review changes.</td>
+                                        <td>Develop on <code>rebuild/v2</code>. Keep the production source on <code>main</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">GitHub Actions</th>
+                                        <td>Run the Azure Static Web Apps deployment workflow.</td>
+                                        <td>The workflow listens for pushes to <code>main</code> and pull requests targeting it. The configured app source is the repository root.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Azure Static Web Apps</th>
+                                        <td>Host and serve the existing production portfolio.</td>
+                                        <td>The rebuild release and its preview behaviour still require validation.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Azure DNS</th>
+                                        <td>Resolve the portfolio’s custom domain.</td>
+                                        <td>The browser connects to the hosting endpoint over HTTPS after DNS resolution.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Static frontend assets</th>
+                                        <td>Provide the HTML, shared CSS, JavaScript and images.</td>
+                                        <td>The rebuild keeps its static assets in <code>site/</code>. The production workflow currently uses the repository root.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <section class="technical-callout technical-callout--information" aria-labelledby="dns-callout-heading">
+                            <h3 class="technical-callout__heading" id="dns-callout-heading">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" aria-hidden="true" focusable="false">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 11v5m0-8h.01" />
+                                </svg>
+                                DNS resolution and HTTPS
+                            </h3>
+                            <p>Azure DNS publishes the custom domain records used by the visitor’s resolver. After
+                                resolution, the visitor’s browser connects over HTTPS directly to Azure Static Web Apps.</p>
+                        </section>
+                    </section>
+
+                    <section class="case-study-section" id="technical-decisions" aria-labelledby="technical-decisions-heading" tabindex="-1">
+                        <h2 id="technical-decisions-heading">Technical decisions</h2>
+                        <p>These records describe approved architectural decisions. The rebuild and its release
+                            validation are still in progress.</p>
+
+                        <section class="technical-callout technical-callout--success" aria-labelledby="branch-callout-heading">
+                            <h3 class="technical-callout__heading" id="branch-callout-heading">Branch separation verified</h3>
+                            <p>The repository has separate <code>rebuild/v2</code> and <code>main</code> references.
+                                The workflow’s push trigger names <code>main</code> only.</p>
+                        </section>
+
+                        <div class="technical-decisions">
+                            <details class="technical-decision" id="adr-001">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label">
+                                        <span class="technical-decision__identifier">ADR-001</span>
+                                        <strong>Retain Azure Static Web Apps</strong>
+                                    </span>
+                                    <span class="technical-decision__status">Accepted</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The live portfolio already uses Azure Static Web Apps. Redevelopment must preserve the existing production release.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>Retain Azure Static Web Apps for hosting.</dd>
+                                    <dt>Alternatives considered</dt>
+                                    <dd>The available record covers retaining the existing host. An evaluation of other providers is unrecorded.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Keeping the host in place limits infrastructure changes while the portfolio is rebuilt.</dd>
+                                    <dt>Trade-offs and consequences</dt>
+                                    <dd>The rebuild must work within the existing service and deployment constraints. The release still needs separate validation.</dd>
+                                </dl>
+                            </details>
+
+                            <details class="technical-decision" id="adr-002">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label">
+                                        <span class="technical-decision__identifier">ADR-002</span>
+                                        <strong>Use semantic HTML, shared CSS and minimal vanilla JavaScript</strong>
+                                    </span>
+                                    <span class="technical-decision__status">Accepted</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The portfolio needs reusable presentation and accessible navigation across a small set of pages.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>Use semantic HTML, shared CSS and minimal vanilla JavaScript.</dd>
+                                    <dt>Alternatives considered</dt>
+                                    <dd>The specification records the selected stack. A comparison of alternative frontend stacks is unrecorded.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>HTML provides the base content, CSS shares the presentation, and JavaScript enhances interactions where needed.</dd>
+                                    <dt>Trade-offs and consequences</dt>
+                                    <dd>Common markup and progressive enhancement require direct maintenance and regression testing.</dd>
+                                </dl>
+                            </details>
+
+                            <details class="technical-decision" id="adr-003">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label">
+                                        <span class="technical-decision__identifier">ADR-003</span>
+                                        <strong>Separate development from production</strong>
+                                    </span>
+                                    <span class="technical-decision__status">Accepted</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The existing portfolio must remain available while the rebuild evolves in reviewable phases.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>Develop on <code>rebuild/v2</code> and reserve <code>main</code> for the production release workflow.</dd>
+                                    <dt>Alternatives considered</dt>
+                                    <dd>The available record covers the selected branch separation. Other branching approaches are unrecorded.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Separate branches let the rebuild progress independently of the configured production push trigger.</dd>
+                                    <dt>Trade-offs and consequences</dt>
+                                    <dd>The release requires a reviewed integration step and validation of the rebuilt site’s publishing path.</dd>
+                                </dl>
+                            </details>
+
+                            <details class="technical-decision" id="adr-004">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label">
+                                        <span class="technical-decision__identifier">ADR-004</span>
+                                        <strong>Shared navigation and footer architecture</strong>
+                                    </span>
+                                    <span class="technical-decision__status">Accepted</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Six static pages share navigation and footer conventions. The intended web root for the rebuild is <code>site/</code>.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>Use complete static HTML documents with shared CSS and JavaScript. Use root-relative paths and progressively enhance mobile navigation.</dd>
+                                    <dt>Alternatives considered</dt>
+                                    <dd>Runtime JavaScript HTML injection, lightweight build-time templates, and an established static site generator.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Complete HTML makes the shared navigation available on the first response and without JavaScript or a component request.</dd>
+                                    <dt>Trade-offs and consequences</dt>
+                                    <dd>Repeated markup can drift. Apply shared updates across pages and check navigation state and root-relative URLs.</dd>
+                                </dl>
+                            </details>
+                        </div>
+
+                        <section class="technical-callout technical-callout--warning" aria-labelledby="release-callout-heading">
+                            <h3 class="technical-callout__heading" id="release-callout-heading">Release constraint</h3>
+                            <p>Preserve the existing production deployment workflow until the approved release phase.
+                                Review application paths and verify preview behaviour as part of that release work.</p>
+                        </section>
+                    </section>
+
+                    <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
+                        <h2 id="implementation-heading">Implementation</h2>
+                        <p>Development is split into reviewable phases on the <code>rebuild/v2</code> branch. The milestones
+                            below describe the work available in the repository. Release validation is still pending.</p>
+                        <ol class="implementation-steps">
+                            <li>
+                                <h3>Isolate redevelopment</h3>
+                                <p>Keep the rebuild on <code>rebuild/v2</code> while the existing production workflow uses
+                                    <code>main</code> for its push trigger. The
+                                    <a href="#branch-callout-heading">branch verification note</a> records that separation.</p>
+                            </li>
+                            <li>
+                                <h3>Configure the local preview</h3>
+                                <p>The checked-in VS Code settings configure Live Server to serve <code>site/</code> on the
+                                    loopback interface. This lets root-relative links resolve from the rebuilt site root.</p>
+                                <figure class="code-snippet">
+                                    <figcaption class="code-snippet__header">
+                                        <span class="code-snippet__title" id="preview-code-title">Live Server configuration</span>
+                                        <span class="code-snippet__language">JSON</span>
+                                        <button class="button button--secondary code-snippet__copy" type="button"
+                                            aria-label="Copy live server configuration" hidden>Copy</button>
+                                    </figcaption>
+                                    <div class="technical-scroll code-snippet__scroll" role="region" aria-labelledby="preview-code-title">
+                                        <pre><code>{
+    "liveServer.settings.root": "/site",
+    "liveServer.settings.port": 5500,
+    "liveServer.settings.host": "127.0.0.1"
+}</code></pre>
+                                    </div>
+                                    <p class="code-snippet__feedback text-muted" role="status" hidden></p>
+                                </figure>
+                            </li>
+                            <li>
+                                <h3>Share visual tokens across pages</h3>
+                                <p>Set common colour, spacing and component tokens in the shared stylesheet. The following
+                                    excerpt is from its <code>:root</code> rule.</p>
+                                <figure class="code-snippet">
+                                    <figcaption class="code-snippet__header">
+                                        <span class="code-snippet__title" id="tokens-code-title">Shared design token excerpt</span>
+                                        <span class="code-snippet__language">CSS</span>
+                                        <button class="button button--secondary code-snippet__copy" type="button"
+                                            aria-label="Copy shared design token excerpt" hidden>Copy</button>
+                                    </figcaption>
+                                    <div class="technical-scroll code-snippet__scroll" role="region" aria-labelledby="tokens-code-title">
+                                        <pre><code>:root {
+    --color-background: #0B1120;
+    --color-surface: #111827;
+    --color-accent: #38BDF8;
+    --radius-card: 0.5rem;
+    --control-min-size: 2.75rem;
+}</code></pre>
+                                    </div>
+                                    <p class="code-snippet__feedback text-muted" role="status" hidden></p>
+                                </figure>
+                            </li>
+                            <li>
+                                <h3>Build and validate reusable components</h3>
+                                <p>Review shared navigation, the project catalogue and case-study components with responsive,
+                                    keyboard and regression checks. See the <a href="#testing-results">testing and results</a>
+                                    section for the review scope.</p>
+                                <section class="technical-callout technical-callout--information" aria-labelledby="local-validation-heading">
+                                    <h4 class="technical-callout__heading" id="local-validation-heading">Local validation scope</h4>
+                                    <p>These checks cover the development branch. Release approval and production verification
+                                        follow the deployment phase.</p>
+                                </section>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
+                        <h2 id="security-costs-heading">Security &amp; costs</h2>
+                        <p>The project requires preserving the production deployment, keeping credentials out of public
+                            files and avoiding additional cloud resources unless justified.</p>
+                    </section>
+
+                    <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
+                        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+                        <p>These findings are recorded from local browser evidence and source inspection. Both remain open.</p>
+                        <div class="troubleshooting-records">
+                            <article class="troubleshooting-record" id="favicon-record" aria-labelledby="favicon-record-heading">
+                                <header class="troubleshooting-record__header">
+                                    <p class="troubleshooting-record__identifier">TR-001</p>
+                                    <h3 id="favicon-record-heading">Local favicon request returns 404</h3>
+                                    <span class="documentation-status" data-state="open">Open</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>Chrome records a 404 for <code>/favicon.ico</code> when the rebuild is served locally.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>The loopback network log identifies the request. The <code>site/</code> directory has no favicon asset.</dd>
+                                    <dt>Root cause</dt>
+                                    <dd>The browser requests the conventional favicon path and the local site has no file at that path.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>Deferred. Add the approved favicon assets and references during the release work.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>After the change, verify that the favicon loads and the browser records a successful response.</dd>
+                                </dl>
+                            </article>
+
+                            <article class="troubleshooting-record" id="description-record" aria-labelledby="description-record-heading">
+                                <header class="troubleshooting-record__header">
+                                    <p class="troubleshooting-record__identifier">TR-002</p>
+                                    <h3 id="description-record-heading">Homepage meta description is missing</h3>
+                                    <span class="documentation-status" data-state="open">Open</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>The baseline homepage leaves its search description unspecified.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>The baseline redirect’s destination, <code>home.html</code>, and the rebuild’s <code>site/index.html</code> were checked.</dd>
+                                    <dt>Root cause</dt>
+                                    <dd>Neither document declares a <code>meta</code> description element in its head.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>Deferred. Add approved homepage description copy during the metadata review.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>Inspect the resulting HTML and repeat the relevant SEO check when final measurements are taken.</dd>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
+                        <h2 id="testing-results-heading">Testing &amp; results</h2>
+                        <p>Local automated checks and owner-confirmed manual acceptance apply to the milestones reviewed
+                            so far. Final production validation and Lighthouse measurements are pending.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="milestone-checks-caption">
+                            <table class="technical-table">
+                                <caption id="milestone-checks-caption">Development and release checks</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Test or metric</th>
+                                        <th scope="col">Acceptance criterion</th>
+                                        <th scope="col" class="technical-table__status">Result</th>
+                                        <th scope="col">Evidence or verification method</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Local automated checks</th>
+                                        <td>The catalogue and case-study components remain usable across tested widths and input modes.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>Local Chrome milestone checks covered responsive layout, keyboard operation, fragment links and JavaScript fallback.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Owner-confirmed manual checks</th>
+                                        <td>The case-study foundation meets the owner’s acceptance checks.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>The owner confirmed 18 manual acceptance checks for the case-study foundation.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Final production validation</th>
+                                        <td>The approved release loads from the production host and passes release checks.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Verify the release, public URLs and deployment behaviour during the approved deployment phase.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>The owner reported the following existing-homepage Lighthouse baseline on
+                            <time datetime="2026-11-28">28 November 2026</time>, with matching desktop and mobile scores.
+                            Final rebuild measurements are pending.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="lighthouse-caption">
+                            <table class="technical-table">
+                                <caption id="lighthouse-caption">Homepage Lighthouse baseline and final measurements</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Metric</th>
+                                        <th scope="col">Owner-reported baseline</th>
+                                        <th scope="col" class="technical-table__status">Final rebuild</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Performance</th>
+                                        <td>100</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Accessibility</th>
+                                        <td>100</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Best practices</th>
+                                        <td>96</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">SEO</th>
+                                        <td>90</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="lessons-learned" aria-labelledby="lessons-learned-heading" tabindex="-1">
+                        <h2 id="lessons-learned-heading">Lessons learned</h2>
+                        <ul class="lesson-list">
+                            <li>
+                                <h3>Keep navigation in the document</h3>
+                                <dl class="documentation-fields">
+                                    <dt>Observation</dt>
+                                    <dd>Authored section links and native disclosures stay usable without JavaScript.</dd>
+                                    <dt>Why it matters</dt>
+                                    <dd>Readers can still navigate and expand technical content if the shared script fails.</dd>
+                                    <dt>How it informs future work</dt>
+                                    <dd>Use complete HTML for core interactions and add enhancements where useful.</dd>
+                                </dl>
+                            </li>
+                            <li>
+                                <h3>Validate shared components across pages</h3>
+                                <dl class="documentation-fields">
+                                    <dt>Observation</dt>
+                                    <dd>A single stylesheet and script serve the catalogue, credentials and case studies.</dd>
+                                    <dt>Why it matters</dt>
+                                    <dd>A component change can affect pages outside the one being developed.</dd>
+                                    <dt>How it informs future work</dt>
+                                    <dd>Keep selectors scoped and include representative pages in milestone checks.</dd>
+                                </dl>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
+                        <h2 id="next-steps-heading">Next steps</h2>
+                        <div class="delivery-status">
+                            <div>
+                                <h3>Completed development milestones</h3>
+                                <ul>
+                                    <li>Established the local preview and shared site components.</li>
+                                    <li>Built the reference case-study structure, navigation and technical components.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Outstanding work</h3>
+                                <ul>
+                                    <li>Apply the components to the second case study.</li>
+                                    <li>Verify the final technical content, supporting evidence and metadata.</li>
+                                    <li>Complete approved release and production validation, including final Lighthouse measurements.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </article>
+            </div>
+
+            <a class="button button--secondary" href="/projects.html">Back to Projects</a>
         </div>
     </main>
 

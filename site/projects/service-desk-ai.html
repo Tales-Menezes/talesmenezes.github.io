@@ -41,9 +41,494 @@
 
     <main class="site-main section" id="main-content" tabindex="-1">
         <div class="container">
-            <h1>Service Desk AI Knowledge Base</h1>
-            <p>This personal technical project will be documented in a future case study.</p>
-            <p><a href="/projects.html">Back to projects</a></p>
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><span aria-current="page">Service Desk AI Knowledge Base</span></li>
+                </ol>
+            </nav>
+
+            <header class="case-study-hero">
+                <div class="case-study-hero__classification">
+                    <p class="section-eyebrow">AUTOMATION &amp; AI</p>
+                    <span class="project-status project-status--working-prototype">Working prototype</span>
+                </div>
+                <h1 id="case-study-title">Service Desk AI Knowledge Base.</h1>
+                <p class="case-study-hero__lead">Exploring intelligent knowledge retrieval to help service desk engineers
+                    find relevant technical documentation more efficiently.</p>
+                <dl class="case-study-meta">
+                    <div>
+                        <dt>Project type</dt>
+                        <dd>Personal project</dd>
+                    </div>
+                </dl>
+                <ul class="tech-tags" role="list" aria-label="Technologies">
+                    <li class="tech-tag">Python</li>
+                    <li class="tech-tag">Flask</li>
+                    <li class="tech-tag">Azure AI Search</li>
+                    <li class="tech-tag">Terraform</li>
+                    <li class="tech-tag">Docker</li>
+                </ul>
+                <div class="case-study-hero__actions">
+                    <a class="button button--primary external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base"
+                            target="_blank" rel="noopener noreferrer" aria-label="View repository (opens in a new tab)"
+                            title="Opens in a new tab">
+                            View repository<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                            </svg>
+                        </a>
+                </div>
+            </header>
+
+            <div class="case-study-layout">
+                <nav class="case-study-toc" aria-label="On this page">
+                    <p class="case-study-toc__heading">On this page</p>
+                    <button class="button button--secondary case-study-toc__toggle" type="button"
+                        aria-expanded="false" aria-controls="case-study-contents" hidden>
+                        On this page
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <ul class="case-study-toc__list" id="case-study-contents" role="list">
+                        <li><a class="case-study-toc__link" href="#overview">Overview</a></li>
+                        <li><a class="case-study-toc__link" href="#requirements">Requirements</a></li>
+                        <li><a class="case-study-toc__link" href="#architecture">Architecture</a></li>
+                        <li><a class="case-study-toc__link" href="#technical-decisions">Technical decisions</a></li>
+                        <li><a class="case-study-toc__link" href="#implementation">Implementation</a></li>
+                        <li><a class="case-study-toc__link" href="#security-costs">Security &amp; costs</a></li>
+                        <li><a class="case-study-toc__link" href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a class="case-study-toc__link" href="#testing-results">Testing &amp; results</a></li>
+                        <li><a class="case-study-toc__link" href="#lessons-learned">Lessons learned</a></li>
+                        <li><a class="case-study-toc__link" href="#next-steps">Next steps</a></li>
+                    </ul>
+                </nav>
+
+                <article class="case-study-content" aria-labelledby="case-study-title">
+                    <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+                        <h2 id="overview-heading">Overview</h2>
+                        <p>This personal project explores how service desk engineers could search a collection of technical procedures.
+                            The reviewed source shows a keyword retrieval path and supporting document ingestion. The case study is
+                            provisional pending Phase 4 evidence review.</p>
+                        <div class="case-study-overview">
+                            <div class="case-study-overview__item">
+                                <h3>The problem</h3>
+                                <p>Engineers may need to locate relevant procedures across several knowledge documents.</p>
+                            </div>
+                            <div class="case-study-overview__item">
+                                <h3>The solution</h3>
+                                <p>A prototype that ingests documents, prepares text chunks, associates metadata and retrieves
+                                    matching content from a search index.</p>
+                            </div>
+                            <div class="case-study-overview__item">
+                                <h3>My role</h3>
+                                <p>Personal project development covering application implementation, cloud integration,
+                                    infrastructure automation and testing.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
+                        <h2 id="requirements-heading">Requirements</h2>
+                        <p>The repository describes a searchable collection of service desk documents with client-aware retrieval.
+                            The prototype separates local application work from cloud provisioning and uses metadata to organise
+                            indexed content.</p>
+                        <ul>
+                            <li>Prepare text from PDF, DOCX, TXT and Markdown files and retain source and category context.</li>
+                            <li>Return relevant chunks with an optional client filter in the keyword query route.</li>
+                            <li>Keep the local development workflow manageable and the cloud resources reproducible.</li>
+                        </ul>
+                        <p>Future validation should cover document handling, retrieval relevance, authorisation and infrastructure cost.
+                            Each needs its own evidence before a production use case can be considered.</p>
+                    </section>
+
+                    <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
+                        <h2 id="architecture-heading">Architecture</h2>
+                        <p>The Flask upload route saves a temporary file, extracts text, then removes the file after processing.
+                            The ingestion code splits text into overlapping chunks and attaches client, category and source fields.
+                            The Azure query path sends keyword text and an optional client filter to Azure AI Search, then renders
+                            matching chunks for the engineer.</p>
+                        <figure class="architecture-figure">
+                            <div class="technical-scroll" role="region" aria-label="Knowledge base architecture diagram">
+                                <img src="/assets/images/service-desk-ai-case-study-architecture.svg" width="840" height="494"
+                                    alt="Documents flow through Flask upload, text extraction, chunking and metadata into the search index. Flask sends keyword queries and an optional client filter to Azure AI Search and renders the returned chunks. Separately, PowerShell and Terraform provision Azure resources and the index.">
+                            </div>
+                            <figcaption>Source-reviewed application and provisioning paths at <code>c811a01</code>.
+                                Solid arrows show application data. The dashed arrow shows provisioning and index setup.</figcaption>
+                        </figure>
+                        <div class="technical-scroll" role="region" aria-labelledby="knowledge-base-components-caption">
+                            <table class="technical-table">
+                                <caption id="knowledge-base-components-caption">Knowledge base architecture components</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Responsibility</th>
+                                        <th scope="col">Engineering considerations</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Python and Flask</th>
+                                        <td>Accept document uploads and search requests.</td>
+                                        <td>Blueprints separate upload and query handling.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Document processing</th>
+                                        <td>Extract text and prepare overlapping chunks.</td>
+                                        <td>The source supports PDF, DOCX, TXT and Markdown, with 700-token chunks and a 100-token overlap by default.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Metadata</th>
+                                        <td>Store client, category, title and source context.</td>
+                                        <td>The inspected query route filters by client. Category is recorded and indexed for filtering.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Azure AI Search</th>
+                                        <td>Index chunks and return matching text.</td>
+                                        <td>The reviewed query sends keyword text. Embedding preparation and a vector field exist in source, while vector, hybrid and semantic query behaviour remain unverified.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Local JSON mock</th>
+                                        <td>Provide a selectable backend for development.</td>
+                                        <td>Backend selection is explicit. Local startup and retrieval need validation.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Terraform and PowerShell</th>
+                                        <td>Define Azure resources and script index setup.</td>
+                                        <td>Terraform defines the resource group, Basic search service and storage. PowerShell invokes provisioning and index creation.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Azure Storage</th>
+                                        <td>Define storage alongside the search service.</td>
+                                        <td>The inspected upload and search routes use temporary files and the search backend. The provisioned storage has a separate role.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Docker</th>
+                                        <td>Package the Flask app for local container execution.</td>
+                                        <td>Docker Compose defines a local app service. Cloud container deployment is unverified.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <section class="technical-callout technical-callout--information" aria-labelledby="retrieval-evidence-heading">
+                            <h3 class="technical-callout__heading" id="retrieval-evidence-heading">Retrieval scope</h3>
+                            <p>The reviewed Azure search method issues keyword queries. The ingestion and schema code include embedding-related support. Vector, hybrid and semantic retrieval need separate implementation or validation evidence.</p>
+                        </section>
+                    </section>
+
+                    <section class="case-study-section" id="technical-decisions" aria-labelledby="technical-decisions-heading" tabindex="-1">
+                        <h2 id="technical-decisions-heading">Technical decisions</h2>
+                        <p>These records describe design choices visible in the source. Their trade-offs are engineering observations
+                            for this case study.</p>
+                        <div class="technical-decisions">
+                            <details class="technical-decision" id="decision-keyword">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Use Azure AI Search for keyword retrieval</strong></span>
+                                    <span class="technical-decision__status">Observed</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The prototype needs to retrieve relevant chunks with document context.</dd>
+                                    <dt>Selected approach</dt>
+                                    <dd>Send a keyword query and optional client filter to the configured Azure AI Search index.</dd>
+                                    <dt>Alternatives and rationale</dt>
+                                    <dd>The reviewed revision documents the implementation. Historical comparisons and rationale remain unverified.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Search depends on index configuration and metadata quality. Relevance needs separate measurement.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision" id="decision-flask">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Separate upload and search routes in Flask</strong></span>
+                                    <span class="technical-decision__status">Observed</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Ingestion and retrieval have different responsibilities.</dd>
+                                    <dt>Selected approach</dt>
+                                    <dd>Use Python and Flask blueprints for file preparation and search requests, with separate backend services.</dd>
+                                    <dt>Alternatives and rationale</dt>
+                                    <dd>The reviewed revision documents the implementation. Historical comparisons and rationale remain unverified.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Separate services make the data paths easier to trace. An integrated run is still needed to verify both paths together.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision" id="decision-infrastructure">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Provision development resources with Terraform</strong></span>
+                                    <span class="technical-decision__status">Observed</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Cloud-backed development needs a repeatable infrastructure definition.</dd>
+                                    <dt>Selected approach</dt>
+                                    <dd>Define search and storage in Terraform. Use PowerShell to coordinate infrastructure and index setup.</dd>
+                                    <dt>Alternatives and rationale</dt>
+                                    <dd>The reviewed revision documents the implementation. Historical comparisons and rationale remain unverified.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Repeatability depends on reviewed configuration, credentials and resource cleanup. Billing and deployment outcomes need separate evidence.</dd>
+                                </dl>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
+                        <h2 id="implementation-heading">Implementation</h2>
+                        <p>The following milestones describe what is present in the reviewed source revision. Runtime checks are
+                            tracked in <a href="#testing-results">Testing &amp; results</a>.</p>
+                        <ol class="implementation-steps">
+                            <li>
+                                <h3>Establish the application and local environment</h3>
+                                <p>Register Flask upload and search blueprints and select the Azure or local mock backend through
+                                    configuration. Docker and Compose define a local app container.</p>
+                            </li>
+                            <li>
+                                <h3>Prepare documents</h3>
+                                <p>Extract text from supported files, chunk it with overlap, and attach client, category, title and
+                                    source metadata.</p>
+                            </li>
+                            <li>
+                                <h3>Define and populate the index</h3>
+                                <p>The index setup script defines searchable title and content fields and filterable client and
+                                    category fields. The Azure upload service writes prepared records to the configured index.</p>
+                            </li>
+                            <li>
+                                <h3>Retrieve matching chunks</h3>
+                                <p>The inspected search service passes query text and a filter to the Azure client. The filter is
+                                    built from the optional client input.</p>
+                                <figure class="code-snippet">
+                                    <figcaption class="code-snippet__header">
+                                        <span class="code-snippet__title" id="keyword-code-title">Azure keyword query excerpt</span>
+                                        <span class="code-snippet__language">Python</span>
+                                        <button class="button button--secondary code-snippet__copy" type="button"
+                                            aria-label="Copy azure keyword query excerpt" hidden>Copy</button>
+                                    </figcaption>
+                                    <div class="technical-scroll code-snippet__scroll" role="region" aria-labelledby="keyword-code-title">
+                                        <pre><code>results = self.client.search(
+    search_text=query or "*",
+    filter=filter_expr,
+    top=top,
+    select=["id", "title", "content", "client", "category", "source_file", "chunk_index"],
+)</code></pre>
+                                    </div>
+                                    <p class="code-snippet__feedback text-muted" role="status" hidden></p>
+                                </figure>
+                                <p>Source <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base/blob/c811a015fd6e344ef98c71bd2a7aaaed92ffe80b/app/services/azure_search_query_service.py"
+                                    target="_blank" rel="noopener noreferrer" aria-label="Query code (opens in a new tab)"
+                                    title="Opens in a new tab">
+                                    Query code<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                    </svg>
+                                    </a>.</p>
+                            </li>
+                            <li>
+                                <h3>Define development infrastructure</h3>
+                                <p>The search resource uses the Basic tier with one replica and one partition in the reviewed
+                                    configuration. This excerpt records the configuration choice.</p>
+                                <figure class="code-snippet">
+                                    <figcaption class="code-snippet__header">
+                                        <span class="code-snippet__title" id="terraform-code-title">Search service sizing excerpt</span>
+                                        <span class="code-snippet__language">Terraform</span>
+                                        <button class="button button--secondary code-snippet__copy" type="button"
+                                            aria-label="Copy search service sizing excerpt" hidden>Copy</button>
+                                    </figcaption>
+                                    <div class="technical-scroll code-snippet__scroll" role="region" aria-labelledby="terraform-code-title">
+                                        <pre><code>sku = "basic"
+
+replica_count   = 1
+partition_count = 1</code></pre>
+                                    </div>
+                                    <p class="code-snippet__feedback text-muted" role="status" hidden></p>
+                                </figure>
+                                <p>Source <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base/blob/c811a015fd6e344ef98c71bd2a7aaaed92ffe80b/terraform/main.tf"
+                                    target="_blank" rel="noopener noreferrer" aria-label="Terraform (opens in a new tab)"
+                                    title="Opens in a new tab">
+                                    Terraform<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                    </svg>
+                                    </a>.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
+                        <h2 id="security-costs-heading">Security &amp; costs</h2>
+                        <p>The Azure search clients read connection settings and an access key from their environment. The upload
+                            route processes a temporary file and removes it after the request. Use sanitised documents for
+                            validation and verify credential storage, access and retention before handling sensitive material.</p>
+                        <section class="technical-callout technical-callout--warning" aria-labelledby="isolation-heading">
+                            <h3 class="technical-callout__heading" id="isolation-heading">Authorisation and tenant isolation</h3>
+                            <p>Client metadata filters narrow query results. Tenant isolation requires a separate security and authorisation boundary, and filter behaviour alone provides insufficient evidence of isolation.</p>
+                        </section>
+                        <p>The Terraform definition uses the Basic search tier and tags development infrastructure as ephemeral.
+                            Review and clean up resources after approved testing. Actual usage and costs require billing evidence.</p>
+                    </section>
+
+                    <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
+                        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+                        <p>The source review found one local mock startup issue at <code>c811a01</code>. This record describes a static
+                            finding. Runtime reproduction and a verified fix remain pending.</p>
+                        <div class="troubleshooting-records">
+                            <article class="troubleshooting-record" id="mock-path-record" aria-labelledby="mock-path-heading">
+                                <header class="troubleshooting-record__header">
+                                    <p class="troubleshooting-record__identifier">Source review</p>
+                                    <h3 id="mock-path-heading">Local mock query path needs verification</h3>
+                                    <span class="documentation-status" data-state="open">Open</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>Selecting the local query backend can raise a name error when it constructs the mock service.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd><a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base/blob/c811a015fd6e344ef98c71bd2a7aaaed92ffe80b/app/services/mock_search_query_service.py"
+                                        target="_blank" rel="noopener noreferrer" aria-label="Mock source (opens in a new tab)"
+                                        title="Opens in a new tab">
+                                        Mock source<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                        </svg>
+                                        </a> builds its default storage path in the constructor.</dd>
+                                    <dt>Root cause</dt>
+                                    <dd>At the reviewed revision, the constructor refers to <code>Path</code> without an import.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>Review the import in the current subject project and confirm the mock index writer and reader use the intended location.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>Start the mock backend with sanitised test data and check upload, query and filtering. A runtime check has yet to be recorded here.</dd>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
+                        <h2 id="testing-results-heading">Testing &amp; results</h2>
+                        <p>The owner reported successful keyword retrieval historically. The repository README records the Azure
+                            upload-and-search workflow, and the reviewed source shows the query implementation. This case-study review
+                            inspected source only. Independent application test results are pending.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="knowledge-base-results-caption">
+                            <table class="technical-table">
+                                <caption id="knowledge-base-results-caption">Knowledge base evidence and validation</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Test area</th>
+                                        <th scope="col">Acceptance criterion</th>
+                                        <th scope="col" class="technical-table__status">Status</th>
+                                        <th scope="col">Evidence or verification method</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Application startup</th>
+                                        <td>Flask loads the routes with the intended backend.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Inspect the app factory and run a local startup check with sanitised configuration.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Document ingestion</th>
+                                        <td>Supported files produce searchable chunks with source metadata.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Extractor and chunking code inspected. Use a small sanitised fixture per supported format.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Keyword retrieval</th>
+                                        <td>A known phrase returns the relevant indexed chunk.</td>
+                                        <td class="technical-table__status"><span class="documentation-status">Reported</span></td>
+                                        <td>Owner-reported historical result. The README records the workflow. Independent test output remains pending.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Client and category metadata</th>
+                                        <td>Client filtering returns matching records and category metadata is retained.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Client filter and category fields reviewed in source. Verify the results with a controlled dataset.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Provisioning and local mock</th>
+                                        <td>The declared resources and local mock each work in their intended context.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Terraform, PowerShell and mock services reviewed. See the local mock source finding.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Vector, hybrid and semantic retrieval</th>
+                                        <td>Each mode returns results through a verified query path.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Embedding support appears in ingestion and schema code. Query modes and relevance remain unverified.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Security and authorisation</th>
+                                        <td>Access checks enforce document boundaries independently of client filtering.</td>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
+                                        <td>Define an authorisation test matrix and record the observed results.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Source revision <code>c811a01</code>. See the <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base/blob/c811a015fd6e344ef98c71bd2a7aaaed92ffe80b/README.md"
+                            target="_blank" rel="noopener noreferrer" aria-label="README (opens in a new tab)"
+                            title="Opens in a new tab">
+                            README<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                            </svg>
+                            </a>
+                            for the historical notes and manual procedure.</p>
+                    </section>
+
+                    <section class="case-study-section" id="lessons-learned" aria-labelledby="lessons-learned-heading" tabindex="-1">
+                        <h2 id="lessons-learned-heading">Lessons learned</h2>
+                        <ul class="lesson-list">
+                            <li>
+                                <h3>Relevance starts with document preparation</h3>
+                                <dl class="documentation-fields">
+                                    <dt>Observation</dt>
+                                    <dd>Chunk boundaries and metadata shape what a keyword query can return.</dd>
+                                    <dt>Why it matters</dt>
+                                    <dd>Poor extraction or incomplete metadata can hide relevant material or strip useful context.</dd>
+                                    <dt>How it informs future work</dt>
+                                    <dd>Build a sanitised evaluation set with expected matches and record indexing and query behaviour separately.</dd>
+                                </dl>
+                            </li>
+                            <li>
+                                <h3>Provisioning and retrieval need separate evidence</h3>
+                                <dl class="documentation-fields">
+                                    <dt>Observation</dt>
+                                    <dd>Terraform and the application address different parts of the prototype.</dd>
+                                    <dt>Why it matters</dt>
+                                    <dd>A successful resource setup says little about search behaviour or document access.</dd>
+                                    <dt>How it informs future work</dt>
+                                    <dd>Record separate checks for deployment configuration, local development and retrieval.</dd>
+                                </dl>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
+                        <h2 id="next-steps-heading">Next steps</h2>
+                        <div class="delivery-status">
+                            <div>
+                                <h3>Available in the reviewed source</h3>
+                                <ul>
+                                    <li>Flask routes for upload and search.</li>
+                                    <li>Extraction, chunking, metadata and Azure keyword query code.</li>
+                                    <li>Terraform resources, PowerShell setup and a local Docker definition.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Outstanding validation and development</h3>
+                                <ul>
+                                    <li>Run sanitised checks for each supported file format, client filtering and local mock behaviour.</li>
+                                    <li>Implement or validate vector and hybrid retrieval and measure relevance against a documented dataset.</li>
+                                    <li>Review document authorisation and handling, then record reproducible infrastructure and lifecycle checks.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </article>
+            </div>
+
+            <a class="button button--secondary" href="/projects.html">Back to Projects</a>
         </div>
     </main>
 

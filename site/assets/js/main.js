@@ -283,3 +283,276 @@
     results.hidden = false;
     catalogue.dataset.enhanced = 'true';
 })();
+
+(function initializeCaseStudyContents() {
+    const toc = document.querySelector('.case-study-layout > .case-study-toc');
+
+    if (!toc || toc.dataset.enhanced === 'true') {
+        return;
+    }
+
+    const heading = toc.querySelector('.case-study-toc__heading');
+    const toggle = toc.querySelector('.case-study-toc__toggle');
+    const list = toc.querySelector('.case-study-toc__list');
+    const links = [...(list?.querySelectorAll('a[href]') ?? [])];
+    const article = toc.parentElement.querySelector(':scope > .case-study-content');
+
+    if (!(toggle instanceof HTMLButtonElement) || toggle.type !== 'button' || toggle.disabled ||
+        !heading || !list?.id || toggle.getAttribute('aria-controls') !== list.id ||
+        document.getElementById(list.id) !== list || !links.length || !article) {
+        return;
+    }
+
+    function fragmentId(hash) {
+        if (!hash?.startsWith('#') || hash.length === 1) {
+            return null;
+        }
+
+        try {
+            return decodeURIComponent(hash.slice(1));
+        } catch {
+            return null;
+        }
+    }
+
+    const sections = [...article.querySelectorAll(':scope > .case-study-section')];
+    const targets = new Map();
+    const sectionLinks = new Map();
+    const linkTargets = new Map();
+
+    for (const section of sections) {
+        if (section.id && document.getElementById(section.id) === section) {
+            targets.set(section.id, section);
+        }
+    }
+
+    for (const link of links) {
+        const target = targets.get(fragmentId(link.getAttribute('href')));
+
+        if (target) {
+            linkTargets.set(link, target);
+            sectionLinks.set(target, link);
+        }
+    }
+
+    const desktop = window.matchMedia('(min-width: 64em)');
+    let expanded = false;
+    let currentLink;
+    let scheduleActive;
+
+    function setExpanded(value) {
+        expanded = value;
+        list.hidden = !value;
+        toggle.setAttribute('aria-expanded', String(value));
+    }
+
+    function syncLayout() {
+        const focused = document.activeElement;
+        heading.hidden = !desktop.matches;
+
+        if (desktop.matches) {
+            list.hidden = false;
+            toggle.setAttribute('aria-expanded', 'true');
+
+            if (focused === toggle) {
+                (currentLink ?? links[0]).focus();
+            }
+
+            toggle.hidden = true;
+            if (currentLink) {
+                revealInSidebar(currentLink);
+            }
+        } else {
+            toggle.hidden = false;
+            // Keep a focused contents link available when switching to the disclosure.
+            setExpanded(expanded || list.contains(focused));
+        }
+
+        scheduleActive?.({layoutChanged: true});
+    }
+
+    toggle.addEventListener('click', () => {
+        toggle.focus({preventScroll: true});
+        setExpanded(!expanded);
+    });
+
+    toc.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !desktop.matches && expanded &&
+            (event.target === toggle || list.contains(event.target))) {
+            event.stopPropagation();
+            toggle.focus();
+            setExpanded(false);
+        }
+    });
+
+    list.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || !(event.target instanceof Element)) {
+            return;
+        }
+
+        const link = event.target.closest('a[href]');
+        const target = linkTargets.get(link);
+
+        if (!target || (link.target && link.target !== '_self') || link.hasAttribute('download')) {
+            return;
+        }
+
+        if (!desktop.matches) {
+            // Move focus before hiding the list. The anchor's default action scrolls after collapse.
+            target.focus({preventScroll: true});
+            if (list.contains(document.activeElement)) {
+                toggle.focus({preventScroll: true});
+            }
+            setExpanded(false);
+        }
+
+        scheduleActive?.({fromFragment: true});
+    });
+
+    desktop.addEventListener('change', syncLayout);
+    syncLayout();
+    toc.dataset.enhanced = 'true';
+
+    if (linkTargets.size !== links.length || sectionLinks.size !== links.length ||
+        sectionLinks.size !== sections.length || typeof window.requestAnimationFrame !== 'function') {
+        return;
+    }
+
+    const header = document.querySelector('.site-header');
+    const root = document.documentElement;
+    let pendingFrame = false;
+    let preferFragment = false;
+    let remeasure = false;
+    let lastScrollY;
+
+    function sectionAtReadingLine() {
+        const remaining = root.scrollHeight - window.innerHeight;
+
+        if (remaining > 2 && remaining - window.scrollY <= 2) {
+            return sections.at(-1);
+        }
+
+        const stickyBottom = header && getComputedStyle(header).position === 'sticky'
+            ? header.getBoundingClientRect().bottom : 0;
+        const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+        const line = Math.min(window.innerHeight - 1,
+            Math.max(stickyBottom, scrollPadding) + Math.min(64, window.innerHeight * 0.12));
+
+        // Use the last section to cross one reading line, even when several fit on screen.
+        let current = sections[0];
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top > line) {
+                break;
+            }
+            current = section;
+        }
+        return current;
+    }
+
+    function revealInSidebar(link) {
+        if (!desktop.matches || toc.scrollHeight <= toc.clientHeight || toc.matches(':hover, :focus-within')) {
+            return;
+        }
+
+        // Scroll only the sidebar. Leave it alone when the reader is using its links.
+        const inset = parseFloat(getComputedStyle(toc).scrollPaddingBlockStart) || 0;
+        const top = toc.getBoundingClientRect().top + toc.clientTop + inset;
+        const bottom = top + toc.clientHeight - 2 * inset;
+        const bounds = link.getBoundingClientRect();
+
+        if (bounds.top < top) {
+            toc.scrollTop += bounds.top - top;
+        } else if (bounds.bottom > bottom) {
+            toc.scrollTop += bounds.bottom - bottom;
+        }
+    }
+
+    scheduleActive = ({fromFragment = false, layoutChanged = false} = {}) => {
+        preferFragment ||= fromFragment;
+        remeasure ||= layoutChanged;
+        if (pendingFrame) {
+            return;
+        }
+
+        pendingFrame = true;
+        window.requestAnimationFrame(() => {
+            pendingFrame = false;
+            // A trailing scroll notification from the same fragment landing need not select again.
+            if (!preferFragment && !remeasure && lastScrollY === window.scrollY) {
+                return;
+            }
+
+            lastScrollY = window.scrollY;
+            remeasure = false;
+            const fragment = preferFragment && targets.get(fragmentId(window.location.hash));
+            preferFragment = false;
+            const nextLink = sectionLinks.get(fragment || sectionAtReadingLine());
+
+            if (nextLink !== currentLink) {
+                currentLink?.removeAttribute('aria-current');
+                currentLink = nextLink;
+                currentLink.setAttribute('aria-current', 'location');
+                revealInSidebar(currentLink);
+            }
+        });
+    };
+
+    window.addEventListener('scroll', () => scheduleActive(), {passive: true});
+    window.addEventListener('resize', () => scheduleActive({layoutChanged: true}));
+    window.addEventListener('hashchange', () => scheduleActive({fromFragment: true}));
+    window.addEventListener('pageshow', () => scheduleActive({fromFragment: true}));
+    scheduleActive({fromFragment: true});
+})();
+
+(function initializeCodeSnippets() {
+    const snippets = document.querySelectorAll('.code-snippet');
+    const manualCopy = 'Clipboard access is unavailable. Select and copy the code manually.';
+
+    snippets.forEach((snippet, index) => {
+        const code = snippet.querySelector('pre > code');
+        const button = snippet.querySelector('.code-snippet__copy');
+        const feedback = snippet.querySelector('.code-snippet__feedback[role="status"]');
+
+        if (snippet.dataset.enhanced === 'true' || !code || !feedback ||
+            !(button instanceof HTMLButtonElement) || button.type !== 'button' || button.disabled) {
+            return;
+        }
+
+        snippet.dataset.enhanced = 'true';
+        feedback.hidden = false;
+
+        if (typeof navigator.clipboard?.writeText !== 'function') {
+            feedback.textContent = manualCopy;
+            return;
+        }
+
+        if (!button.getAttribute('aria-label')?.trim()) {
+            const title = snippet.querySelector('.code-snippet__title')?.textContent.trim();
+            button.setAttribute('aria-label', `Copy ${title || `code snippet ${index + 1}`}`);
+        }
+
+        let latestRequest = 0;
+
+        button.addEventListener('click', async () => {
+            button.focus({preventScroll: true});
+            const request = ++latestRequest;
+            feedback.textContent = '';
+
+            let message;
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                message = 'Copied to clipboard.';
+            } catch {
+                message = manualCopy;
+            }
+
+            // A slow response must not replace feedback from a newer activation of this button.
+            if (request === latestRequest) {
+                feedback.textContent = message;
+            }
+        });
+
+        button.hidden = false;
+    });
+})();
