@@ -199,27 +199,47 @@
     const articles = [...cards.querySelectorAll(':scope > article.project-card--detailed')];
     const projectIds = new Set();
     const categories = new Map();
+    const memberships = new Map();
     const maturityLabels = new Map([
         ['completed', 'Completed'],
         ['working-prototype', 'Working prototype'],
+        ['paused-prototype', 'Paused prototype'],
         ['in-development', 'In development'],
         ['planned', 'Planned'],
         ['archived', 'Archived']
     ]);
     const counts = new Map();
+    const normaliseLabel = (value) => value.replace(/\s+/g, ' ').trim();
 
     for (const article of articles) {
-        const {projectId, category, status} = article.dataset;
-        const label = article.querySelector('.project-card__category')?.textContent.replace(/\s+/g, ' ').trim();
+        const projectId = article.dataset.projectId?.trim();
+        const {status} = article.dataset;
+        const categoryItems = article.querySelectorAll('.project-card__category');
 
-        if (!projectId?.trim() || projectIds.has(projectId.trim()) || !category?.trim() || !label ||
-            !maturityLabels.has(status) || (categories.has(category) && categories.get(category) !== label)) {
+        if (!projectId || projectIds.has(projectId) || !categoryItems.length || !maturityLabels.has(status)) {
             console.warn('Project catalogue: invalid metadata on a detailed project article.', article);
             return;
         }
 
-        projectIds.add(projectId.trim());
-        categories.set(category, label);
+        const projectCategories = new Set();
+
+        for (const item of categoryItems) {
+            const category = item.dataset.category;
+            const label = normaliseLabel(item.textContent);
+            const existing = categories.get(category);
+
+            if (!category?.trim() || category !== category.trim() || !label || projectCategories.has(category) ||
+                (existing && existing.label !== label)) {
+                console.warn('Project catalogue: invalid category on a detailed project article.', article);
+                return;
+            }
+
+            projectCategories.add(category);
+            categories.set(category, {label, count: (existing?.count ?? 0) + 1});
+        }
+
+        projectIds.add(projectId);
+        memberships.set(article, projectCategories);
         counts.set(status, (counts.get(status) ?? 0) + 1);
     }
 
@@ -239,13 +259,14 @@
     const noun = total === 1 ? 'project' : 'projects';
     const formatResults = (visible) => `Showing ${visible} of ${total} ${noun}`;
     const buttons = [...controls.querySelectorAll(':scope > button')];
-    const expectedFilters = [['', 'All projects'], ...categories];
+    const expectedFilters = [['', {label: 'All', count: total}], ...categories];
 
     if (total > 0 && (buttons.length !== expectedFilters.length ||
         buttons.some((button, index) => {
-            const [category, label] = expectedFilters[index];
-            return button.type !== 'button' || button.dataset.projectFilter !== category ||
-                button.textContent.replace(/\s+/g, ' ').trim() !== label;
+            const [category, {label, count}] = expectedFilters[index];
+            return button.type !== 'button' || !button.disabled || button.dataset.projectFilter !== category ||
+                button.getAttribute('aria-pressed') !== String(category === '') ||
+                normaliseLabel(button.textContent) !== `${label} (${count})`;
         }) || results.textContent.trim() !== formatResults(total))) {
         console.warn('Project catalogue: pre-rendered filters or result count do not match the cards.');
         return;
@@ -262,8 +283,8 @@
     function applyFilter(category, selected) {
         let visible = 0;
 
-        for (const article of articles) {
-            article.hidden = category !== null && article.dataset.category !== category;
+        for (const [article, projectCategories] of memberships) {
+            article.hidden = category !== null && !projectCategories.has(category);
             visible += Number(!article.hidden);
         }
 

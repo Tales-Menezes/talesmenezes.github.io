@@ -45,17 +45,20 @@
                 <p class="section-eyebrow">ENGINEERING IN PRACTICE</p>
                 <h1>Projects.</h1>
                 <p class="projects-intro__lead">From technical concepts to practical solutions.</p>
-                <p class="text-muted">Exploring cloud infrastructure, automation and application development through
-                    hands-on projects, documented technical decisions and continuous learning.</p>
+                <p class="text-muted">Professional engineering experience, personal infrastructure projects and learning prototypes.</p>
             </div>
 
             <dl class="project-summary" id="project-summary" aria-label="Project summary">
                 <div class="project-summary__metric" data-project-metric="total">
                     <dt>Projects</dt>
-                    <dd>02</dd>
+                    <dd>06</dd>
                 </div>
-                <div class="project-summary__metric" data-project-metric="working-prototype">
-                    <dt>Working prototype</dt>
+                <div class="project-summary__metric" data-project-metric="completed">
+                    <dt>Completed</dt>
+                    <dd>04</dd>
+                </div>
+                <div class="project-summary__metric" data-project-metric="paused-prototype">
+                    <dt>Paused prototype</dt>
                     <dd>01</dd>
                 </div>
                 <div class="project-summary__metric" data-project-metric="in-development">
@@ -74,55 +77,61 @@
                         <p class="project-catalogue__filter-fallback text-muted">Project categories</p>
                         <div class="project-filters" role="group" aria-label="Filter projects by category">
                             <button class="button button--secondary" type="button" data-project-filter=""
-                                aria-pressed="true" disabled><span>All<span class="project-filters__remaining-label"> projects</span></span></button>
+                                aria-pressed="true" disabled>All (6)</button>
                             <button class="button button--secondary" type="button" data-project-filter="cloud-infrastructure"
-                                aria-pressed="false" disabled><span>Cloud<span class="project-filters__remaining-label"> infrastructure</span></span></button>
-                            <button class="button button--secondary" type="button" data-project-filter="automation-ai"
-                                aria-pressed="false" disabled><span>Automation<span class="project-filters__remaining-label"> &amp; AI</span></span></button>
+                                aria-pressed="false" disabled>Cloud Infrastructure (1)</button>
+                            <button class="button button--secondary" type="button" data-project-filter="automation"
+                                aria-pressed="false" disabled>Automation (4)</button>
+                            <button class="button button--secondary" type="button" data-project-filter="identity-security"
+                                aria-pressed="false" disabled>Identity &amp; Security (3)</button>
+                            <button class="button button--secondary" type="button" data-project-filter="modern-workplace"
+                                aria-pressed="false" disabled>Modern Workplace (3)</button>
+                            <button class="button button--secondary" type="button" data-project-filter="development-applied-ai"
+                                aria-pressed="false" disabled>Development &amp; Applied AI (1)</button>
                         </div>
                     </div>
                     <div class="project-catalogue__filter-row">
-                        <p class="project-catalogue__filter-fallback text-muted">Showing all published projects.</p>
-                        <p class="project-results text-muted" role="status" aria-live="polite">Showing 2 of 2 projects</p>
+                        <p class="project-catalogue__filter-fallback text-muted">Showing all 6 projects.</p>
+                        <p class="project-results text-muted" role="status" aria-live="polite">Showing 6 of 6 projects</p>
                     </div>
                 </div>
 
                 <div class="project-catalogue__cards">
                     <!-- PROJECT: azure-portfolio -->
                     <article class="project-card project-card--detailed" data-project-id="azure-portfolio"
-                        data-category="cloud-infrastructure" data-status="in-development" aria-labelledby="azure-portfolio-title">
+                        data-status="in-development" aria-labelledby="azure-portfolio-title">
                         <img class="project-card__diagram" src="/assets/images/azure-portfolio-architecture.svg"
                             width="552" height="240" alt="Deployment flow from the GitHub repository through GitHub Actions to Azure Static Web Apps.">
                         <div class="project-card__content">
                             <div class="project-card__meta">
-                                <span class="project-card__category">Cloud infrastructure</span>
+                                <span class="project-card__type">Personal engineering</span>
                                 <span class="project-status project-status--in-development">In development</span>
                             </div>
                             <div>
-                                <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Rebuild</h3>
-                                <p class="project-card__description">Rebuilding a cloud-hosted portfolio with documented engineering
-                                    decisions, automated deployment and a focus on accessibility.</p>
+                                <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Platform</h3>
+                                <p class="project-card__description">Designing and delivering a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.</p>
                             </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="cloud-infrastructure">Cloud Infrastructure</li>
+                                <li class="project-card__category" data-category="automation">Automation</li>
+                            </ul>
                             <ul class="tech-tags" role="list" aria-label="Technologies">
                                 <li class="tech-tag">Azure Static Web Apps</li>
-                                <li class="tech-tag">GitHub Actions</li>
                                 <li class="tech-tag">Azure DNS</li>
-                                <li class="tech-tag">HTML / CSS / JS</li>
+                                <li class="tech-tag">GitHub Actions</li>
                             </ul>
                             <div class="project-card__focus">
                                 <h4 id="azure-portfolio-focus-title">Engineering focus</h4>
                                 <ul class="project-card__focus-list" aria-labelledby="azure-portfolio-focus-title">
+                                    <li>Hosting</li>
                                     <li>CI/CD</li>
-                                    <li>Deployment safety</li>
-                                    <li>Performance</li>
-                                    <li>Accessibility</li>
+                                    <li>Controlled releases</li>
                                 </ul>
                             </div>
                             <div class="project-card__actions">
-                                <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Rebuild">Case study</a>
-                                <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io"
-                                    target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Azure Portfolio Rebuild (opens in a new tab)"
-                                    title="Opens in a new tab">
+                                <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Platform">Case study</a>
+                                <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io" target="_blank" rel="noopener noreferrer"
+                                    aria-label="GitHub repository for Azure Portfolio Platform (opens in a new tab)" title="Opens in a new tab">
                                     GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                         <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
@@ -133,21 +142,179 @@
                     </article>
                     <!-- END PROJECT: azure-portfolio -->
 
+                    <!-- PROJECT: m365-governance -->
+                    <article class="project-card project-card--detailed" data-project-id="m365-governance"
+                        data-status="completed" aria-labelledby="m365-governance-title">
+                        <img class="project-card__diagram" src="/assets/images/m365-governance-architecture.svg"
+                            width="552" height="240" alt="Reconstructed workflow from governance findings through PowerShell and Microsoft 365 to validation and handover. Entra PIM authorises privileged access.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__type">Professional</span>
+                                <span class="project-status project-status--completed">Completed</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="m365-governance-title">Microsoft 365 Governance &amp; Remediation</h3>
+                                <p class="project-card__description">Controlled remediation of Microsoft 365 resources through PowerShell-assisted administration, temporary privileged access and structured validation.</p>
+                                <p class="project-card__note text-muted">Assigned remediation completed, with residual exceptions handed over.</p>
+                            </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="identity-security">Identity &amp; Security</li>
+                                <li class="project-card__category" data-category="automation">Automation</li>
+                                <li class="project-card__category" data-category="modern-workplace">Modern Workplace</li>
+                            </ul>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">Entra ID</li>
+                                <li class="tech-tag">PIM</li>
+                                <li class="tech-tag">PowerShell</li>
+                                <li class="tech-tag">Exchange Online</li>
+                                <li class="tech-tag">Teams</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="m365-governance-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="m365-governance-focus-title">
+                                    <li>Governance</li>
+                                    <li>Change management</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <span class="text-muted">Case study pending</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: m365-governance -->
+
+                    <!-- PROJECT: telephony-provisioning -->
+                    <article class="project-card project-card--detailed" data-project-id="telephony-provisioning"
+                        data-status="completed" aria-labelledby="telephony-provisioning-title">
+                        <img class="project-card__diagram" src="/assets/images/telephony-provisioning-architecture.svg"
+                            width="552" height="240" alt="Reconstructed workflow from directory records through PowerShell eligibility checks to provisioning attributes consumed by the telephony platform.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__type">Professional</span>
+                                <span class="project-status project-status--completed">Completed</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="telephony-provisioning-title">Telephony Provisioning Automation</h3>
+                                <p class="project-card__description">Resolving incorrect telephony licence provisioning through PowerShell-based identity attribute automation, controlled deployment and validation.</p>
+                            </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="automation">Automation</li>
+                                <li class="project-card__category" data-category="identity-security">Identity &amp; Security</li>
+                            </ul>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">PowerShell</li>
+                                <li class="tech-tag">Exchange Online</li>
+                                <li class="tech-tag">Entra ID</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="telephony-provisioning-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="telephony-provisioning-focus-title">
+                                    <li>Attribute management</li>
+                                    <li>Bulk automation</li>
+                                    <li>Validation</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <span class="text-muted">Case study pending</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: telephony-provisioning -->
+
+                    <!-- PROJECT: hybrid-autopilot -->
+                    <article class="project-card project-card--detailed" data-project-id="hybrid-autopilot"
+                        data-status="completed" aria-labelledby="hybrid-autopilot-title">
+                        <img class="project-card__diagram" src="/assets/images/hybrid-autopilot-architecture.svg"
+                            width="552" height="240" alt="Reconstructed offline domain join flow connecting a Windows device, Autopilot and Intune, the Intune Connector for Active Directory and AD DS.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__type">Professional</span>
+                                <span class="project-status project-status--completed">Completed</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="hybrid-autopilot-title">Hybrid Autopilot Provisioning Recovery</h3>
+                                <p class="project-card__description">Restoring hybrid Windows device provisioning through infrastructure dependency investigation, connector lifecycle remediation and post-change validation.</p>
+                            </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="modern-workplace">Modern Workplace</li>
+                                <li class="project-card__category" data-category="identity-security">Identity &amp; Security</li>
+                            </ul>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">Intune</li>
+                                <li class="tech-tag">Autopilot</li>
+                                <li class="tech-tag">AD</li>
+                                <li class="tech-tag">Entra ID</li>
+                                <li class="tech-tag">Windows Server</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="hybrid-autopilot-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="hybrid-autopilot-focus-title">
+                                    <li>Hybrid identity</li>
+                                    <li>Troubleshooting</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <span class="text-muted">Case study pending</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: hybrid-autopilot -->
+
+                    <!-- PROJECT: sharepoint-library-sync -->
+                    <article class="project-card project-card--detailed" data-project-id="sharepoint-library-sync"
+                        data-status="completed" aria-labelledby="sharepoint-library-sync-title">
+                        <img class="project-card__diagram" src="/assets/images/sharepoint-library-sync-architecture.svg"
+                            width="552" height="240" alt="Reconstructed workflow showing an Entra group targeted by Intune policy, which supplies corrected library identifiers to OneDrive. Synchronisation uses existing SharePoint access.">
+                        <div class="project-card__content">
+                            <div class="project-card__meta">
+                                <span class="project-card__type">Professional</span>
+                                <span class="project-status project-status--completed">Completed</span>
+                            </div>
+                            <div>
+                                <h3 class="project-card__title" id="sharepoint-library-sync-title">Automated SharePoint Library Synchronisation</h3>
+                                <p class="project-card__description">Restoring automated SharePoint library synchronisation through Intune configuration remediation, controlled testing and reusable deployment practices.</p>
+                            </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="automation">Automation</li>
+                                <li class="project-card__category" data-category="modern-workplace">Modern Workplace</li>
+                            </ul>
+                            <ul class="tech-tags" role="list" aria-label="Technologies">
+                                <li class="tech-tag">Intune</li>
+                                <li class="tech-tag">OneDrive</li>
+                                <li class="tech-tag">SharePoint Online</li>
+                                <li class="tech-tag">Entra ID</li>
+                            </ul>
+                            <div class="project-card__focus">
+                                <h4 id="sharepoint-library-sync-focus-title">Engineering focus</h4>
+                                <ul class="project-card__focus-list" aria-labelledby="sharepoint-library-sync-focus-title">
+                                    <li>Configuration management</li>
+                                    <li>Repeatability</li>
+                                </ul>
+                            </div>
+                            <div class="project-card__actions">
+                                <span class="text-muted">Case study pending</span>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: sharepoint-library-sync -->
+
                     <!-- PROJECT: service-desk-ai -->
                     <article class="project-card project-card--detailed" data-project-id="service-desk-ai"
-                        data-category="automation-ai" data-status="working-prototype" aria-labelledby="service-desk-ai-title">
+                        data-status="paused-prototype" aria-labelledby="service-desk-ai-title">
                         <img class="project-card__diagram" src="/assets/images/service-desk-ai-architecture.svg"
                             width="552" height="240" alt="Search request flow from a service desk engineer through a Flask application to the Azure AI Search index.">
                         <div class="project-card__content">
                             <div class="project-card__meta">
-                                <span class="project-card__category">Automation &amp; AI</span>
-                                <span class="project-status project-status--working-prototype">Working prototype</span>
+                                <span class="project-card__type">Personal learning</span>
+                                <span class="project-status project-status--paused-prototype">Paused prototype</span>
                             </div>
                             <div>
                                 <h3 class="project-card__title" id="service-desk-ai-title">Service Desk AI Knowledge Base</h3>
-                                <p class="project-card__description">Developing a searchable knowledge base for service desk engineers
-                                    using Python, Azure AI Search and cost-conscious cloud infrastructure.</p>
+                                <p class="project-card__description">An AI-assisted learning project exploring document ingestion, intelligent search and Azure cloud integration for service desk knowledge retrieval.</p>
                             </div>
+                            <ul class="project-card__categories" role="list" aria-label="Categories">
+                                <li class="project-card__category" data-category="development-applied-ai">Development &amp; Applied AI</li>
+                            </ul>
                             <ul class="tech-tags" role="list" aria-label="Technologies">
                                 <li class="tech-tag">Python</li>
                                 <li class="tech-tag">Flask</li>
@@ -158,22 +325,12 @@
                             <div class="project-card__focus">
                                 <h4 id="service-desk-ai-focus-title">Engineering focus</h4>
                                 <ul class="project-card__focus-list" aria-labelledby="service-desk-ai-focus-title">
-                                    <li>Document ingestion</li>
-                                    <li>Search indexing</li>
-                                    <li>Metadata filtering</li>
-                                    <li>Cost control</li>
+                                    <li>Document retrieval</li>
+                                    <li>Experimentation</li>
                                 </ul>
                             </div>
                             <div class="project-card__actions">
                                 <a href="/projects/service-desk-ai.html" aria-label="Case study for Service Desk AI Knowledge Base">Case study</a>
-                                <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base"
-                                    target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Service Desk AI Knowledge Base (opens in a new tab)"
-                                    title="Opens in a new tab">
-                                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
-                                    </svg>
-                                </a>
                             </div>
                         </div>
                     </article>
@@ -182,9 +339,8 @@
             </section>
 
             <section class="future-development" aria-labelledby="future-development-title">
-                <p class="section-eyebrow">CONTINUOUS DEVELOPMENT</p>
+                <p class="section-eyebrow">PLANNED DEVELOPMENT</p>
                 <h2 id="future-development-title">What's next?</h2>
-                <p class="text-muted">Areas I'm continuing to explore through practical projects and technical learning.</p>
 
                 <ul class="development-grid" role="list">
                     <li class="development-card">
@@ -195,16 +351,16 @@
                             <circle cx="19" cy="18" r="2.5" />
                             <path d="m10.8 7.2-4.6 8.6m7-8.6 4.6 8.6M7.5 18h9" />
                         </svg>
-                        <h3>Azure networking</h3>
-                        <p class="text-muted">Network architecture, connectivity and secure cloud infrastructure.</p>
+                        <h3>Azure Secure Network Foundation</h3>
+                        <p class="text-muted">Azure networking and security using Terraform.</p>
                     </li>
                     <li class="development-card">
                         <svg class="development-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                             <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
                         </svg>
-                        <h3>Infrastructure as code</h3>
-                        <p class="text-muted">Repeatable and maintainable infrastructure deployments using Terraform.</p>
+                        <h3>Microsoft 365 Governance Toolkit</h3>
+                        <p class="text-muted">PowerShell-based auditing and structured reporting for Microsoft 365.</p>
                     </li>
                     <li class="development-card">
                         <svg class="development-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -213,8 +369,8 @@
                             <rect x="15" y="16" width="6" height="5" rx="1" />
                             <path d="M6 8v7a3 3 0 0 0 3 3h6m-3-3 3 3-3 3" />
                         </svg>
-                        <h3>Cloud automation</h3>
-                        <p class="text-muted">Automating operational tasks and improving cloud management workflows.</p>
+                        <h3>Azure Monitoring &amp; Recovery</h3>
+                        <p class="text-muted">Observability, backup and operational resilience in Azure.</p>
                     </li>
                 </ul>
             </section>

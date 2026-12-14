@@ -8,6 +8,7 @@ Track development status and publication status separately. Development status d
 | --- | --- | --- |
 | Completed | `completed` | The documented scope of the project is complete. |
 | Working prototype | `working-prototype` | A working implementation demonstrates the core approach. |
+| Paused prototype | `paused-prototype` | A prototype was built and further development is paused. |
 | In development | `in-development` | Implementation is underway. |
 | Planned | `planned` | Work is proposed or scheduled. |
 | Archived | `archived` | Active work has ended. |
@@ -26,13 +27,13 @@ These are manual publishing conventions. Category filters only control which pub
 
 ## Publish a project
 
-1. Prepare the case study under `site/projects/` and verify its facts and suitability for publication.
+1. Prepare the case study under `site/projects/` and verify its facts and suitability for publication. Where the authorised milestone allows a card before its case study, show a plain “Case study pending” label until the page is ready.
 2. Prepare an architecture diagram or an approved visual. For an architecture diagram, use a self-contained SVG in `site/assets/images/` with a `552 × 240` viewBox, the site palette, legible labels and directional connectors. Show the architecture the project actually uses. Give the image descriptive alternative text and dimensions that match the asset.
 3. Choose a unique, stable lowercase slug such as `azure-portfolio`. Reuse it for `data-project-id`, the comment boundaries and the heading ID. Keep it stable if the title changes.
-4. Choose a stable lowercase category identifier for `data-category` and put its human-readable label in `.project-card__category`. Use the same label for every project in that category.
+4. Add each category once as a `.project-card__category` list item with its `data-category` identifier and approved label. Use one article per project regardless of how many categories it belongs to.
 5. Set the verified maturity in `data-status` and update the visible `.project-status` label and corresponding CSS modifier. Keep the case study and any compact card consistent with the detailed article.
 6. Add the complete comment-bounded detailed article directly inside `.project-catalogue__cards` in `site/projects.html`. Synchronise the [pre-rendered filters and result count](#pre-rendered-filters-and-result-count) with the published articles.
-7. For a Featured project, add a compact variant to `.project-grid` in `site/index.html`. Follow the existing compact markup and use the same project ID, category identifier and label, maturity, title and destinations. The summary can be shortened for the homepage while keeping the facts consistent.
+7. For a Featured project, add a compact variant to `.project-grid` in `site/index.html`. Follow the existing compact markup and use the same project ID, categories, project type, maturity, title and destinations. Use the approved description in both variants.
 8. Update the authored `<dl id="project-summary">` in `site/projects.html`. Always include Projects and include each maturity with a positive count in the order shown above. Use at least two digits, such as `02`. This summary is the manually maintained fallback. JavaScript recalculates the enhanced summary from the published detailed articles on page load and keeps its counts global during filtering.
 9. Update relevant internal links, navigation and sitemap entries when applicable.
 10. Before requesting Git approval, serve `site/` locally as the web root. Check the case study and both card variants where applicable. Verify links, alt text, keyboard focus, accessible names, responsive layout, category filters, results count and global summary. Repeat the catalogue check with JavaScript disabled to verify the authored summary and links.
@@ -51,9 +52,9 @@ These are manual publishing conventions. Category filters only control which pub
 
 ## Pre-rendered filters and result count
 
-Update `.project-filters` and `.project-results` in `site/projects.html` whenever published cards are added, removed, reordered or recategorised. For a nonempty catalogue, keep the disabled **All projects** button first with an empty `data-project-filter` value. Add one disabled button per distinct `data-category`, in order of first appearance, with the matching category ID and visible label. Set the initial count to `Showing N of N projects`, using `project` when N is one. An empty catalogue needs no filter buttons and displays its empty state.
+Update `.project-filters` and `.project-results` in `site/projects.html` whenever published cards are added, removed, reordered or recategorised. For a nonempty catalogue, keep the disabled **All (N)** button first with an empty `data-project-filter` value. Add one disabled button per distinct `data-category`, in order of first appearance, with the matching category ID, visible label and parenthesised project count. Set the initial count to `Showing N of N projects`, using `project` when N is one. An empty catalogue needs no filter buttons and displays its empty state.
 
-Pre-rendering lets the buttons wrap before JavaScript runs. JavaScript validates the ordered keys, labels and result count against the detailed cards, then enables the existing buttons. If they disagree, the complete catalogue stays visible and filtering remains unavailable.
+Pre-rendering lets the buttons wrap before JavaScript runs. JavaScript validates the ordered keys, labels, category counts and result count against the detailed cards, then enables the existing buttons. If they disagree, the complete catalogue stays visible and filtering remains unavailable.
 
 In Phase 5, automate this consistency check before deployment. Derive the expected sequence and count from the direct catalogue articles and fail validation for missing, extra, duplicate, out-of-order or mismatched controls, an incorrect initial count, or controls that are enabled in source. Apply the same whitespace normalisation as the browser check when comparing labels.
 
@@ -68,18 +69,21 @@ Replace the example slug, heading and focus IDs, title, links, tags and alternat
 ```html
 <!-- PROJECT: example-project -->
 <article class="project-card project-card--detailed" data-project-id="example-project"
-    data-category="cloud-infrastructure" data-status="in-development" aria-labelledby="example-project-title">
+    data-status="in-development" aria-labelledby="example-project-title">
     <img class="project-card__diagram" src="/assets/images/example-project-architecture.svg"
         width="552" height="240" alt="Describe the flow and the components shown.">
     <div class="project-card__content">
         <div class="project-card__meta">
-            <span class="project-card__category">Cloud infrastructure</span>
+            <span class="project-card__type">Personal engineering</span>
             <span class="project-status project-status--in-development">In development</span>
         </div>
         <div>
             <h3 class="project-card__title" id="example-project-title">Example project</h3>
             <p class="project-card__description">Summarise the problem and the solution in one sentence.</p>
         </div>
+        <ul class="project-card__categories" role="list" aria-label="Categories">
+            <li class="project-card__category" data-category="cloud-infrastructure">Cloud Infrastructure</li>
+        </ul>
         <ul class="tech-tags" role="list" aria-label="Technologies">
             <li class="tech-tag">Example technology</li>
         </ul>

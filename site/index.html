@@ -101,29 +101,38 @@ status: <span class="text-success">Always learning</span></pre>
                 <div class="project-grid">
                     <!-- PROJECT: azure-portfolio -->
                     <article class="project-card project-card--compact" data-project-id="azure-portfolio"
-                        data-category="cloud-infrastructure" data-status="in-development" aria-labelledby="azure-portfolio-title">
+                        data-status="in-development" aria-labelledby="azure-portfolio-title">
                         <div class="project-card__meta">
-                            <span class="project-card__category">Cloud infrastructure</span>
+                            <span class="project-card__type">Personal engineering</span>
                             <span class="project-status project-status--in-development">In development</span>
                         </div>
                         <img class="project-card__diagram" src="/assets/images/azure-portfolio-architecture.svg"
                             width="552" height="240" alt="Deployment flow from the GitHub repository through GitHub Actions to Azure Static Web Apps.">
                         <div>
-                            <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Rebuild</h3>
-                            <p class="project-card__description">Rebuilding a cloud-hosted portfolio with documented engineering
-                                decisions, automated deployment and a focus on accessibility.</p>
+                            <h3 class="project-card__title" id="azure-portfolio-title">Azure Portfolio Platform</h3>
+                            <p class="project-card__description">Designing and delivering a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.</p>
                         </div>
+                        <ul class="project-card__categories" role="list" aria-label="Categories">
+                            <li class="project-card__category" data-category="cloud-infrastructure">Cloud Infrastructure</li>
+                            <li class="project-card__category" data-category="automation">Automation</li>
+                        </ul>
                         <ul class="tech-tags" role="list" aria-label="Technologies">
                             <li class="tech-tag">Azure Static Web Apps</li>
-                            <li class="tech-tag">GitHub Actions</li>
                             <li class="tech-tag">Azure DNS</li>
-                            <li class="tech-tag">HTML / CSS</li>
+                            <li class="tech-tag">GitHub Actions</li>
                         </ul>
+                        <div class="project-card__focus">
+                            <h4 id="azure-portfolio-focus-title">Engineering focus</h4>
+                            <ul class="project-card__focus-list" aria-labelledby="azure-portfolio-focus-title">
+                                <li>Hosting</li>
+                                <li>CI/CD</li>
+                                <li>Controlled releases</li>
+                            </ul>
+                        </div>
                         <div class="project-card__actions">
-                            <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Rebuild">Case study</a>
-                            <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io"
-                                target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Azure Portfolio Rebuild (opens in a new tab)"
-                                title="Opens in a new tab">
+                            <a href="/projects/azure-portfolio.html" aria-label="Case study for Azure Portfolio Platform">Case study</a>
+                            <a class="external-link" href="https://github.com/Tales-Menezes/talesmenezes.github.io" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub repository for Azure Portfolio Platform (opens in a new tab)" title="Opens in a new tab">
                                 GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                     <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
@@ -133,43 +142,83 @@ status: <span class="text-success">Always learning</span></pre>
                     </article>
                     <!-- END PROJECT: azure-portfolio -->
 
-                    <!-- PROJECT: service-desk-ai -->
-                    <article class="project-card project-card--compact" data-project-id="service-desk-ai"
-                        data-category="automation-ai" data-status="working-prototype" aria-labelledby="service-desk-ai-title">
+                    <!-- PROJECT: m365-governance -->
+                    <article class="project-card project-card--compact" data-project-id="m365-governance"
+                        data-status="completed" aria-labelledby="m365-governance-title">
                         <div class="project-card__meta">
-                            <span class="project-card__category">Automation &amp; AI</span>
-                            <span class="project-status project-status--working-prototype">Working prototype</span>
+                            <span class="project-card__type">Professional</span>
+                            <span class="project-status project-status--completed">Completed</span>
                         </div>
-                        <img class="project-card__diagram" src="/assets/images/service-desk-ai-architecture.svg"
-                            width="552" height="240" alt="Search request flow from a service desk engineer through a Flask application to the Azure AI Search index.">
+                        <img class="project-card__diagram" src="/assets/images/m365-governance-architecture.svg"
+                            width="552" height="240" alt="Reconstructed workflow from governance findings through PowerShell and Microsoft 365 to validation and handover. Entra PIM authorises privileged access.">
                         <div>
-                            <h3 class="project-card__title" id="service-desk-ai-title">Service Desk AI Knowledge Base</h3>
-                            <p class="project-card__description">Developing a searchable knowledge base for service desk engineers
-                                using Python, Azure AI Search and cost-conscious cloud infrastructure.</p>
+                            <h3 class="project-card__title" id="m365-governance-title">Microsoft 365 Governance &amp; Remediation</h3>
+                            <p class="project-card__description">Controlled remediation of Microsoft 365 resources through PowerShell-assisted administration, temporary privileged access and structured validation.</p>
+                            <p class="project-card__note text-muted">Assigned remediation completed, with residual exceptions handed over.</p>
                         </div>
-                        <ul class="tech-tags" role="list" aria-label="Technologies">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">Flask</li>
-                            <li class="tech-tag">Azure AI Search</li>
-                            <li class="tech-tag">Terraform</li>
-                            <li class="tech-tag">Docker</li>
+                        <ul class="project-card__categories" role="list" aria-label="Categories">
+                            <li class="project-card__category" data-category="identity-security">Identity &amp; Security</li>
+                            <li class="project-card__category" data-category="automation">Automation</li>
+                            <li class="project-card__category" data-category="modern-workplace">Modern Workplace</li>
                         </ul>
+                        <ul class="tech-tags" role="list" aria-label="Technologies">
+                            <li class="tech-tag">Entra ID</li>
+                            <li class="tech-tag">PIM</li>
+                            <li class="tech-tag">PowerShell</li>
+                            <li class="tech-tag">Exchange Online</li>
+                            <li class="tech-tag">Teams</li>
+                        </ul>
+                        <div class="project-card__focus">
+                            <h4 id="m365-governance-focus-title">Engineering focus</h4>
+                            <ul class="project-card__focus-list" aria-labelledby="m365-governance-focus-title">
+                                <li>Governance</li>
+                                <li>Change management</li>
+                            </ul>
+                        </div>
                         <div class="project-card__actions">
-                            <a href="/projects/service-desk-ai.html" aria-label="Case study for Service Desk AI Knowledge Base">Case study</a>
-                            <a class="external-link" href="https://github.com/Tales-Menezes/service-desk-ai-knowledge-base"
-                                target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for Service Desk AI Knowledge Base (opens in a new tab)"
-                                title="Opens in a new tab">
-                                GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                    <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
-                                </svg>
-                            </a>
+                            <span class="text-muted">Case study pending</span>
                         </div>
                     </article>
-                    <!-- END PROJECT: service-desk-ai -->
+                    <!-- END PROJECT: m365-governance -->
+
+                    <!-- PROJECT: telephony-provisioning -->
+                    <article class="project-card project-card--compact" data-project-id="telephony-provisioning"
+                        data-status="completed" aria-labelledby="telephony-provisioning-title">
+                        <div class="project-card__meta">
+                            <span class="project-card__type">Professional</span>
+                            <span class="project-status project-status--completed">Completed</span>
+                        </div>
+                        <img class="project-card__diagram" src="/assets/images/telephony-provisioning-architecture.svg"
+                            width="552" height="240" alt="Reconstructed workflow from directory records through PowerShell eligibility checks to provisioning attributes consumed by the telephony platform.">
+                        <div>
+                            <h3 class="project-card__title" id="telephony-provisioning-title">Telephony Provisioning Automation</h3>
+                            <p class="project-card__description">Resolving incorrect telephony licence provisioning through PowerShell-based identity attribute automation, controlled deployment and validation.</p>
+                        </div>
+                        <ul class="project-card__categories" role="list" aria-label="Categories">
+                            <li class="project-card__category" data-category="automation">Automation</li>
+                            <li class="project-card__category" data-category="identity-security">Identity &amp; Security</li>
+                        </ul>
+                        <ul class="tech-tags" role="list" aria-label="Technologies">
+                            <li class="tech-tag">PowerShell</li>
+                            <li class="tech-tag">Exchange Online</li>
+                            <li class="tech-tag">Entra ID</li>
+                        </ul>
+                        <div class="project-card__focus">
+                            <h4 id="telephony-provisioning-focus-title">Engineering focus</h4>
+                            <ul class="project-card__focus-list" aria-labelledby="telephony-provisioning-focus-title">
+                                <li>Attribute management</li>
+                                <li>Bulk automation</li>
+                                <li>Validation</li>
+                            </ul>
+                        </div>
+                        <div class="project-card__actions">
+                            <span class="text-muted">Case study pending</span>
+                        </div>
+                    </article>
+                    <!-- END PROJECT: telephony-provisioning -->
                 </div>
 
-                <p class="featured-projects__actions"><a href="/projects.html">View all projects</a></p>
+                <p class="featured-projects__actions"><a href="/projects.html">Explore all projects</a></p>
             </div>
         </section>
         <section class="section expertise-section" aria-labelledby="expertise-title">
