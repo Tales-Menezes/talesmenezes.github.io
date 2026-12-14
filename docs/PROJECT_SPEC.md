@@ -18,15 +18,7 @@ The website itself must be documented as a cloud engineering project.
 
 ## 2. Professional positioning
 
-Target identity:
-
-**Azure Cloud Engineer | Identity, Infrastructure and Automation**
-
-Accurately represent the owner's current Azure Cloud Support role. Distinguish professional responsibilities from personal projects, labs, certified knowledge and ongoing learning.
-
-Do not invent experience, qualifications, achievements or measurable outcomes.
-
-Professional content will be finalised following a dedicated discovery interview during Phase 4.
+[CONTENT_SPEC.md](CONTENT_SPEC.md) is authoritative for website copy, project metadata, case studies and publication requirements, including approved professional positioning and role descriptions. This specification defines architecture, design and technical requirements. [AGENTS.md](../AGENTS.md) defines repository working rules and safeguards. Flag unresolved technical or factual conflicts for the project owner to resolve.
 
 ## 3. Technology stack
 
@@ -107,10 +99,7 @@ Primary pages:
 - Projects: projects.html
 - Contact: contact.html
 
-Project detail pages:
-
-- projects/azure-portfolio.html
-- projects/service-desk-ai.html
+Project detail pages use the routes in the content specification's project catalogue.
 
 Supporting routes:
 
@@ -137,7 +126,7 @@ Display sections in this order:
 1. Hero with name, professional positioning, introduction and project CTA.
 2. Static terminal-style engineering profile.
 3. Compact professional credibility strip.
-4. Two featured project cards.
+4. Featured project cards in the order specified in the content specification.
 5. Four core technical capability domains.
 6. Selected certifications.
 7. Contact CTA and footer.
@@ -152,42 +141,9 @@ Keep the detailed career transition story on the About page.
 
 ## 9. About page
 
-Include:
+Use the content specification for the profile, technical capability groups, career timeline, credential inventory, filter order and default, and CV and contact details.
 
-- Professional introduction.
-- Current role and verified responsibilities.
-- Technical capability cards.
-- Certification inventory.
-- Current professional development.
-- Reverse chronological career timeline.
-- CV and contact links.
-
-Group technical capabilities into:
-
-- Cloud infrastructure.
-- Identity and security.
-- Modern workplace.
-- Automation and development.
-
-Distinguish professional experience, personal projects, hands-on labs, certified knowledge and current learning.
-
-Certification filters, in order:
-
-1. Cloud & Infrastructure.
-2. Identity & Security.
-3. Modern Workplace.
-4. Development & AI.
-5. All.
-
-Default to Cloud & Infrastructure.
-
-Display current credentials first within each category.
-
-Expired certifications must remain visible using desaturated badges, muted but accessible styling and explicit expired status. Do not imply that expired credentials are current.
-
-Display certifications in progress separately from earned qualifications.
-
-Verify exact credential names, status, dates and verification links before publication.
+Keep expired credentials visible with desaturated badges, muted but accessible styling and explicit expired status.
 
 ## 10. Projects listing
 
@@ -196,7 +152,7 @@ Use horizontal detailed project cards on desktop and stacked cards on mobile.
 Each card includes:
 
 - Architecture diagram.
-- Project category.
+- Project categories.
 - Current project status.
 - Project title.
 - Concise problem and solution summary.
@@ -207,42 +163,11 @@ Each card includes:
 
 Display filters only for categories containing projects.
 
-Initial projects:
-
-- Azure Portfolio Rebuild — in development.
-- Service Desk AI Knowledge Base — working prototype.
-
-Initial categories:
-
-- Cloud infrastructure.
-- Automation & AI.
-
-Support future Identity & Security and Modern Workplace categories.
-
-Include a compact What's next section.
-
-Project lifecycle states:
-
-- Completed.
-- Working prototype.
-- In development.
-- Planned.
-- Archived.
+Use the content specification for catalogue entries, categories, counts, order, lifecycle labels and future development. Keep the full catalogue available without JavaScript and preserve validation before enhancing filters.
 
 ## 11. Technical case study template
 
-Create a reusable detailed case study layout containing:
-
-1. Overview, status and personal contribution.
-2. Requirements and constraints.
-3. Solution architecture.
-4. Technical decisions.
-5. Implementation.
-6. Security and cost considerations.
-7. Troubleshooting.
-8. Testing and results.
-9. Lessons learned.
-10. Future improvements.
+Use a reusable case study layout that supports the section structure specified for each case in the content specification.
 
 Use sticky section navigation on desktop and collapsible contents on smaller screens.
 
@@ -254,11 +179,11 @@ Support code blocks with copy functionality, responsive architecture diagrams, e
 
 Distinguish implemented components from planned functionality.
 
-Maintain detailed technical documentation in GitHub alongside polished website case studies.
+Maintain supporting technical documentation in GitHub as specified for each case in the content specification.
 
 ## 12. Contact page
 
-Include LinkedIn, GitHub, approved professional email and London, United Kingdom as the general location.
+Use the location and links approved in the content specification.
 
 Do not introduce a contact form or backend service.
 
@@ -375,7 +300,7 @@ Do not claim tests have passed unless they have actually been performed.
 Before each task:
 
 1. Inspect repository status and current branch.
-2. Read AGENTS.md and this specification.
+2. Read AGENTS.md and this specification. Read CONTENT_SPEC.md for content changes.
 3. Inspect relevant existing files.
 4. Identify the task scope and affected files.
 5. Report conflicts or uncertainties before proceeding.

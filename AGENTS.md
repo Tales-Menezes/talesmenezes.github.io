@@ -4,7 +4,7 @@
 
 This repository contains the Azure-hosted professional portfolio of Tales Menezes.
 
-Read docs/PROJECT_SPEC.md before making changes.
+Read [docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md) before making changes. It defines the project's architecture, design and technical requirements.
 
 ## Working rules
 
@@ -30,6 +30,8 @@ Read docs/PROJECT_SPEC.md before making changes.
 - No hardcoded secrets or sensitive information.
 
 ## Content standards
+
+Read [docs/CONTENT_SPEC.md](docs/CONTENT_SPEC.md) before making content changes. It is authoritative for website copy, project metadata, case studies and publication requirements. Flag technical or factual conflicts for the project owner to resolve.
 
 - Do not invent professional experience or certifications.
 - Distinguish verified facts from placeholders.
