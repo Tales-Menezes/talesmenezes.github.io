@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400">
+  <title>Intune policy and OneDrive synchronisation</title>
+  <desc>Entra group assignment scopes Intune policy, which supplies corrected library identifiers to OneDrive on Windows. The administrator reconciles post-migration identifiers. OneDrive synchronises SharePoint under existing user permissions and presents libraries in File Explorer.</desc>
+  <defs>
+    <marker id="direction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="reference" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#A8B3C7"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; }
+    .title { fill: #F1F5F9; font-size: 24px; font-weight: 700; }
+    .node { fill: #F1F5F9; font-size: 17px; font-weight: 600; }
+    .note { fill: #A8B3C7; font-size: 16px; }
+  </style>
+  <rect width="840" height="400" rx="8" fill="#0B1120"/>
+  <text x="420" y="36" class="title">Intune policy and OneDrive synchronisation</text>
+  <rect x="14" y="151" width="136" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="82" y="179" class="node">Entra security<tspan x="82" dy="24">group</tspan></text>
+  <rect x="174" y="151" width="146" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="247" y="179" class="node">Intune Settings<tspan x="247" dy="24">Catalog</tspan></text>
+  <rect x="339" y="151" width="146" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="412" y="179" class="node">Corrected<tspan x="412" dy="24">library IDs</tspan></text>
+  <rect x="504" y="151" width="146" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="577" y="179" class="node">OneDrive<tspan x="577" dy="24">on Windows</tspan></text>
+  <rect x="673" y="151" width="138" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="742" y="191" class="node">File Explorer</text>
+  <rect x="295" y="53" width="234" height="61" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="412" y="77.5" class="node">Administrator reconciles<tspan x="412" dy="24">migrated library IDs</tspan></text>
+  <rect x="482" y="284" width="190" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="577" y="324" class="node">SharePoint Online</text>
+  <path d="M152 185H170" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M322 185H335" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M487 185H500" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M652 185H669" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M412 116V147" fill="none" stroke="#A8B3C7" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#reference)"/>
+  <path d="M577 223V280" fill="none" stroke="#38BDF8" stroke-width="2" marker-start="url(#direction)" marker-end="url(#direction)"/>
+  <text x="709" y="256" class="note">Authorised sync</text>
+  <text x="420" y="378" class="note">The signed-in user’s existing SharePoint access governs synchronisation.</text>
+</svg>

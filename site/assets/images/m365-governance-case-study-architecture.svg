@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400">
+  <title>Microsoft 365 controlled remediation</title>
+  <desc>The engineer uses PowerShell to act on governance findings in Exchange Online and Teams, then verifies and hands over the outcome. Entra PIM authorises temporary access.</desc>
+  <defs>
+    <marker id="direction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="reference" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#A8B3C7"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; }
+    .title { fill: #F1F5F9; font-size: 24px; font-weight: 700; }
+    .node { fill: #F1F5F9; font-size: 17px; font-weight: 600; }
+    .note { fill: #A8B3C7; font-size: 16px; }
+  </style>
+  <rect width="840" height="400" rx="8" fill="#0B1120"/>
+  <text x="420" y="36" class="title">Microsoft 365 controlled remediation</text>
+  <rect x="11" y="173" width="142" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="82" y="201" class="node">Governance<tspan x="82" dy="24">findings</tspan></text>
+  <rect x="180" y="173" width="142" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="251" y="213" class="node">Engineer</text>
+  <rect x="349" y="173" width="142" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="420" y="213" class="node">PowerShell</text>
+  <rect x="518" y="173" width="142" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="589" y="201" class="node">Exchange Online<tspan x="589" dy="24">and Teams</tspan></text>
+  <rect x="687" y="173" width="142" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="758" y="201" class="node">Validate and<tspan x="758" dy="24">hand over</tspan></text>
+  <rect x="327" y="57" width="186" height="56" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="420" y="91" class="node">Entra ID PIM</text>
+  <path d="M154 207H177" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M323 207H346" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M492 207H515" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M661 207H684" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M420 115V169" fill="none" stroke="#A8B3C7" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#reference)"/>
+  <text x="533" y="145" class="note">Temporary access</text>
+  <text x="420" y="307" class="note">Solid arrows show the remediation sequence.</text>
+  <text x="420" y="337" class="note">The dashed arrow shows privileged authorisation.</text>
+</svg>

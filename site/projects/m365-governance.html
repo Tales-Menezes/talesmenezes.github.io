@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft 365 Governance &amp; Remediation | Tales Menezes</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/main.js" defer></script>
+</head>
+
+<body class="site-layout">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="/">
+                <span class="site-brand__monogram" aria-hidden="true">TM</span>
+                <span>Tales Menezes</span>
+            </a>
+
+            <button class="button button--secondary site-header__toggle" type="button"
+                aria-label="Toggle primary navigation" aria-expanded="false" aria-controls="primary-navigation" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path class="site-header__icon-menu" d="M3 6h18M3 12h18M3 18h18" />
+                    <path class="site-header__icon-close" d="m5 5 14 14M19 5 5 19" />
+                </svg>
+            </button>
+
+            <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+                <ul class="site-nav__list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a class="site-nav__link--section-current" href="/projects.html">Projects</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main section" id="main-content" tabindex="-1">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><span aria-current="page">Microsoft 365 Governance &amp; Remediation</span></li>
+                </ol>
+            </nav>
+
+            <header class="case-study-hero">
+                <div class="case-study-hero__classification">
+                    <p class="section-eyebrow">Identity &amp; Security · Automation · Modern Workplace</p>
+                    <span class="project-status project-status--completed">Completed</span>
+                </div>
+                <h1 id="case-study-title">Microsoft 365 Governance &amp; Remediation</h1>
+                <p class="case-study-hero__lead">Controlled remediation of Microsoft 365 resources through PowerShell-assisted
+                    administration, temporary privileged access and structured validation.</p>
+                <dl class="case-study-meta">
+                    <div>
+                        <dt>Project type</dt>
+                        <dd>Professional engineering experience</dd>
+                    </div>
+                    <div>
+                        <dt>Work period</dt>
+                        <dd><time datetime="2026-12">December 2026</time></dd>
+                    </div>
+                    <div>
+                        <dt>My contribution</dt>
+                        <dd>Remediation owner</dd>
+                    </div>
+                    <div>
+                        <dt>Outcome</dt>
+                        <dd>Assigned remediation completed, with residual exceptions handed over.</dd>
+                    </div>
+                </dl>
+                <ul class="tech-tags" role="list" aria-label="Technologies">
+                    <li class="tech-tag">Entra ID</li>
+                    <li class="tech-tag">PIM</li>
+                    <li class="tech-tag">PowerShell</li>
+                    <li class="tech-tag">Exchange Online</li>
+                    <li class="tech-tag">Teams</li>
+                </ul>
+                <p class="case-study-hero__note text-muted">This case study describes anonymised professional engineering experience.
+                    Architecture diagrams and technical examples are reconstructed for educational
+                    purposes and do not disclose client-specific configurations or proprietary
+                    materials.</p>
+            </header>
+
+            <div class="case-study-layout">
+                <nav class="case-study-toc" aria-label="On this page">
+                    <p class="case-study-toc__heading">On this page</p>
+                    <button class="button button--secondary case-study-toc__toggle" type="button"
+                        aria-expanded="false" aria-controls="case-study-contents" hidden>
+                        On this page
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <ul class="case-study-toc__list" id="case-study-contents" role="list">
+                        <li><a class="case-study-toc__link" href="#overview">Overview</a></li>
+                        <li><a class="case-study-toc__link" href="#requirements">Requirements &amp; constraints</a></li>
+                        <li><a class="case-study-toc__link" href="#architecture">Solution architecture</a></li>
+                        <li><a class="case-study-toc__link" href="#technical-decisions">Technical decisions</a></li>
+                        <li><a class="case-study-toc__link" href="#implementation">Implementation</a></li>
+                        <li><a class="case-study-toc__link" href="#security-costs">Security &amp; costs</a></li>
+                        <li><a class="case-study-toc__link" href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a class="case-study-toc__link" href="#testing-results">Testing &amp; validation</a></li>
+                        <li><a class="case-study-toc__link" href="#lessons-learned">Lessons learned</a></li>
+                        <li><a class="case-study-toc__link" href="#next-steps">Future development</a></li>
+                    </ul>
+                </nav>
+
+                <article class="case-study-content" aria-labelledby="case-study-title">
+                    <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+                        <h2 id="overview-heading">Overview</h2>
+                        <p>An existing governance review identified Microsoft 365 resources requiring attention. I took
+                            ownership of investigating and implementing the authorised remediation. I adapted scripts,
+                            resolved technical issues, checked the resulting state and documented outstanding exceptions for
+                            handover.</p>
+                    </section>
+
+                    <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
+                        <h2 id="requirements-heading">Requirements &amp; constraints</h2>
+                        <ul>
+                            <li>Work within the authorised remediation scope and protect business continuity.</li>
+                            <li>Use temporary privileged access and apply changes consistently across the affected resources.</li>
+                            <li>Verify the resulting state and obtain clarification before acting on ambiguous destructive requests.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
+                        <h2 id="architecture-heading">Solution architecture</h2>
+                        <p>I used the existing Entra ID PIM, PowerShell, Exchange Online and Teams administration
+                            capabilities. Governance findings provided the worklist. PIM authorised temporary privileged
+                            access for the relevant administration sessions. PowerShell supported the authorised changes,
+                            and I checked fresh service data against the intended state before handing over outstanding
+                            exceptions. The workflow used existing infrastructure.</p>
+                        <figure class="architecture-figure">
+                            <div class="technical-scroll" role="region" aria-label="Microsoft 365 Governance &amp; Remediation diagram">
+                                <img src="/assets/images/m365-governance-case-study-architecture.svg" width="840" height="400"
+                                    alt="Governance findings inform the engineer, who uses PowerShell to administer Exchange Online and Teams and then validates and hands over the results. A dashed authorisation path connects Entra PIM to PowerShell.">
+                            </div>
+                            <figcaption>Reconstructed remediation workflow. The dashed line represents temporary privileged authorisation.</figcaption>
+                        </figure>
+                        <div class="technical-scroll" role="region" aria-labelledby="components-caption">
+                            <table class="technical-table">
+                                <caption id="components-caption">Architecture responsibilities</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Responsibility</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Governance findings and engineer</th>
+                                        <td>The existing review supplied findings. I investigated the objects and controlled the
+                                            scope of the changes.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Entra ID PIM</th>
+                                        <td>Authorised temporary privileged access to the administration sessions.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">PowerShell, Exchange Online and Teams</th>
+                                        <td>The existing administration tools supported the scoped remediation and refreshed
+                                            service output.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Validation and handover</th>
+                                        <td>I compared the resulting state with the intended state and documented residual
+                                            exceptions.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="technical-decisions" aria-labelledby="technical-decisions-heading" tabindex="-1">
+                        <h2 id="technical-decisions-heading">Technical decisions</h2>
+                        <div class="technical-decisions">
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Activate temporary privileged access</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The assigned changes required elevated permissions.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I used PIM to activate the required access for the remediation and deactivated it afterwards.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>Standing access would simplify repeated administration.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>A short activation window reduced the time elevated permissions were available.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Activation and deactivation added explicit steps to the workflow.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Isolate Exchange and Teams sessions</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Authentication conflicted when I worked across the two administration modules.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I used separate PowerShell sessions for Exchange Online and Teams.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>A shared session would simplify orchestration.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Separate sessions resolved the observed authentication conflict.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Each session required its own connection and context.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Defer ambiguous destructive changes</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The requested outcome was unclear for an archive-versus-delete decision.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I paused the affected change and escalated the ambiguity for clarification.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>Proceeding on an inferred meaning would avoid a wait.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Clarification protected business continuity and avoided unintended deletion.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>The ambiguous change remained outside the work I could execute immediately.</dd>
+                                </dl>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
+                        <h2 id="implementation-heading">Implementation</h2>
+                        <ol class="implementation-steps">
+                            <li>
+                                <h3>Investigate and prepare</h3>
+                                <p>I investigated the resources, activated the required access and adapted PowerShell scripts with
+                                    AI assistance. I correlated object identifiers to the authorised findings.</p>
+                            </li>
+                            <li>
+                                <h3>Apply and recheck</h3>
+                                <p>I executed the authorised changes, produced fresh exports and investigated differences between
+                                    intended and observed states.</p>
+                            </li>
+                            <li>
+                                <h3>Correct and hand over</h3>
+                                <p>I verified corrections, documented residual exceptions for handover and deactivated temporary
+                                    privileges.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
+                        <h2 id="security-costs-heading">Security &amp; costs</h2>
+                        <p>Temporary privileges and the authorised scope limited change exposure. Existing services and
+                            PowerShell reduced repetitive work. Financial savings were unmeasured.</p>
+                    </section>
+
+                    <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
+                        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+                        <div class="troubleshooting-records">
+                            <article class="troubleshooting-record" aria-labelledby="troubleshooting-record-1">
+                                <header class="troubleshooting-record__header">
+                                    <h3 id="troubleshooting-record-1">Authentication conflict</h3>
+                                    <span class="documentation-status">Owner-reported</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>Exchange Online and Teams administration conflicted during authentication.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>I isolated the administration contexts to check whether each could operate separately.</dd>
+                                    <dt>Finding</dt>
+                                    <dd>The observed conflict was associated with the shared session. Its underlying module or token
+                                        behaviour was unverified.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>I used separate sessions.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>I resumed the required administration using the separate sessions.</dd>
+                                </dl>
+                            </article>
+                            <article class="troubleshooting-record" aria-labelledby="troubleshooting-record-2">
+                                <header class="troubleshooting-record__header">
+                                    <h3 id="troubleshooting-record-2">Ownership change missing from refreshed output</h3>
+                                    <span class="documentation-status">Owner-reported</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>An attempted ownership change did not appear in the post-execution state.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>I compared fresh output with the intended ownership.</dd>
+                                    <dt>Finding</dt>
+                                    <dd>The change had not taken effect. The underlying failure mechanism was unverified.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>I reapplied the authorised change.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>A further check confirmed the corrected ownership.</dd>
+                                </dl>
+                            </article>
+                            <article class="troubleshooting-record" aria-labelledby="troubleshooting-record-3">
+                                <header class="troubleshooting-record__header">
+                                    <h3 id="troubleshooting-record-3">Ambiguous archive request</h3>
+                                    <span class="documentation-status">Owner-reported</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>The intended operation could have meant archive or delete.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>I checked the requested outcome and identified the ambiguity.</dd>
+                                    <dt>Finding</dt>
+                                    <dd>The request did not establish which action was authorised.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>I escalated the request and deferred the affected change.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>This avoided unintended deletion.</dd>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
+                        <h2 id="testing-results-heading">Testing &amp; validation</h2>
+                        <p>This is my historical account of the assigned remediation. Completion applies to the authorised
+                            activities and the handover of residual exceptions. Organisation-wide compliance was outside the
+                            validation scope.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="evidence-caption">
+                            <table class="technical-table">
+                                <caption id="evidence-caption">Historical validation and evidence limits</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Area</th>
+                                        <th scope="col" class="technical-table__status">Evidence level</th>
+                                        <th scope="col">Reported result or limitation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Post-execution comparison</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>I compared refreshed output with the intended state and investigated discrepancies.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Ownership correction</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>I reapplied the unsuccessful change and checked the corrected state.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Residual exceptions</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>I documented outstanding exceptions for handover.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="lessons-learned" aria-labelledby="lessons-learned-heading" tabindex="-1">
+                        <h2 id="lessons-learned-heading">Lessons learned</h2>
+                        <ul>
+                            <li>Confirm the resulting state independently of the change attempt.</li>
+                            <li>Treat technical capability and authorisation as separate requirements.</li>
+                            <li>Plan validation and exception handling alongside the automation.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
+                        <h2 id="next-steps-heading">Future development</h2>
+                        <p>I plan to develop a read-only Microsoft 365 Governance Toolkit for identity, licensing,
+                            ownership, access and mailbox forwarding audits, with structured reporting. Azure Automation is
+                            a possible integration. The toolkit and integration are proposals.</p>
+                    </section>
+                </article>
+            </div>
+
+            <a class="button button--secondary" href="/projects.html">Back to Projects</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© 2026 Tales Menezes</p>
+            <div class="site-footer__links">
+                <p>Hosted on Azure</p>
+                <a class="external-link" href="https://github.com/Tales-Menezes"
+                    target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                    title="Opens in a new tab">
+                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

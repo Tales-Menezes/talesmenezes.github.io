@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400">
+  <title>Attribute-based telephony provisioning</title>
+  <desc>Exchange Online PowerShell reads directory properties and checks eligibility and numbers. Approved changes write CustomAttribute1. Unsuitable accounts are skipped. The telephony platform uses the attribute for provisioning.</desc>
+  <defs>
+    <marker id="direction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#38BDF8"/>
+    </marker>
+    <marker id="reference" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#A8B3C7"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; }
+    .title { fill: #F1F5F9; font-size: 24px; font-weight: 700; }
+    .node { fill: #F1F5F9; font-size: 17px; font-weight: 600; }
+    .note { fill: #A8B3C7; font-size: 16px; }
+  </style>
+  <rect width="840" height="400" rx="8" fill="#0B1120"/>
+  <text x="420" y="36" class="title">Attribute-based telephony provisioning</text>
+  <rect x="19" y="151" width="154" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="96" y="179" class="node">Directory<tspan x="96" dy="24">properties</tspan></text>
+  <rect x="201" y="151" width="196" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="299" y="179" class="node">PowerShell<tspan x="299" dy="24">eligibility and numbers</tspan></text>
+  <rect x="437" y="151" width="196" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="535" y="179" class="node">CustomAttribute1<tspan x="535" dy="24">last four digits</tspan></text>
+  <rect x="666" y="151" width="158" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="745" y="179" class="node">Telephony<tspan x="745" dy="24">platform</tspan></text>
+  <rect x="201" y="279" width="196" height="68" rx="8" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="299" y="307" class="node">Skip account<tspan x="299" dy="24">leave values as is</tspan></text>
+  <path d="M175 185H197" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M399 185H433" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M635 185H662" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <path d="M299 221V275" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#direction)"/>
+  <text x="417" y="137" class="note">Approved update</text>
+  <text x="683" y="137" class="note">Attribute input</text>
+  <text x="400" y="255" class="note">Unsuitable account</text>
+  <text x="96" y="126" class="note">Exchange Online read</text>
+  <text x="575" y="316" class="note">The platform handles licence provisioning.</text>
+</svg>

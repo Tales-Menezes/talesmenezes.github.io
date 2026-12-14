@@ -1475,7 +1475,8 @@ pre {
     font-size: var(--font-size-h4);
 }
 
-.case-study-hero__actions .external-link {
+.case-study-hero__actions .external-link,
+.case-study-references .external-link {
     white-space: normal;
 }
 

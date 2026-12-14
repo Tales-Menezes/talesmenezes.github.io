@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated SharePoint Library Synchronisation | Tales Menezes</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/main.js" defer></script>
+</head>
+
+<body class="site-layout">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="/">
+                <span class="site-brand__monogram" aria-hidden="true">TM</span>
+                <span>Tales Menezes</span>
+            </a>
+
+            <button class="button button--secondary site-header__toggle" type="button"
+                aria-label="Toggle primary navigation" aria-expanded="false" aria-controls="primary-navigation" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path class="site-header__icon-menu" d="M3 6h18M3 12h18M3 18h18" />
+                    <path class="site-header__icon-close" d="m5 5 14 14M19 5 5 19" />
+                </svg>
+            </button>
+
+            <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+                <ul class="site-nav__list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a class="site-nav__link--section-current" href="/projects.html">Projects</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main section" id="main-content" tabindex="-1">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><span aria-current="page">Automated SharePoint Library Synchronisation</span></li>
+                </ol>
+            </nav>
+
+            <header class="case-study-hero">
+                <div class="case-study-hero__classification">
+                    <p class="section-eyebrow">Automation · Modern Workplace</p>
+                    <span class="project-status project-status--completed">Completed</span>
+                </div>
+                <h1 id="case-study-title">Automated SharePoint Library Synchronisation</h1>
+                <p class="case-study-hero__lead">Restoring automated SharePoint library synchronisation through Intune
+                    configuration remediation, controlled testing and reusable deployment practices.</p>
+                <dl class="case-study-meta">
+                    <div>
+                        <dt>Project type</dt>
+                        <dd>Professional engineering experience</dd>
+                    </div>
+                    <div>
+                        <dt>Work period</dt>
+                        <dd><time datetime="2026-11">November 2026</time></dd>
+                    </div>
+                    <div>
+                        <dt>My contribution</dt>
+                        <dd>Technical remediation and implementation owner</dd>
+                    </div>
+                    <div>
+                        <dt>Outcome</dt>
+                        <dd>Library synchronisation personally validated on a pilot device.</dd>
+                    </div>
+                </dl>
+                <ul class="tech-tags" role="list" aria-label="Technologies">
+                    <li class="tech-tag">Intune</li>
+                    <li class="tech-tag">OneDrive</li>
+                    <li class="tech-tag">SharePoint Online</li>
+                    <li class="tech-tag">Entra ID</li>
+                </ul>
+                <p class="case-study-hero__note text-muted">This case study describes anonymised professional engineering experience.
+                    Architecture diagrams and technical examples are reconstructed for educational
+                    purposes and do not disclose client-specific configurations or proprietary
+                    materials.</p>
+            </header>
+
+            <div class="case-study-layout">
+                <nav class="case-study-toc" aria-label="On this page">
+                    <p class="case-study-toc__heading">On this page</p>
+                    <button class="button button--secondary case-study-toc__toggle" type="button"
+                        aria-expanded="false" aria-controls="case-study-contents" hidden>
+                        On this page
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <ul class="case-study-toc__list" id="case-study-contents" role="list">
+                        <li><a class="case-study-toc__link" href="#overview">Overview</a></li>
+                        <li><a class="case-study-toc__link" href="#requirements">Requirements &amp; constraints</a></li>
+                        <li><a class="case-study-toc__link" href="#architecture">Solution architecture</a></li>
+                        <li><a class="case-study-toc__link" href="#technical-decisions">Technical decisions</a></li>
+                        <li><a class="case-study-toc__link" href="#implementation">Implementation</a></li>
+                        <li><a class="case-study-toc__link" href="#security-costs">Security &amp; costs</a></li>
+                        <li><a class="case-study-toc__link" href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a class="case-study-toc__link" href="#testing-results">Testing &amp; validation</a></li>
+                        <li><a class="case-study-toc__link" href="#lessons-learned">Lessons learned</a></li>
+                        <li><a class="case-study-toc__link" href="#next-steps">Future development</a></li>
+                    </ul>
+                </nav>
+
+                <article class="case-study-content" aria-labelledby="case-study-title">
+                    <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+                        <h2 id="overview-heading">Overview</h2>
+                        <p>Following a SharePoint migration, outdated library identifiers in an existing Intune
+                            configuration left engineers synchronising libraries manually during device builds. I
+                            investigated the configuration, corrected the identifiers and confirmed that the intended
+                            library synchronised automatically.</p>
+                    </section>
+
+                    <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
+                        <h2 id="requirements-heading">Requirements &amp; constraints</h2>
+                        <ul>
+                            <li>Preserve the existing architecture and access controls.</li>
+                            <li>Correct the affected configuration using native settings, within the existing infrastructure.</li>
+                            <li>Pilot the corrected settings before extending deployment and validate the resulting synchronisation.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
+                        <h2 id="architecture-heading">Solution architecture</h2>
+                        <p>An Entra security group scopes the existing Intune Settings Catalog policy. I manually
+                            reconciled the configured library identifiers with the migrated SharePoint libraries. The policy
+                            supplies library references to OneDrive on the managed Windows endpoint, and OneDrive
+                            synchronises authorised libraries for the signed-in user, exposing them in File Explorer.
+                            Existing SharePoint permissions govern access.</p>
+                        <figure class="architecture-figure">
+                            <div class="technical-scroll" role="region" aria-label="Automated SharePoint Library Synchronisation diagram">
+                                <img src="/assets/images/sharepoint-library-sync-case-study-architecture.svg" width="840" height="400"
+                                    alt="Group assignment scopes the Intune policy. The policy delivers corrected library identifiers to OneDrive, which exposes synced content in File Explorer. The administrator reconciles the post-migration identifiers. OneDrive synchronises with SharePoint using existing user access.">
+                            </div>
+                            <figcaption>Reconstructed configuration and synchronisation flows. Group assignment targets the policy; SharePoint permissions govern access to the library.</figcaption>
+                        </figure>
+                        <div class="technical-scroll" role="region" aria-labelledby="components-caption">
+                            <table class="technical-table">
+                                <caption id="components-caption">Architecture responsibilities</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Responsibility</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Entra group and Intune Settings Catalog</th>
+                                        <td>Scope the policy and deliver the configured library identifiers.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Administrator and SharePoint Online</th>
+                                        <td>I reconciled the migrated library identifiers against the existing policy. SharePoint
+                                            governs the user’s access.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">OneDrive on Windows</th>
+                                        <td>Uses the supplied library references and the signed-in user’s existing access to
+                                            synchronise.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">File Explorer</th>
+                                        <td>Exposes the library on the endpoint after synchronisation.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Microsoft Learn references</p>
+                        <ul class="case-study-references">
+                            <li>
+                                <a class="external-link" href="https://learn.microsoft.com/en-us/sharepoint/use-group-policy#configure-team-site-libraries-to-sync-automatically" target="_blank" rel="noopener noreferrer"
+                                    aria-label="OneDrive policy for automatically syncing team site libraries (opens in a new tab)" title="Opens in a new tab">
+                                    OneDrive policy for automatically syncing team site libraries
+                                    <svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="technical-decisions" aria-labelledby="technical-decisions-heading" tabindex="-1">
+                        <h2 id="technical-decisions-heading">Technical decisions</h2>
+                        <div class="technical-decisions">
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Reuse the native policy</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Automated library sync already depended on the existing Intune configuration.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I corrected the native setting without adding a custom script or new infrastructure.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>A custom script could manage the mapping separately.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Reusing Settings Catalog kept the existing delivery model and avoided a second mechanism.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Future migrations still need their references reviewed.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Repair the library references</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Migration left the policy pointing to outdated library identifiers.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I replaced the affected references with the correct migrated identifiers.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>A wider redesign would affect more of the existing configuration.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>The failure was traceable to the library references.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>The corrected mapping needed a functional check on a scoped endpoint.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Pilot before wider deployment</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>An incorrect policy edit could affect other device builds.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I tested on a pilot device and extended deployment after validating synchronisation.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>An immediate wider rollout would offer faster coverage.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>The pilot demonstrated the expected user-visible result with limited scope.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>A pilot provides evidence for its tested device and conditions.</dd>
+                                </dl>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
+                        <h2 id="implementation-heading">Implementation</h2>
+                        <ol class="implementation-steps">
+                            <li>
+                                <h3>Trace the migration dependency</h3>
+                                <p>I inspected the existing configuration and identified the outdated library references.</p>
+                            </li>
+                            <li>
+                                <h3>Reconcile and update</h3>
+                                <p>I obtained the corrected identifiers and updated the existing Settings Catalog configuration.</p>
+                            </li>
+                            <li>
+                                <h3>Pilot and extend</h3>
+                                <p>I tested the change on a pilot device, personally confirmed successful synchronisation and then
+                                    extended deployment.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
+                        <h2 id="security-costs-heading">Security &amp; costs</h2>
+                        <p>The change corrected policy references while retaining existing SharePoint permissions. Policy
+                            targeting determines who receives the configuration. SharePoint determines what the user can
+                            access and OneDrive performs synchronisation. The established services reduced repetitive manual
+                            setup. Savings were unmeasured.</p>
+                    </section>
+
+                    <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
+                        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+                        <div class="troubleshooting-records">
+                            <article class="troubleshooting-record" aria-labelledby="troubleshooting-record-1">
+                                <header class="troubleshooting-record__header">
+                                    <h3 id="troubleshooting-record-1">Libraries required manual sync after migration</h3>
+                                    <span class="documentation-status">Owner-reported</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>Engineers had to synchronise libraries manually during device builds.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>I compared the policy references with the migrated libraries and traced the failure to the
+                                        configuration.</dd>
+                                    <dt>Finding</dt>
+                                    <dd>The existing Settings Catalog entry retained outdated library identifiers.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>I updated the references with the correct migrated identifiers.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>I personally confirmed successful automatic synchronisation during the pilot.</dd>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
+                        <h2 id="testing-results-heading">Testing &amp; validation</h2>
+                        <p>I performed the pilot and observed successful synchronisation before extending deployment. The
+                            result describes the pilot conditions.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="evidence-caption">
+                            <table class="technical-table">
+                                <caption id="evidence-caption">Historical validation and evidence limits</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Area</th>
+                                        <th scope="col" class="technical-table__status">Evidence level</th>
+                                        <th scope="col">Reported result or limitation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Pilot policy correction</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>I tested the corrected configuration on a pilot device.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Automatic synchronisation</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported, personally validated</span></td>
+                                        <td>I confirmed successful synchronisation before wider deployment.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Processing time, reliability and fleet-wide coverage</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Unmeasured</span></td>
+                                        <td>These outcomes were outside the reported validation scope.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="lessons-learned" aria-labelledby="lessons-learned-heading" tabindex="-1">
+                        <h2 id="lessons-learned-heading">Lessons learned</h2>
+                        <ul>
+                            <li>Include downstream policy references in migration dependency checks.</li>
+                            <li>Use native configuration where it meets the requirement.</li>
+                            <li>Reuse the method across environments with references identified independently for each environment.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
+                        <h2 id="next-steps-heading">Future development</h2>
+                        <p>A reusable deployment guide is included as reconstructed supporting documentation. Migration
+                            dependency validation and a proposed read-only Intune Configuration Auditor remain future
+                            development. API coverage and feasibility require testing.</p>
+                    </section>
+                </article>
+            </div>
+
+            <a class="button button--secondary" href="/projects.html">Back to Projects</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© 2026 Tales Menezes</p>
+            <div class="site-footer__links">
+                <p>Hosted on Azure</p>
+                <a class="external-link" href="https://github.com/Tales-Menezes"
+                    target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                    title="Opens in a new tab">
+                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

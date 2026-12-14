@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telephony Provisioning Automation | Tales Menezes</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <script src="/assets/js/main.js" defer></script>
+</head>
+
+<body class="site-layout">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="/">
+                <span class="site-brand__monogram" aria-hidden="true">TM</span>
+                <span>Tales Menezes</span>
+            </a>
+
+            <button class="button button--secondary site-header__toggle" type="button"
+                aria-label="Toggle primary navigation" aria-expanded="false" aria-controls="primary-navigation" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path class="site-header__icon-menu" d="M3 6h18M3 12h18M3 18h18" />
+                    <path class="site-header__icon-close" d="m5 5 14 14M19 5 5 19" />
+                </svg>
+            </button>
+
+            <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+                <ul class="site-nav__list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a class="site-nav__link--section-current" href="/projects.html">Projects</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main section" id="main-content" tabindex="-1">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol role="list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects.html">Projects</a></li>
+                    <li><span aria-current="page">Telephony Provisioning Automation</span></li>
+                </ol>
+            </nav>
+
+            <header class="case-study-hero">
+                <div class="case-study-hero__classification">
+                    <p class="section-eyebrow">Automation · Identity &amp; Security</p>
+                    <span class="project-status project-status--completed">Completed</span>
+                </div>
+                <h1 id="case-study-title">Telephony Provisioning Automation</h1>
+                <p class="case-study-hero__lead">Resolving incorrect telephony licence provisioning through PowerShell-based
+                    identity attribute automation, controlled deployment and validation.</p>
+                <dl class="case-study-meta">
+                    <div>
+                        <dt>Project type</dt>
+                        <dd>Professional engineering experience</dd>
+                    </div>
+                    <div>
+                        <dt>Work period</dt>
+                        <dd><time datetime="2026-10">October 2026</time></dd>
+                    </div>
+                    <div>
+                        <dt>My contribution</dt>
+                        <dd>Automation development and implementation owner</dd>
+                    </div>
+                    <div>
+                        <dt>Outcome</dt>
+                        <dd>Incorrect licence provisioning resolved in the reported rollout.</dd>
+                    </div>
+                </dl>
+                <ul class="tech-tags" role="list" aria-label="Technologies">
+                    <li class="tech-tag">PowerShell</li>
+                    <li class="tech-tag">Exchange Online</li>
+                    <li class="tech-tag">Entra ID</li>
+                </ul>
+                <p class="case-study-hero__note text-muted">This case study describes anonymised professional engineering experience.
+                    Architecture diagrams and technical examples are reconstructed for educational
+                    purposes and do not disclose client-specific configurations or proprietary
+                    materials.</p>
+            </header>
+
+            <div class="case-study-layout">
+                <nav class="case-study-toc" aria-label="On this page">
+                    <p class="case-study-toc__heading">On this page</p>
+                    <button class="button button--secondary case-study-toc__toggle" type="button"
+                        aria-expanded="false" aria-controls="case-study-contents" hidden>
+                        On this page
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <ul class="case-study-toc__list" id="case-study-contents" role="list">
+                        <li><a class="case-study-toc__link" href="#overview">Overview</a></li>
+                        <li><a class="case-study-toc__link" href="#requirements">Requirements &amp; constraints</a></li>
+                        <li><a class="case-study-toc__link" href="#architecture">Solution architecture</a></li>
+                        <li><a class="case-study-toc__link" href="#technical-decisions">Technical decisions</a></li>
+                        <li><a class="case-study-toc__link" href="#implementation">Implementation</a></li>
+                        <li><a class="case-study-toc__link" href="#security-costs">Security &amp; costs</a></li>
+                        <li><a class="case-study-toc__link" href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a class="case-study-toc__link" href="#testing-results">Testing &amp; validation</a></li>
+                        <li><a class="case-study-toc__link" href="#lessons-learned">Lessons learned</a></li>
+                        <li><a class="case-study-toc__link" href="#next-steps">Future development</a></li>
+                    </ul>
+                </nav>
+
+                <article class="case-study-content" aria-labelledby="case-study-title">
+                    <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+                        <h2 id="overview-heading">Overview</h2>
+                        <p>A third-party telephony platform was provisioning licences to accounts that did not need
+                            telephony services, including guest and administrative accounts. The vendor recommended
+                            attribute-based provisioning. I owned the development and rollout of the AI-assisted PowerShell
+                            solution that updated the required directory attribute.</p>
+                    </section>
+
+                    <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
+                        <h2 id="requirements-heading">Requirements &amp; constraints</h2>
+                        <ul>
+                            <li>Populate extension identifiers for eligible accounts and skip accounts without a suitable office telephone number.</li>
+                            <li>Protect existing values and require explicit permission before overwriting a conflict.</li>
+                            <li>Control bulk-change risk through candidate review and progressively wider scope.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
+                        <h2 id="architecture-heading">Solution architecture</h2>
+                        <p>Exchange Online PowerShell retrieved user and mailbox properties. The automation checked
+                            eligibility, normalised the office telephone number and used its final four digits as the
+                            extension in CustomAttribute1. The telephony platform consumed the attribute and handled
+                            provisioning. The design supported optional Microsoft Graph licence verification, whose use
+                            during rollout remains unconfirmed.</p>
+                        <figure class="architecture-figure">
+                            <div class="technical-scroll" role="region" aria-label="Telephony Provisioning Automation diagram">
+                                <img src="/assets/images/telephony-provisioning-case-study-architecture.svg" width="840" height="400"
+                                    alt="Directory properties are read with Exchange Online PowerShell. After eligibility and number checks, qualifying updates go to CustomAttribute1 and the telephony platform consumes the attribute. Unsuitable accounts are skipped.">
+                            </div>
+                            <figcaption>Reconstructed attribute flow. The telephony platform owns licence provisioning.</figcaption>
+                        </figure>
+                        <div class="technical-scroll" role="region" aria-labelledby="components-caption">
+                            <table class="technical-table">
+                                <caption id="components-caption">Architecture responsibilities</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Responsibility</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Directory and Exchange Online PowerShell</th>
+                                        <td>Provided user and mailbox data for eligibility and number checks.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">PowerShell automation</th>
+                                        <td>Normalised numbers, compared extension values and recorded outcomes within the
+                                            selected scope.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">CustomAttribute1</th>
+                                        <td>Held the final four digits for eligible accounts after update and overwrite checks.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Telephony platform</th>
+                                        <td>Consumed the configured attribute for its own provisioning process.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="technical-decisions" aria-labelledby="technical-decisions-heading" tabindex="-1">
+                        <h2 id="technical-decisions-heading">Technical decisions</h2>
+                        <div class="technical-decisions">
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Use attribute-based provisioning</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>The telephony platform was selecting unsuitable accounts.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I implemented directory attribute updates based on the vendor’s recommendation.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>Continuing the existing selection approach would preserve the incorrect behaviour.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>The attribute gave the platform a provisioning input based on eligible users.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Correct provisioning depended on the quality of the source number and the platform’s
+                                        interpretation.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Protect existing attribute values</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>A bulk update could change values that were already correct or intentionally different.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I added eligibility checks, dry-run support, candidate review and an explicit path for
+                                        approved overwrites.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>Unconditional writes would simplify the script.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>Comparison and review made the planned changes visible before execution.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Conflicting values required individual review or a separate decision.</dd>
+                                </dl>
+                            </details>
+                            <details class="technical-decision">
+                                <summary class="technical-decision__summary">
+                                    <span class="technical-decision__label"><strong>Widen rollout progressively</strong></span>
+                                    <span class="technical-decision__status">Owner-reported</span>
+                                </summary>
+                                <dl class="technical-decision__body">
+                                    <dt>Context</dt>
+                                    <dd>Eligibility and data quality needed checking before broad execution.</dd>
+                                    <dt>Decision</dt>
+                                    <dd>I tested an individual account, then a group, then widened the rollout.</dd>
+                                    <dt>Alternative (reconstructed)</dt>
+                                    <dd>A single bulk change would be faster to start.</dd>
+                                    <dt>Rationale</dt>
+                                    <dd>The staged approach exposed issues before increasing scope.</dd>
+                                    <dt>Trade-offs</dt>
+                                    <dd>Progression required a review at each stage.</dd>
+                                </dl>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
+                        <h2 id="implementation-heading">Implementation</h2>
+                        <ol class="implementation-steps">
+                            <li>
+                                <h3>Prepare candidate changes</h3>
+                                <p>I developed the script with AI assistance. It normalised numbers, filtered eligibility, compared
+                                    values and supported configurable scope and reporting.</p>
+                            </li>
+                            <li>
+                                <h3>Protect existing values</h3>
+                                <p>The automation skipped unsuitable numbers, left matching values in place and required explicit
+                                    overwrite permission for a conflict.</p>
+                            </li>
+                            <li>
+                                <h3>Roll out and review</h3>
+                                <p>I used individual, group and wider scopes in sequence and reviewed candidate and execution
+                                    results.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
+                        <h2 id="security-costs-heading">Security &amp; costs</h2>
+                        <p>Scoped execution, confirmation prompts and overwrite protection reduced unintended-change risk.
+                            My historical account records that the licensing issue was resolved. Financial savings were
+                            unquantified.</p>
+                    </section>
+
+                    <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
+                        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+                        <div class="troubleshooting-records">
+                            <article class="troubleshooting-record" aria-labelledby="troubleshooting-record-1">
+                                <header class="troubleshooting-record__header">
+                                    <h3 id="troubleshooting-record-1">Unsuitable accounts selected for telephony</h3>
+                                    <span class="documentation-status">Owner-reported</span>
+                                </header>
+                                <dl class="documentation-fields">
+                                    <dt>Symptom</dt>
+                                    <dd>Guest and administrative accounts were receiving unnecessary licences.</dd>
+                                    <dt>Investigation</dt>
+                                    <dd>I reviewed the platform selection problem and the vendor’s attribute-based recommendation.</dd>
+                                    <dt>Finding</dt>
+                                    <dd>The previous selection was including accounts outside the intended telephony population.</dd>
+                                    <dt>Resolution</dt>
+                                    <dd>I implemented eligibility filtering and controlled attribute updates with per-account failure
+                                        reporting.</dd>
+                                    <dt>Validation</dt>
+                                    <dd>The licensing issue was reported resolved after staged rollout.</dd>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
+                        <h2 id="testing-results-heading">Testing &amp; validation</h2>
+                        <p>I tested an individual account, then a group, and then widened the rollout. Candidate exports
+                            recorded intended changes, and results recorded execution outcomes. Independent post-update
+                            attribute verification is still pending.</p>
+                        <div class="technical-scroll" role="region" aria-labelledby="evidence-caption">
+                            <table class="technical-table">
+                                <caption id="evidence-caption">Historical validation and evidence limits</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Area</th>
+                                        <th scope="col" class="technical-table__status">Evidence level</th>
+                                        <th scope="col">Reported result or limitation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Individual and group rollout</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>I tested progressively wider scopes before the broader rollout.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Licence provisioning outcome</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Owner-reported</span></td>
+                                        <td>The incorrect licensing behaviour was reported resolved after rollout.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Independent attribute read-back</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Unverified</span></td>
+                                        <td>The public record contains no independent post-update comparison.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Microsoft Graph use</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Unverified</span></td>
+                                        <td>Optional capability was supported. Its execution during rollout is unconfirmed.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="case-study-section" id="lessons-learned" aria-labelledby="lessons-learned-heading" tabindex="-1">
+                        <h2 id="lessons-learned-heading">Lessons learned</h2>
+                        <ul>
+                            <li>Eligibility and overwrite protection belong inside the change path.</li>
+                            <li>Validate before extending the scope of bulk automation.</li>
+                            <li>I remained accountable for validating and operating the AI-assisted implementation.</li>
+                        </ul>
+                    </section>
+
+                    <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
+                        <h2 id="next-steps-heading">Future development</h2>
+                        <p>I plan to add duplicate extension detection, independent post-execution attribute verification
+                            and reusable reporting. These are proposed improvements.</p>
+                    </section>
+                </article>
+            </div>
+
+            <a class="button button--secondary" href="/projects.html">Back to Projects</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <p>© 2026 Tales Menezes</p>
+            <div class="site-footer__links">
+                <p>Hosted on Azure</p>
+                <a class="external-link" href="https://github.com/Tales-Menezes"
+                    target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
+                    title="Opens in a new tab">
+                    GitHub<svg class="external-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M13 3h8v8m0-8L11 13m7 1v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
