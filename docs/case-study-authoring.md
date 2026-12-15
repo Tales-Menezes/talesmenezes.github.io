@@ -1,6 +1,6 @@
 # Case-study authoring guide
 
-Use the [Azure Portfolio Rebuild](../site/projects/azure-portfolio.html) and [Service Desk AI Knowledge Base](../site/projects/service-desk-ai.html) pages as reference implementations. The case studies are complete static HTML documents with shared CSS and optional JavaScript enhancements. The [project specification](PROJECT_SPEC.md) defines the site structure, [AGENTS.md](../AGENTS.md) defines repository working rules, and the [publishing guide](project-publishing.md) covers catalogue visibility and release checks.
+Use the [Azure Portfolio Platform](../site/projects/azure-portfolio.html) and [Service Desk AI Knowledge Base](../site/projects/service-desk-ai.html) pages as reference implementations. The case studies are complete static HTML documents with shared CSS and optional JavaScript enhancements. The [project specification](PROJECT_SPEC.md) defines the site structure, [AGENTS.md](../AGENTS.md) defines repository working rules, and the [publishing guide](project-publishing.md) covers catalogue visibility and release checks.
 
 ## Start with source evidence
 
@@ -30,6 +30,7 @@ A hero identifies the project, its category and maturity, its type, technologies
 | --- | --- |
 | Completed | `project-status--completed` |
 | Working prototype | `project-status--working-prototype` |
+| Paused prototype | `project-status--paused-prototype` |
 | In development | `project-status--in-development` |
 | Planned | `project-status--planned` |
 | Archived | `project-status--archived` |
