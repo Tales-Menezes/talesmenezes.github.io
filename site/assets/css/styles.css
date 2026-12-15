@@ -548,6 +548,10 @@ pre {
     margin-block-start: var(--space-5);
 }
 
+.featured-projects .project-grid {
+    row-gap: var(--space-4);
+}
+
 .project-grid,
 .project-catalogue__cards {
     display: grid;
@@ -618,6 +622,26 @@ pre {
     margin-block-start: auto;
     padding-block-start: var(--space-3);
     border-block-start: 1px solid var(--color-border);
+}
+
+.project-card__actions .button {
+    padding: var(--space-1) var(--space-3);
+}
+
+.project-card__actions .external-link:not(:hover, :focus-visible) {
+    color: var(--color-muted);
+}
+
+.project-card--compact {
+    gap: var(--space-2);
+}
+
+.project-card--compact :is(.project-card__title, .project-card__focus h4) {
+    margin-block-end: var(--space-1);
+}
+
+.project-card--compact .project-card__actions {
+    padding-block-start: var(--space-2);
 }
 
 .tech-tags {
@@ -924,11 +948,15 @@ pre {
 }
 
 /* About profile and current role */
-.about-intro .text-muted,
 .projects-intro .text-muted,
 .contact-intro,
+.role-panel > p,
 .role-panel__responsibility p {
     max-inline-size: 62ch;
+}
+
+.about-intro p.text-muted {
+    max-inline-size: 64ch;
 }
 
 .about-intro p:last-child,
@@ -1048,6 +1076,10 @@ pre {
     .toolkit-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .toolkit-card--wide {
+        grid-column: 1 / -1;
+    }
 }
 
 /* Credential catalogue, study and shared lifecycle states */
@@ -1151,7 +1183,10 @@ pre {
     padding-block-start: 0;
 }
 
-.career-journey__intro,
+.career-journey__intro {
+    max-inline-size: 62ch;
+}
+
 .career-timeline {
     max-inline-size: 70ch;
 }
@@ -1614,7 +1649,11 @@ pre {
     border-block-start: 1px solid var(--color-border);
 }
 
-:where(.case-study-section > p, .case-study-overview, .case-study-meta, .case-study-hero__lead, .case-study-hero__note) {
+:where(.case-study-content p, .case-study-hero__lead, .case-study-hero__note) {
+    max-inline-size: 62ch;
+}
+
+:where(.case-study-overview, .case-study-meta) {
     max-inline-size: 75ch;
 }
 

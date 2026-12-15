@@ -41,7 +41,15 @@ status: Always learning
 
 Credibility strip: Microsoft Cloud Experience — 2 years (only at/after January 2027, otherwise use “Since 2025”); 11 Credentials Earned; 14 years Business Leadership. Verify at release.
 
-Featured projects: Azure Portfolio Platform, Microsoft 365 Governance & Remediation, Telephony Provisioning Automation, in that order. Reuse catalogue copy and metadata below. CTA: Explore all projects.
+Featured projects: Azure Portfolio Platform, Microsoft 365 Governance & Remediation, Telephony Provisioning Automation, in that order. Reuse catalogue metadata and use these homepage summaries. CTA: Explore all projects.
+
+| Project | Homepage summary |
+|---|---|
+| Azure Portfolio Platform | Azure-hosted portfolio with automated deployment, controlled releases and documented architectural decisions. |
+| Microsoft 365 Governance & Remediation | Controlled Microsoft 365 remediation using PowerShell, temporary privileged access and structured validation. |
+| Telephony Provisioning Automation | Resolving incorrect telephony licence provisioning through PowerShell automation and controlled deployment. |
+
+Keep the separate governance outcome note “Assigned remediation completed, with residual exceptions handed over.”
 
 Heading: What I work with
 
@@ -143,7 +151,7 @@ Order below is canonical. First three featured. Use horizontal cards on desktop,
 | Automated SharePoint Library Synchronisation — sharepoint-library-sync.html | Professional / Completed | Automation; Modern Workplace | Intune, OneDrive, SharePoint Online, Entra ID; configuration management, repeatability |
 | Service Desk AI Knowledge Base — service-desk-ai.html | Personal learning / Paused prototype | Development & Applied AI | Python, Flask, Azure AI Search, Terraform, Docker; document retrieval, experimentation |
 
-Card descriptions are the opening descriptions of each case below. Featured diagrams: GitHub → Actions → Azure SWA; governance findings → PowerShell (PIM authorises access) → Microsoft 365 → validation; directory → PowerShell → provisioning attributes → telephony platform. Other diagrams follow case architecture notes. Future development section (planned, not delivered): Azure Secure Network Foundation — networking, security and Terraform; Microsoft 365 Governance Toolkit — PowerShell, auditing and structured reporting; Azure Monitoring & Recovery — observability, backup and operational resilience. No launch dependency.
+Full catalogue descriptions are the opening descriptions of each case below. Homepage summaries follow section 2. Label project links “Read case study” on the homepage and catalogue. Featured diagrams: GitHub → Actions → Azure SWA; governance findings → PowerShell (PIM authorises access) → Microsoft 365 → validation; directory → PowerShell → provisioning attributes → telephony platform. Other diagrams follow case architecture notes. Future development section (planned, not delivered): Azure Secure Network Foundation — networking, security and Terraform; Microsoft 365 Governance Toolkit — PowerShell, auditing and structured reporting; Azure Monitoring & Recovery — observability, backup and operational resilience. No launch dependency.
 
 ## 6. Case study content
 
