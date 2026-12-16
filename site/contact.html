@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>Contact | Tales Menezes</title>
     <link rel="stylesheet" href="/assets/css/styles.css">
     <script src="/assets/js/main.js" defer></script>
+    <script type="module" src="/assets/js/analytics.js"></script>
 </head>
 
 <body class="site-layout">
@@ -60,6 +62,7 @@
                     <p class="text-muted">Professional connections and career opportunities.</p>
                     <div class="contact-card__action">
                         <a class="button button--secondary external-link" href="https://www.linkedin.com/in/tales-menezes-699b3479"
+                            data-analytics-contact="linkedin"
                             target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn (opens in a new tab)"
                             title="Opens in a new tab">
                             <span>View LinkedIn</span><svg class="external-link__icon" viewBox="0 0 24 24" fill="none"
@@ -80,6 +83,7 @@
                     <p class="text-muted">Explore my repositories, projects and technical work.</p>
                     <div class="contact-card__action">
                         <a class="button button--secondary external-link" href="https://github.com/Tales-Menezes"
+                            data-analytics-contact="github"
                             target="_blank" rel="noopener noreferrer" aria-label="View GitHub (opens in a new tab)"
                             title="Opens in a new tab">
                             <span>View GitHub</span><svg class="external-link__icon" viewBox="0 0 24 24" fill="none"
@@ -100,7 +104,8 @@
                     <h2>Email</h2>
                     <p class="text-muted">For direct professional enquiries.</p>
                     <div class="contact-card__action">
-                        <a class="button button--secondary" href="mailto:Tales.UK@gmail.com">Tales.UK@gmail.com</a>
+                        <a class="button button--secondary" href="mailto:Tales.UK@gmail.com"
+                            data-analytics-contact="email">Tales.UK@gmail.com</a>
                     </div>
                 </article>
             </div>
@@ -112,6 +117,7 @@
             <p>© 2026 Tales Menezes</p>
             <div class="site-footer__links">
                 <p>Hosted on Azure</p>
+                <a href="/privacy.html#cookie-preferences">Cookie preferences</a>
                 <a class="external-link" href="https://github.com/Tales-Menezes"
                     target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"
                     title="Opens in a new tab">

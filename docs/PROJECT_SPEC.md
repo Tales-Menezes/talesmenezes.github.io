@@ -33,6 +33,8 @@ The website itself must be documented as a cloud engineering project.
 
 Do not introduce frontend frameworks, external font services, animation libraries, databases or additional cloud services without explicit approval.
 
+Phase 5.0 approves one exception to the Phase 4 design and content freeze. Use the direct Google Analytics 4 tag for measurement ID `G-K234ZF408X` on `https://talesmenezes.com` after explicit analytics consent. Use a first-party consent interface and privacy notice. Google Tag Manager is outside the approved integration. See [Analytics](analytics.md) for the implementation and release checks.
+
 ## 4. Design direction
 
 Use Gerard Ostebovik's portfolio at https://ostebovik.net/ as inspiration for technical organisation and project documentation.
@@ -105,6 +107,7 @@ Supporting routes:
 
 - Legacy home.html redirect.
 - Custom 404 page.
+- Privacy and cookie preferences: privacy.html.
 
 Shared navigation:
 
@@ -114,6 +117,8 @@ Shared navigation:
 - Active-page indicator.
 - Compact sticky desktop header.
 - Accessible mobile hamburger menu.
+
+The shared footer links to Cookie preferences on the privacy page. The link works with JavaScript disabled.
 
 External HTTP and HTTPS links open in a new tab using `target="_blank"` and `rel="noopener noreferrer"`. Keep any other required `rel` values. Add the shared decorative external-link icon, retain the visible link text at the start of its accessible name, and include “opens in a new tab” in that name. Provide a pointer tooltip for the new-tab behaviour and keep the icon visible on keyboard focus.
 

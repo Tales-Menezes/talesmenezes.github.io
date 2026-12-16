@@ -35,6 +35,8 @@ With six pages, the effort of updating repeated markup is manageable. Complete H
 
 Apply shared markup updates to all six pages and keep selectors consistent with the shared stylesheet and script. Include cross-page checks for navigation destinations, header and footer consistency, current-page attributes, and keyboard and no-JavaScript navigation in acceptance testing.
 
+Phase 5.0 adds the Cookie preferences link to every shared footer and a linkable privacy page. The footer and privacy notice stay available as HTML. A separate [analytics module](../analytics.md) adds consent controls in all environments and limits collection to the production origin. Include the footer link and module on new rebuild pages, including nested case studies and recovery pages.
+
 ## Reconsideration criteria
 
 Revisit build-time templating or a static site generator if the page count grows significantly, repeated markup becomes difficult to maintain, header or footer inconsistencies recur, or technical articles or a blog introduce more complex publishing needs.
