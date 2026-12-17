@@ -1,0 +1,50 @@
+# Local release validation
+
+Run the validator from the repository root. It reads `site/`, the reviewed [site contract](../scripts/site_contract.json) and the sanitised supporting case study Markdown. It does not make external requests. Installation or provisioning of the tools is a separate step.
+
+## Tool versions
+
+| Tool | Version and official source |
+| --- | --- |
+| Python | [CPython 3.14.0](https://www.python.org/downloads/release/python-3140/). The custom checks use the standard library. |
+| Java | [Eclipse Temurin 21.0.9+10](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.9%2B10). Use the portable archive for your OS. |
+| Nu Html Checker | [26.12.17 (9980b10), upstream release asset 893497548](https://api.github.com/repos/validator/validator/releases/assets/893497548). Request the binary with `Accept: application/octet-stream`. |
+| Node.js | [22.22.0](https://nodejs.org/en/download/archive/v22.22.0). Use the official standalone executable or archive. No npm dependencies are required. |
+
+The Nu asset was downloaded and its SHA-256 matched the upstream release metadata. The validator checks the same digest before execution.
+
+```text
+f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c
+```
+
+For example, download the pinned jar into a directory outside the repository on Windows:
+
+```powershell
+$nu = Join-Path $env:TEMP 'vnu-26.12.17.jar'
+curl.exe -fL -H 'Accept: application/octet-stream' 'https://api.github.com/repos/validator/validator/releases/assets/893497548' -o $nu
+Get-FileHash -Algorithm SHA256 $nu
+python -X utf8 scripts/validate_site.py --site site --vnu-jar $nu --java 'C:\tools\jdk-21.0.9+10-jre\bin\java.exe' --node 'C:\tools\node-v22.22.0-win-x64\node.exe'
+```
+
+On Linux, use the corresponding unpacked runtimes:
+
+```bash
+nu="/tmp/vnu-26.12.17.jar"
+curl -fL -H 'Accept: application/octet-stream' 'https://api.github.com/repos/validator/validator/releases/assets/893497548' -o "$nu"
+sha256sum "$nu"
+python3 -X utf8 scripts/validate_site.py --site site --vnu-jar "$nu" --java "$HOME/tools/jdk-21.0.9+10-jre/bin/java" --node "$HOME/tools/node-v22.22.0-linux-x64/bin/node"
+```
+
+Adjust the executable paths to your unpacked tool locations. Omit `--java` and `--node` if the pinned versions are on PATH. An unavailable tool, a digest mismatch or an unusable validator response fails the run.
+
+## Gates and diagnostics
+
+- **Blocking** errors include Nu HTML/CSS errors and Node JavaScript syntax errors. The custom checks cover internal references and fragments, exact path casing, required metadata and sitemap membership, JSON-LD, the approved SWA rules, shared markup, project cards and filters, the public-file allowlist, the approved CV digest and common credential patterns. The allowlist checks the filesystem, including untracked publishable files. Update it only after approval.
+- **Advisory** results include Nu warnings, possible internal identifiers, external links requiring review, and owner review of publication rights and information in PDFs and imagery. The checker does not query external destinations. Credential diagnostics report the type and location without printing the matching value or tool source excerpts.
+- **Deployment checks** remain separate. Verify Azure preview routing and cleanup, HTTPS and canonical host behaviour, and the dashboard settings in the [analytics runbook](analytics.md). The local analytics check verifies the first-party script integration and referrer policy. Mocked runtime consent tests are planned for Phase 5.3c.
+
+Exit `0` means no blocking findings. Exit `1` means the checks ran and found blocking issues. Exit `2` means the input, tooling or invocation prevented complete validation. Fix the tooling and rerun before interpreting an incomplete result as a site failure or pass.
+
+## Accepted baseline
+
+The Windows run against `33124de` checked 12 HTML pages, one stylesheet and two JavaScript files. It returned exit `0` with zero blocking findings and 57 advisories. Nu reported 55 warnings about explicit list roles and case study article headings. Two further advisories recorded external links and owner review of publication material. The baseline website was preserved.

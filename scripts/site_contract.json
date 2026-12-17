@@ -1,0 +1,104 @@
+{
+  "origin": "https://talesmenezes.com",
+  "site_name": "Tales Menezes",
+  "language": "en-GB",
+  "navigation": {
+    "/": "Home",
+    "/about.html": "About",
+    "/projects.html": "Projects",
+    "/contact.html": "Contact"
+  },
+  "noindex": ["/404.html", "/privacy.html"],
+  "error_page": "/404.html",
+  "cookie_preferences": "/privacy.html#cookie-preferences",
+  "public_cv": "/assets/documents/Tales_Menezes_CV_Public.pdf",
+  "public_cv_sha256": "6bccbe676ad3331d06d3fd9c60ef96e921f9244af1633684920429c142a2771d",
+  "icons": ["/favicon.ico", "/favicon.svg"],
+  "social_image": "/assets/images/tm-social.png",
+  "analytics_module": "/assets/js/analytics.js",
+  "scripts": {
+    "assets/js/main.js": "commonjs",
+    "assets/js/analytics.js": "module"
+  },
+  "person": {
+    "name": "Tales Menezes",
+    "jobTitle": "Field Engineer",
+    "employer": "Instant On IT",
+    "sameAs": [
+      "https://www.linkedin.com/in/tales-menezes-699b3479",
+      "https://github.com/Tales-Menezes"
+    ]
+  },
+  "categories": {
+    "cloud-infrastructure": "Cloud Infrastructure",
+    "automation": "Automation",
+    "identity-security": "Identity & Security",
+    "modern-workplace": "Modern Workplace",
+    "development-applied-ai": "Development & Applied AI"
+  },
+  "statuses": {
+    "completed": "Completed",
+    "paused-prototype": "Paused prototype",
+    "in-development": "In development"
+  },
+  "projects": {
+    "azure-portfolio": {
+      "categories": ["cloud-infrastructure", "automation"],
+      "status": "in-development",
+      "classification": "Personal engineering"
+    },
+    "m365-governance": {
+      "categories": ["identity-security", "automation", "modern-workplace"],
+      "status": "completed",
+      "classification": "Professional"
+    },
+    "telephony-provisioning": {
+      "categories": ["automation", "identity-security"],
+      "status": "completed",
+      "classification": "Professional"
+    },
+    "hybrid-autopilot": {
+      "categories": ["modern-workplace", "identity-security"],
+      "status": "completed",
+      "classification": "Professional"
+    },
+    "sharepoint-library-sync": {
+      "categories": ["automation", "modern-workplace"],
+      "status": "completed",
+      "classification": "Professional"
+    },
+    "service-desk-ai": {
+      "categories": ["development-applied-ai"],
+      "status": "paused-prototype",
+      "classification": "Personal learning"
+    }
+  },
+  "featured": ["azure-portfolio", "m365-governance", "telephony-provisioning"],
+  "routing": {
+    "routes": [{"route": "/home.html", "redirect": "/", "statusCode": 301}],
+    "responseOverrides": {"404": {"rewrite": "/404.html"}}
+  },
+  "additional_public_files": [
+    "robots.txt",
+    "sitemap.xml",
+    "staticwebapp.config.json",
+    "assets/css/styles.css",
+    "assets/images/azure-portfolio-architecture.svg",
+    "assets/images/azure-portfolio-case-study-architecture.svg",
+    "assets/images/m365-governance-architecture.svg",
+    "assets/images/m365-governance-case-study-architecture.svg",
+    "assets/images/telephony-provisioning-architecture.svg",
+    "assets/images/telephony-provisioning-case-study-architecture.svg",
+    "assets/images/hybrid-autopilot-architecture.svg",
+    "assets/images/hybrid-autopilot-case-study-architecture.svg",
+    "assets/images/sharepoint-library-sync-architecture.svg",
+    "assets/images/sharepoint-library-sync-case-study-architecture.svg",
+    "assets/images/service-desk-ai-architecture.svg",
+    "assets/images/service-desk-ai-case-study-architecture.svg"
+  ],
+  "tools": {
+    "node_version": "22.22.0",
+    "java_version": "21.0.9",
+    "nu_sha256": "f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c"
+  }
+}
