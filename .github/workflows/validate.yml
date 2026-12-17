@@ -1,0 +1,60 @@
+name: Validate site
+
+on:
+  push:
+    branches: [rebuild/v2]
+  pull_request:
+    branches: [rebuild/v2, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.0'
+
+      - name: Set up Temurin Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21.0.9+10'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.22.0'
+          package-manager-cache: false
+
+      - name: Download and verify Nu Html Checker
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --disable --fail --silent --show-error --location --retry 3 \
+            --proto '=https' --proto-redir '=https' \
+            --header 'Accept: application/octet-stream' \
+            --output vnu-26.12.17.jar \
+            https://api.github.com/repos/validator/validator/releases/assets/893497548
+          echo 'f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c  vnu-26.12.17.jar' | sha256sum --check --strict
+
+      - name: Run Python validation tests
+        run: python -B -X utf8 -m unittest discover -s tests -v
+
+      - name: Run offline analytics tests
+        run: node --test tests/analytics.test.mjs
+
+      - name: Validate the complete site
+        run: python -B -X utf8 scripts/validate_site.py --site site --vnu-jar "$RUNNER_TEMP/vnu-26.12.17.jar"

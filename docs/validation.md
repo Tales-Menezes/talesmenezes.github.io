@@ -1,4 +1,4 @@
-# Local release validation
+# Release validation
 
 Run the validator from the repository root. It reads `site/`, the reviewed [site contract](../scripts/site_contract.json) and the sanitised supporting case study Markdown. It does not make external requests. Installation or provisioning of the tools is a separate step.
 
@@ -55,6 +55,14 @@ node --test tests/analytics.test.mjs
 ```
 
 Use the portable Node executable by its full path if needed. The Python tests work on temporary site copies and exercise validator checks and CLI exit codes. They stub tool responses where needed, so Java and Nu are unnecessary for the test suites. Run the full validator separately with the pinned tools. The Node suite evaluates the actual site module in an isolated context and intercepts tag loading and events in memory, without a network connection.
+
+## GitHub Actions
+
+The standalone [Validate site workflow](../.github/workflows/validate.yml) runs on pushes to `rebuild/v2` and when a pull request targeting `rebuild/v2` or `main` is opened, updated or reopened. It is also callable from another workflow. The job uses `ubuntu-24.04`, a 10-minute timeout and a token with only `contents: read`. Checkout credential persistence and Node package caching are disabled.
+
+The job verifies the pinned Nu download before running Python unittest, the offline Node analytics suite and the full validator. The local commands above run the same checks with the approved tools. A failed download, checksum mismatch, failed test or non-zero validator exit fails the job. The advisories listed below remain visible in the log for review.
+
+After deployment integration is approved, the Azure workflow can call this validation workflow in a separate job and make the upload job depend on it with `needs`. This validates the same event revision before upload. Pull request preview cleanup can remain independent of validation so it also runs when a PR is closed.
 
 ## Accepted baseline
 
