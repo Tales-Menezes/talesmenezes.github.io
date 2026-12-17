@@ -62,7 +62,24 @@ The standalone [Validate site workflow](../.github/workflows/validate.yml) runs 
 
 The job verifies the pinned Nu download before running Python unittest, the offline Node analytics suite and the full validator. The local commands above run the same checks with the approved tools. A failed download, checksum mismatch, failed test or non-zero validator exit fails the job. The advisories listed below remain visible in the log for review.
 
-After deployment integration is approved, the Azure workflow can call this validation workflow in a separate job and make the upload job depend on it with `needs`. This validates the same event revision before upload. Pull request preview cleanup can remain independent of validation so it also runs when a PR is closed.
+## Azure pull request previews
+
+The [Azure workflow](../.github/workflows/azure-static-web-apps-orange-tree-02f9ffd03.yml) keeps the legacy root upload on pushes to `main`. For same-repository pull requests targeting `main`, opening, updating or reopening the PR calls `validate.yml`. Preview upload requires that job to succeed and checks out the same PR merge SHA used by validation. Azure serves `site/` directly with the frontend build disabled and empty API and output paths. The upload job uses the existing SWA deployment secret and GitHub OIDC. Cleanup uses the deployment secret.
+
+Preview upload and cleanup share a queue for each PR. A close waits for any active upload instead of cancelling it. After validation and queueing, upload checks that the PR is still open and that its head and base match the validated event. Cleanup checks that the PR is still closed, so a queued close can be skipped after reopening. [GitHub Actions concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
+
+### Preview and deliberate failure experiment
+
+1. After approval, open a PR from an owner-controlled test branch in this repository targeting `main`. Ensure the head already contains the preview workflow. Record the production and `main` baselines before opening it.
+2. Include a temporary failing assertion in a validation test outside `site/`. Record the failed reusable validation job, the skipped upload and the absence of a new preview in Azure.
+3. Remove the failing assertion on the same PR. Record the successful validation and upload. The job summary displays the Azure preview URL and validated SHA. Confirm the URL matches the PR number and that the deployed root serves the rebuild.
+4. Check representative pages and assets, the CV, the `/home.html` redirect with HTTP 301, and the custom response with HTTP 404 for missing pages and assets. Confirm analytics stays off on the preview origin after acceptance. Verify production and `main` still match their baselines.
+
+### Cleanup and rollback
+
+Close the PR without merging after its upload has settled. The independent close job runs even if validation or upload failed. Confirm the close job succeeds, Azure removes the PR environment and its URL stops serving the site. Keep the head branch until cleanup is verified. If a preview remains, record the close result and check the Azure environment before retrying cleanup.
+
+The legacy rollback point is `v1.0-baseline` at `b13172b`. At a future authorised cutover, rollback requires the legacy content and the repository-root upload path (`app_location: /`) together, working deployment credentials, and the same production branch, SWA resource and domain bindings. Verify the restored HTTPS site and expected routes. See the [release baseline](evidence/release-baseline.md).
 
 ## Accepted baseline
 
