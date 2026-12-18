@@ -64,7 +64,7 @@ The job verifies the pinned Nu download before running Python unittest, the offl
 
 ## Azure pull request previews
 
-The [Azure workflow](../.github/workflows/azure-static-web-apps-orange-tree-02f9ffd03.yml) keeps the legacy root upload on pushes to `main`. For same-repository pull requests targeting `main`, opening, updating or reopening the PR calls `validate.yml`. Preview upload requires that job to succeed and checks out the same PR merge SHA used by validation. Azure serves `site/` directly with the frontend build disabled and empty API and output paths. The upload job uses the existing SWA deployment secret and GitHub OIDC. Cleanup uses the deployment secret.
+The [Azure workflow](../.github/workflows/azure-static-web-apps-orange-tree-02f9ffd03.yml) calls `validate.yml` on pushes to `main`. Production upload requires validation to pass and checks out the same event SHA. For same-repository pull requests targeting `main`, opening, updating or reopening the PR calls the same validator on the PR merge SHA. Preview upload requires validation to pass and checks out that SHA. Both uploads serve `site/` directly with the frontend build disabled and empty API and output paths. Upload and preview cleanup use the existing SWA deployment secret and masked GitHub OIDC tokens.
 
 Preview upload and cleanup share a queue for each PR. A close waits for any active upload instead of cancelling it. After validation and queueing, upload checks that the PR is still open and that its head and base match the validated event. Cleanup checks that the PR is still closed, so a queued close can be skipped after reopening. [GitHub Actions concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 
@@ -75,11 +75,82 @@ Preview upload and cleanup share a queue for each PR. A close waits for any acti
 3. Remove the failing assertion on the same PR. Record the successful validation and upload. The job summary displays the Azure preview URL and validated SHA. Confirm the URL matches the PR number and that the deployed root serves the rebuild.
 4. Check representative pages and assets, the CV, the `/home.html` redirect with HTTP 301, and the custom response with HTTP 404 for missing pages and assets. Confirm analytics stays off on the preview origin after acceptance. Verify production and `main` still match their baselines.
 
-### Cleanup and rollback
+### Preview cleanup
 
 Close the PR without merging after its upload has settled. The independent close job runs even if validation or upload failed. Confirm the close job succeeds, Azure removes the PR environment and its URL stops serving the site. Keep the head branch until cleanup is verified. If a preview remains, record the close result and check the Azure environment before retrying cleanup.
 
-The legacy rollback point is `v1.0-baseline` at `b13172b`. At a future authorised cutover, rollback requires the legacy content and the repository-root upload path (`app_location: /`) together, working deployment credentials, and the same production branch, SWA resource and domain bindings. Verify the restored HTTPS site and expected routes. See the [release baseline](evidence/release-baseline.md).
+### Production rollback
+
+Before cutover, confirm an authorised maintainer can merge a rollback PR under the `main` protection rules, including any required checks, and that GitHub OIDC and the existing SWA secret can deploy to the production app. Keep the same resource and domain bindings. Record the last good deployment and ensure earlier production uploads have finished before rolling back. See the [release baseline](evidence/release-baseline.md).
+
+For an authorised rollback, start from a clean checkout and paste this entire block into Git Bash. It restores the tagged tree and replaces its workflow with a pinned, production-only root upload. The staged comparison and the workflow compare against the same immutable legacy commit, excluding only the replacement workflow.
+
+```bash
+set -e
+cd "$(git rev-parse --show-toplevel)"
+test -z "$(git status --porcelain)"
+git fetch origin main tag v1.0-baseline
+legacy=b13172b62f8d14635444363fe098728def12fe16
+test "$(git rev-parse 'v1.0-baseline^{commit}')" = "$legacy"
+git switch -c rollback/v1-baseline origin/main
+workflow=.github/workflows/azure-static-web-apps-orange-tree-02f9ffd03.yml
+git restore --source="$legacy" --staged --worktree -- .
+cat > "$workflow" <<'YAML'
+name: Azure Static Web Apps legacy recovery
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  restore_production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify the tagged legacy tree before uploading the root
+        shell: bash
+        run: |
+          git diff --exit-code b13172b62f8d14635444363fe098728def12fe16 -- . \
+            ':(exclude).github/workflows/azure-static-web-apps-orange-tree-02f9ffd03.yml'
+          test -z "$(git ls-files --others)"
+      - name: Get masked GitHub OIDC token
+        id: idtoken
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          result-encoding: string
+          script: |
+            const token = await core.getIDToken();
+            core.setSecret(token);
+            return token;
+      - name: Restore legacy production
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ORANGE_TREE_02F9FFD03 }}
+          github_id_token: ${{ steps.idtoken.outputs.result }}
+          action: upload
+          production_branch: main
+          app_location: /
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
+YAML
+git add -- "$workflow"
+git diff --cached --exit-code "$legacy" -- . ":(exclude)$workflow"
+test -z "$(git ls-files --others)"
+git diff --cached --check
+git commit -m "revert: restore legacy portfolio deployment"
+git push -u origin rollback/v1-baseline
+```
+
+Open the rollback PR against `main`. Verify its tree against the legacy commit with the comparison above before merging through the approved process. The rollback workflow runs on the resulting `main` push. If the legacy tree check or upload fails, retain the run evidence and stop. After success, verify legacy content at `/`, `/home.html` and `/projects.html`, plus apex HTTPS and the `www` redirect. Record the deployed SHA.
 
 ## Accepted baseline
 

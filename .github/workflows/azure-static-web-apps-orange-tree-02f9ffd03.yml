@@ -12,42 +12,50 @@ on:
 permissions: {}
 
 jobs:
-  build_and_deploy_job:
+  validate_production:
+    name: Validate production
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    name: Build and Deploy Job
     permissions:
-       id-token: write
-       contents: read
+      contents: read
+    uses: ./.github/workflows/validate.yml
+
+  build_and_deploy_job:
+    name: Upload validated production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate_production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v3
+      - name: Check out the validated release revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: true
-          lfs: false
-      - name: Install OIDC Client from Core Package
-        run: npm install @actions/core@1.6.0 @actions/http-client
-      - name: Get Id Token
-        uses: actions/github-script@v6
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Get masked GitHub OIDC token
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: idtoken
         with:
-           script: |
-               const coredemo = require('@actions/core')
-               return await coredemo.getIDToken()
-           result-encoding: string
-      - name: Build And Deploy
-        id: builddeploy
-        uses: Azure/static-web-apps-deploy@v1
+          result-encoding: string
+          script: |
+            const token = await core.getIDToken();
+            core.setSecret(token);
+            return token;
+
+      - name: Upload production
+        uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ORANGE_TREE_02F9FFD03 }}
-          action: "upload"
-          ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
-          # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: "/" # App source code path
-          api_location: "" # Api source code path - optional
-          output_location: "" # Built app content directory - optional
-          skip_app_build: true
           github_id_token: ${{ steps.idtoken.outputs.result }}
-          ###### End of Repository/Build Configurations ######
+          action: upload
+          production_branch: main
+          app_location: site/
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
 
   validate_preview:
     name: Validate preview
