@@ -1029,13 +1029,35 @@ pre {
     max-inline-size: 62ch;
 }
 
-.about-intro p.text-muted {
+.about-intro__layout {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.about-intro__copy .text-muted {
     max-inline-size: 64ch;
 }
 
-.about-intro p:last-child,
+.about-intro__copy p:last-child,
 .role-panel p {
     margin-block-end: 0;
+}
+
+.about-intro__portrait {
+    justify-self: center;
+    inline-size: min(100%, 20rem);
+    aspect-ratio: 1;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@media (min-width: 64em) {
+    .about-intro__layout {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        align-items: center;
+        gap: var(--space-7);
+    }
 }
 
 .about-role {
