@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-labelledby="title description">
     <title id="title">Azure Portfolio Platform development, deployment and site access</title>
-    <desc id="description">VS Code and Codex support local preview. Git changes go to rebuild/v2. An approved merge to main is pending. GitHub Actions deploys the existing production release to Azure Static Web Apps. Visitors resolve the domain using Azure DNS and connect directly to hosting over HTTPS.</desc>
+    <desc id="description">VS Code and Codex support local development and preview. The rebuild was developed on rebuild/v2 and merged into main after approval. GitHub Actions validates and deploys site/ to Azure Static Web Apps. Visitors resolve the domain using Azure DNS and connect directly to hosting over HTTPS.</desc>
     <defs>
         <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M0 0L8 4L0 8Z" fill="#38BDF8"/>
@@ -54,5 +54,5 @@
     <text class="note" x="378" y="104">merge</text>
     <text class="note" x="255" y="333">DNS lookup</text>
     <text class="note" x="555" y="411">HTTPS directly to hosting</text>
-    <text x="216" y="221" fill="#FBBF24" font-size="17">Dashed merge path: rebuild release and site/ deployment pending.</text>
+    <text x="216" y="221" fill="#FBBF24" font-size="17">GitHub Actions validates and deploys site/ to production.</text>
 </svg>

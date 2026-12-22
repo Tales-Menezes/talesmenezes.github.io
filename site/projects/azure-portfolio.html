@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <title>Azure Portfolio Platform | Tales Menezes</title>
-    <meta name="description" content="An in-development Azure portfolio using Static Web Apps, Azure DNS and GitHub Actions for automated deployment and controlled releases.">
+    <meta name="description" content="Designed and delivered a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.">
     <link rel="canonical" href="https://talesmenezes.com/projects/azure-portfolio.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tales Menezes">
     <meta property="og:locale" content="en_GB">
     <meta property="og:title" content="Azure Portfolio Platform | Tales Menezes">
-    <meta property="og:description" content="An in-development Azure portfolio using Static Web Apps, Azure DNS and GitHub Actions for automated deployment and controlled releases.">
+    <meta property="og:description" content="Designed and delivered a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.">
     <meta property="og:url" content="https://talesmenezes.com/projects/azure-portfolio.html">
     <meta property="og:image" content="https://talesmenezes.com/assets/images/tm-social.png">
     <meta property="og:image:type" content="image/png">
@@ -71,18 +71,14 @@
             <header class="case-study-hero">
                 <div class="case-study-hero__classification">
                     <p class="section-eyebrow">Cloud Infrastructure · Automation</p>
-                    <span class="project-status project-status--in-development">In development</span>
+                    <span class="project-status project-status--completed">Completed</span>
                 </div>
                 <h1 id="case-study-title">Azure Portfolio Platform</h1>
-                <p class="case-study-hero__lead">Designing and delivering a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.</p>
+                <p class="case-study-hero__lead">Designed and delivered a lightweight, Azure-hosted professional portfolio with automated deployment, controlled releases and documented architectural decisions.</p>
                 <dl class="case-study-meta">
                     <div>
                         <dt>Project type</dt>
                         <dd>Personal engineering project</dd>
-                    </div>
-                    <div>
-                        <dt>Started</dt>
-                        <dd><time datetime="2026-11">November 2026</time></dd>
                     </div>
                     <div>
                         <dt>My contribution</dt>
@@ -112,7 +108,7 @@
                         </svg>
                     </a>
                 </div>
-                <p class="case-study-hero__note text-muted" id="live-website-note">The live website serves the existing production release. Deployment of the rebuild and release validation are pending.</p>
+                <p class="case-study-hero__note text-muted" id="live-website-note">The live website serves the rebuilt portfolio over HTTPS.</p>
             </header>
 
             <div class="case-study-layout">
@@ -143,7 +139,7 @@
                 <article class="case-study-content" aria-labelledby="case-study-title">
                     <section class="case-study-section" id="overview" aria-labelledby="overview-heading" tabindex="-1">
                         <h2 id="overview-heading">Overview</h2>
-                        <p>I migrated my portfolio from AWS S3 to Azure and began a full redevelopment to demonstrate cloud hosting, automated deployment, maintainable frontend design and technical documentation.</p>
+                        <p>I migrated my portfolio from AWS S3 to Azure and rebuilt it as a lightweight static site. I launched the rebuild on the existing Azure Static Web Apps resource and established a release process with automated validation, pull request previews and production deployment.</p>
                     </section>
 
                     <section class="case-study-section" id="requirements" aria-labelledby="requirements-heading" tabindex="-1">
@@ -157,13 +153,13 @@
 
                     <section class="case-study-section" id="architecture" aria-labelledby="architecture-heading" tabindex="-1">
                         <h2 id="architecture-heading">Solution architecture</h2>
-                        <p>Azure Static Web Apps hosts the static site. Azure DNS resolves the custom domain and GitHub Actions deploys the existing production release. In VS Code, I develop the rebuild on <code>rebuild/v2</code> and serve <code>site/</code> as the local web root. The site uses semantic HTML, shared CSS and minimal vanilla JavaScript. The static architecture needs no dedicated VM, application server or database.</p>
+                        <p>Azure Static Web Apps hosts the production site. Azure DNS resolves the custom domain, and browsers connect directly to Azure Static Web Apps over HTTPS. The site uses semantic HTML, shared CSS and minimal vanilla JavaScript. The static architecture needs no dedicated VM, application server or database.</p>
                         <figure class="architecture-figure">
                             <div class="technical-scroll" role="region" aria-label="Architecture diagram">
                                 <img src="/assets/images/azure-portfolio-case-study-architecture.svg" width="840" height="440"
-                                    alt="VS Code and Codex support local work and preview. Changes go to rebuild/v2. A dashed approved merge path leads to main, and the existing workflow deploys from main through GitHub Actions to Azure Static Web Apps. Azure DNS resolves the domain and browsers connect directly to Azure Static Web Apps over HTTPS.">
+                                    alt="VS Code and Codex support local development and preview. The rebuild moved from rebuild/v2 to main through an approved merge. GitHub Actions validates and deploys site/ to Azure Static Web Apps. Azure DNS resolves the domain and browsers connect directly to hosting over HTTPS.">
                             </div>
-                            <figcaption>The dashed merge path is pending. The production workflow still uses the repository root. The rebuild’s <code>site/</code> deployment path and preview behaviour await release validation.</figcaption>
+                            <figcaption>The dashed merge path marks the approved release from <code>rebuild/v2</code> to <code>main</code>. GitHub Actions validates and publishes <code>site/</code> to production. The DNS lookup and direct HTTPS connection are shown separately.</figcaption>
                         </figure>
                         <div class="technical-scroll" role="region" aria-labelledby="architecture-components-caption">
                             <table class="technical-table">
@@ -181,7 +177,7 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">GitHub and GitHub Actions</th>
-                                        <td><code>rebuild/v2</code> holds development changes. <code>main</code> retains the existing production release and triggers the production workflow.</td>
+                                        <td>GitHub Actions validates same-repository pull requests targeting <code>main</code> before publishing previews. A push to <code>main</code> triggers production validation and deployment.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Azure DNS and Azure Static Web Apps</th>
@@ -239,13 +235,13 @@
                                 </summary>
                                 <dl class="technical-decision__body">
                                     <dt>Context</dt>
-                                    <dd>The existing production release needs to remain available while the rebuild progresses.</dd>
+                                    <dd>The previous production release needed to remain available during redevelopment.</dd>
                                     <dt>Decision</dt>
-                                    <dd>Develop on <code>rebuild/v2</code> under <code>site/</code> and reserve <code>main</code> for production.</dd>
+                                    <dd>I developed the rebuild on <code>rebuild/v2</code> under <code>site/</code> and reserved <code>main</code> for production.</dd>
                                     <dt>Rationale</dt>
                                     <dd>Separate branches isolate development work from the production push trigger.</dd>
                                     <dt>Trade-offs</dt>
-                                    <dd>Cutover requires review, an approved merge and validation of the new deployment path.</dd>
+                                    <dd>The release required review, an approved merge and validation of the new deployment path.</dd>
                                 </dl>
                             </details>
                             <details class="technical-decision" id="adr-004">
@@ -300,7 +296,7 @@
 
                     <section class="case-study-section" id="implementation" aria-labelledby="implementation-heading" tabindex="-1">
                         <h2 id="implementation-heading">Implementation</h2>
-                        <p>I work from a phased specification and use shared design tokens and components, incremental reviews and risk-based testing. AI accelerates my implementation work. Technical understanding, architectural decisions and solution validation remain my responsibility.</p>
+                        <p>I worked from a phased specification and used shared design tokens and components, incremental reviews and risk-based testing. AI helped accelerate implementation. I remained responsible for understanding the code, making architectural decisions and validating the result.</p>
                         <ol class="implementation-steps">
                             <li>
                                 <h3>Establish the foundation</h3>
@@ -324,18 +320,23 @@
                             </li>
                             <li>
                                 <h3>Implement content and discovery</h3>
-                                <p>The development branch now includes the professional profile, credentials, the project catalogue and the case studies. Projects and case-study contents are authored in HTML so their links remain available without scripting.</p>
+                                <p>I built the professional profile, credentials, project catalogue and case studies. Project cards and case study navigation are authored in HTML so their links remain available without JavaScript.</p>
                             </li>
                             <li>
-                                <h3>Review each milestone</h3>
-                                <p>I validate changes locally against their scope. The <a href="#testing-results">historical checks and planned release checks</a> record different stages of validation.</p>
+                                <h3>Gate deployment on validation</h3>
+                                <p>The shared CI workflow runs Python regression tests, offline analytics tests and the site validator. The validator checks HTML and CSS with Nu Html Checker, JavaScript syntax with Node.js, and the site contract for internal links, metadata, the public-file allowlist and common credential patterns. Blocking findings stop deployment.</p>
+                            </li>
+                            <li>
+                                <h3>Publish previews and production</h3>
+                                <p>GitHub Actions validates the proposed merge revision before deploying <code>site/</code> to an Azure preview environment for each eligible pull request. Closing the pull request queues automatic removal after any active preview upload. Production validates the commit pushed to <code>main</code> and publishes <code>site/</code> from that same commit as static files, with the application build disabled.</p>
                             </li>
                         </ol>
                     </section>
 
                     <section class="case-study-section" id="security-costs" aria-labelledby="security-costs-heading" tabindex="-1">
                         <h2 id="security-costs-heading">Security &amp; costs</h2>
-                        <p>I keep deployment credentials and confidential material out of public files and limit production changes to approved releases. Managed HTTPS and deployment authentication require final release checks. Azure Static Web Apps Free is the starting tier. Domain, DNS and tooling costs are separate and actual costs remain to be verified.</p>
+                        <p>The upload and preview cleanup jobs authenticate with GitHub OpenID Connect (OIDC) tokens and the Azure Static Web Apps deployment token stored as a GitHub Actions secret. The workflow masks the OIDC tokens and keeps deployment credentials out of public files. Azure Static Web Apps provides managed HTTPS for the custom domain.</p>
+                        <p>The production site uses Azure Static Web Apps Free. Domain registration, Azure DNS and tooling costs are separate. I have not quantified total operating costs for the released platform.</p>
                     </section>
 
                     <section class="case-study-section" id="troubleshooting" aria-labelledby="troubleshooting-heading" tabindex="-1">
@@ -344,12 +345,13 @@
                             <li><strong>Local preview.</strong> I scoped the editor’s local server to <code>site/</code> so root-relative links and assets resolve from the intended web root.</li>
                             <li><strong>Project filters.</strong> I kept the full catalogue pre-rendered and validated the card metadata, filter labels and counts before enabling filtering.</li>
                             <li><strong>Wide evidence tables.</strong> I contained horizontal scrolling within table wrappers to keep the surrounding page within the viewport on mobile.</li>
+                            <li><strong>Azure preview cleanup authentication.</strong> The pull request close job was missing the GitHub OIDC token required by Azure. I gave the job permission to request an identity token, obtained and masked it after confirming the pull request was still closed, and passed it to the Azure close action alongside the deployment secret. The close job then succeeded, Azure removed the preview environment and its former URL returned HTTP 404.</li>
                         </ul>
                     </section>
 
                     <section class="case-study-section" id="testing-results" aria-labelledby="testing-results-heading" tabindex="-1">
                         <h2 id="testing-results-heading">Testing &amp; validation</h2>
-                        <p>Foundation development included local responsive, navigation, keyboard and JavaScript-disabled checks. I use those historical results for the tested milestones. The release checks below are pending.</p>
+                        <p>I tested responsive layouts, navigation, keyboard access and the JavaScript-disabled fallback during development. Release validation covered the deployment pipeline, live routes and responsive smoke tests.</p>
                         <div class="technical-scroll" role="region" aria-labelledby="milestone-checks-caption">
                             <table class="technical-table">
                                 <caption id="milestone-checks-caption">Development and release checks</caption>
@@ -372,19 +374,39 @@
                                         <td>The owner confirmed the manual acceptance checks for the case study foundation.</td>
                                     </tr>
                                     <tr>
-                                        <th scope="row">Rebuild deployment and recovery</th>
-                                        <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
-                                        <td>Verify the <code>site/</code> deployment path and preview where supported, then validate production deployment, HTTPS and recovery.</td>
+                                        <th scope="row">Automated validation at release</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>All 25 Python tests and 16 analytics tests passed. The full site validator reported zero blocking findings.</td>
                                     </tr>
                                     <tr>
-                                        <th scope="row">Final rebuild Lighthouse</th>
+                                        <th scope="row">CI gates, preview deployment and cleanup</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>GitHub Actions enforced validation before upload. The pull request preview deployed successfully, and the close workflow automatically removed the Azure environment. Its former page returned HTTP 404.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Production deployment and smoke tests</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>GitHub Actions published <code>site/</code> from the validated <code>main</code> revision, and Azure reported Production Ready. Release checks covered custom-domain HTTPS, redirects, all 11 pages and responsive desktop and mobile layouts.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Analytics consent behaviour</th>
+                                        <td class="technical-table__status"><span class="documentation-status" data-state="passed">Passed</span></td>
+                                        <td>Acceptance, rejection and withdrawal behaved as expected. Live GA4 ingestion remains unverified.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Rollback readiness</th>
+                                        <td class="technical-table__status"><span class="documentation-status">Prepared</span></td>
+                                        <td>I documented the rollback procedure and tested its guard locally. Live rollback remains untested.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Portfolio V2 Lighthouse assessment</th>
                                         <td class="technical-table__status"><span class="documentation-status" data-state="pending">Pending</span></td>
-                                        <td>Measure the released site after production validation.</td>
+                                        <td>Measure the released site and record a new performance and accessibility baseline.</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p>The baseline below belongs to the original homepage. The final rebuild scores are pending.</p>
+                        <p>The figures below are the historical Lighthouse scores for the original homepage. A production Lighthouse baseline for the rebuilt site is pending.</p>
                         <div class="technical-scroll" role="region" aria-labelledby="lighthouse-caption">
                             <table class="technical-table">
                                 <caption id="lighthouse-caption">Original homepage Lighthouse baseline</caption>
@@ -427,7 +449,7 @@
 
                     <section class="case-study-section" id="next-steps" aria-labelledby="next-steps-heading" tabindex="-1">
                         <h2 id="next-steps-heading">Future development</h2>
-                        <p>I plan to automate quality checks, monitor availability and costs, and improve how I capture evidence and manage releases. Production cutover, deployment authentication and recovery validation remain release work.</p>
+                        <p>I plan to add production performance checks, monitor availability and costs, improve how I capture release evidence, and rehearse the documented recovery procedure.</p>
                     </section>
                 </article>
             </div>

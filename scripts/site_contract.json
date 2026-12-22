@@ -44,7 +44,7 @@
   "projects": {
     "azure-portfolio": {
       "categories": ["cloud-infrastructure", "automation"],
-      "status": "in-development",
+      "status": "completed",
       "classification": "Personal engineering"
     },
     "m365-governance": {
