@@ -46,10 +46,12 @@ jobs:
           cd "$RUNNER_TEMP"
           curl --disable --fail --silent --show-error --location --retry 3 \
             --proto '=https' --proto-redir '=https' \
-            --header 'Accept: application/octet-stream' \
-            --output vnu-26.12.17.jar \
-            https://api.github.com/repos/validator/validator/releases/assets/893497548
-          echo 'f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c  vnu-26.12.17.jar' | sha256sum --check --strict
+            --output vnu-jar-26.12.22.tgz \
+            https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.22.tgz
+          # Hex encoding of the SHA-512 integrity value in the npm registry metadata.
+          echo 'db0403776289bb1e62b6f83087e7f5b8d0fc9702c71617ce80b2fc4eb5f380ac6be1ead29d3bc9a228e9f93c969b6a6371dd73a1f8f8bc76859a3404716db9e9  vnu-jar-26.12.22.tgz' | sha512sum --check --strict
+          tar -xOzf vnu-jar-26.12.22.tgz -- package/build/dist/vnu.jar > vnu-26.12.22.jar
+          echo '8698214009140805a6eecaebd0f978489814c7c7def7948fcbfa7fa4913c089b  vnu-26.12.22.jar' | sha256sum --check --strict
 
       - name: Run Python validation tests
         run: python -B -X utf8 -m unittest discover -s tests -v
@@ -58,4 +60,4 @@ jobs:
         run: node --test tests/analytics.test.mjs
 
       - name: Validate the complete site
-        run: python -B -X utf8 scripts/validate_site.py --site site --vnu-jar "$RUNNER_TEMP/vnu-26.12.17.jar"
+        run: python -B -X utf8 scripts/validate_site.py --site site --vnu-jar "$RUNNER_TEMP/vnu-26.12.22.jar"

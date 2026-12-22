@@ -8,34 +8,32 @@ Run the validator from the repository root. It reads `site/`, the reviewed [site
 | --- | --- |
 | Python | [CPython 3.14.0](https://www.python.org/downloads/release/python-3140/). The custom checks use the standard library. |
 | Java | [Eclipse Temurin 21.0.9+10](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.9%2B10). Use the portable archive for your OS. |
-| Nu Html Checker | [26.12.17 (9980b10), upstream release asset 893497548](https://api.github.com/repos/validator/validator/releases/assets/893497548). Request the binary with `Accept: application/octet-stream`. |
+| Nu Html Checker | [26.12.22 (fa7043e), official npm tarball](https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.22.tgz). Use the bundled `package/build/dist/vnu.jar`. |
 | Node.js | [22.22.0](https://nodejs.org/en/download/archive/v22.22.0). Use the official standalone executable or archive. No npm dependencies are required. |
 
-The Nu asset was downloaded and its SHA-256 matched the upstream release metadata. The validator checks the same digest before execution.
+Verify the pinned tarball before extracting the JAR. The SHA-512 below is the hexadecimal equivalent of `dist.integrity` in the [versioned npm metadata](https://registry.npmjs.org/vnu-jar/26.12.22). Extract the single JAR directly from the archive. The validator repeats the JAR SHA-256 check before execution.
 
-```text
-f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c
-```
-
-For example, download the pinned jar into a directory outside the repository on Windows:
-
-```powershell
-$nu = Join-Path $env:TEMP 'vnu-26.12.17.jar'
-curl.exe -fL -H 'Accept: application/octet-stream' 'https://api.github.com/repos/validator/validator/releases/assets/893497548' -o $nu
-Get-FileHash -Algorithm SHA256 $nu
-python -X utf8 scripts/validate_site.py --site site --vnu-jar $nu --java 'C:\tools\jdk-21.0.9+10-jre\bin\java.exe' --node 'C:\tools\node-v22.22.0-win-x64\node.exe'
-```
-
-On Linux, use the corresponding unpacked runtimes:
+Run from the repository root in Bash on Linux or Git Bash on Windows with the pinned runtimes on PATH.
 
 ```bash
-nu="/tmp/vnu-26.12.17.jar"
-curl -fL -H 'Accept: application/octet-stream' 'https://api.github.com/repos/validator/validator/releases/assets/893497548' -o "$nu"
-sha256sum "$nu"
-python3 -X utf8 scripts/validate_site.py --site site --vnu-jar "$nu" --java "$HOME/tools/jdk-21.0.9+10-jre/bin/java" --node "$HOME/tools/node-v22.22.0-linux-x64/bin/node"
+(
+  set -euo pipefail
+  nu_dir="$(mktemp -d)"
+  (
+    cd "$nu_dir"
+    curl --disable --fail --silent --show-error --location --retry 3 \
+      --proto '=https' --proto-redir '=https' \
+      --output vnu-jar-26.12.22.tgz \
+      https://registry.npmjs.org/vnu-jar/-/vnu-jar-26.12.22.tgz
+    echo 'db0403776289bb1e62b6f83087e7f5b8d0fc9702c71617ce80b2fc4eb5f380ac6be1ead29d3bc9a228e9f93c969b6a6371dd73a1f8f8bc76859a3404716db9e9  vnu-jar-26.12.22.tgz' | sha512sum --check --strict
+    tar -xOzf vnu-jar-26.12.22.tgz -- package/build/dist/vnu.jar > vnu-26.12.22.jar
+    echo '8698214009140805a6eecaebd0f978489814c7c7def7948fcbfa7fa4913c089b  vnu-26.12.22.jar' | sha256sum --check --strict
+  )
+  python -B -X utf8 scripts/validate_site.py --site site --vnu-jar "$nu_dir/vnu-26.12.22.jar"
+)
 ```
 
-Adjust the executable paths to your unpacked tool locations. Omit `--java` and `--node` if the pinned versions are on PATH. An unavailable tool, a digest mismatch or an unusable validator response fails the run.
+If Java or Node.js is outside PATH, pass its unpacked executable path with `--java` or `--node`. An unavailable tool, a digest mismatch or an unusable validator response fails the run.
 
 ## Gates and diagnostics
 
@@ -60,7 +58,7 @@ Use the portable Node executable by its full path if needed. The Python tests wo
 
 The standalone [Validate site workflow](../.github/workflows/validate.yml) runs on pushes to `rebuild/v2` and when a pull request targeting `rebuild/v2` or `main` is opened, updated or reopened. It is also callable from another workflow. The job uses `ubuntu-24.04`, a 10-minute timeout and a token with only `contents: read`. Checkout credential persistence and Node package caching are disabled.
 
-The job verifies the pinned Nu download before running Python unittest, the offline Node analytics suite and the full validator. The local commands above run the same checks with the approved tools. A failed download, checksum mismatch, failed test or non-zero validator exit fails the job. The advisories listed below remain visible in the log for review.
+The job verifies the pinned Nu tarball, extracts the JAR without installing the npm package, and verifies the JAR before running Python unittest, the offline Node analytics suite and the full validator. The local commands above run the same checks with the approved tools. A failed download, checksum mismatch, failed test or non-zero validator exit fails the job. The advisories listed below remain visible in the log for review.
 
 ## Azure pull request previews
 
